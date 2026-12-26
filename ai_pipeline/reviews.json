@@ -2011,5 +2011,47 @@
     "note": "",
     "sprite_idx": 0,
     "updated_at": "2026-12-26T20:18:21.776500+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3669": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 5,
+    "updated_at": "2026-12-26T20:47:08.277420+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3677": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 6,
+    "updated_at": "2026-12-26T20:47:23.971056+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3685": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 3,
+    "updated_at": "2026-12-26T20:47:39.589098+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3693": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "updated_at": "2026-12-26T21:11:58.448231+00:00"
+  },
+  "ogfx2t_toyland:baseset/nml/toyland/toyland-0401-ships.pnml:spr401": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 6,
+    "updated_at": "2026-12-26T21:00:18.491218+00:00"
+  },
+  "ogfx2t_toyland:baseset/nml/toyland/toyland-0401-ships.pnml:spr409": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 7,
+    "updated_at": "2026-12-26T21:00:27.009744+00:00"
   }
 }

@@ -1,3 +1,7 @@
 //401-416 ships
 base_graphics spr401(401, "../graphics/vehicles/64/water_toyland_8bpp.png") { template_vehicle_water_8view(0, 0, 1) } //cargo
+#ez alternative_sprites(spr401, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/water_toyland_8bpp.png") { template_vehicle_water_8view(0, 0, 4) }
+#32 #ez alternative_sprites(spr401, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/water_toyland_rm32bpp.png", "../graphics/vehicles/256/water_toyland_8bpp.png") { template_vehicle_water_8view(0, 0, 4) }
 base_graphics spr409(409, "../graphics/vehicles/64/water_toyland_8bpp.png") { template_vehicle_water_8view(0, 1, 1) } //passenger
+#ez alternative_sprites(spr409, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/water_toyland_8bpp.png") { template_vehicle_water_8view(0, 1, 4) }
+#32 #ez alternative_sprites(spr409, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/water_toyland_rm32bpp.png", "../graphics/vehicles/256/water_toyland_8bpp.png") { template_vehicle_water_8view(0, 1, 4) }

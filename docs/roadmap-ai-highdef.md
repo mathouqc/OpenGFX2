@@ -108,9 +108,16 @@ Full reproducible inventory in [`docs/hd-inventory.md`](hd-inventory.md) and [`d
 
 ### Phase 1 — End-to-End AI Pilot ✅ Completed (`road_buses_32bpp.png`, 24 sprites)
 - Generated all **3 bus generations × 8 dimetric angles** (`spr3284` 1920s bonnet bus, `spr3092` 1960s classic city bus, `spr3476` 1990s modern coach) using the 4×2 turnaround sheet + chroma-green `#00FF00` despill + saturation-based 1CC `palmask` workflow ([`ai_pipeline/ingest_turnaround.py`](../ai_pipeline/ingest_turnaround.py)), achieving **0.912 mean IoU** against 1x silhouettes.
-- Visually validated all 3 generations across 16 1CC company colours and 8-angle rotation on mobile QA (`ai_pipeline/review_server.py`), fixed minor side-profile wheel-rim mismatches on 3 sprites, and verified zero `nmlc` errors on both High Def and Classic builds (**Core: `62.57%` (`6,225 / 9,949`), Full: `71.66%` (`12,008 / 16,757`)**).
+- Visually validated all 3 generations across 16 1CC company colours and 8-angle rotation on mobile QA (`ai_pipeline/review_server.py`), fixed minor side-profile wheel-rim mismatches on 3 sprites, and verified zero `nmlc` errors on both High Def and Classic builds.
 
-### Phases 2 to 5 — Systematic Batch Production (184 Unique Sheets Remaining)
+### Phase 2 — Systematic Vehicle Production (In Progress)
+- **Batch 2.1 — Ships (`Vehicles - Ships`: `0.00% -> 100.00%`, 48 / 48 sprites) ✅ Completed**:
+  - `graphics/vehicles/256/water_32bpp.png` + `water_palmask.png` (32 sprites: oil tanker `spr3669`, cargo freighter `spr3677`, passenger ferry `spr3685`, SR.N4 hovercraft `spr3693` — mean IoU **0.93+**, thin-blade-preserving chroma-keying).
+  - `graphics/vehicles/256/water_toyland_32bpp.png` + `water_toyland_palmask.png` (16 sprites: Toyland cargo boat `spr401` & Toyland passenger ferry `spr409`, smiling eyes protected as non-1CC fixed sky-blue — mean IoU **0.902**).
+  - Current completion: **Core `63.05%` (`6,273 / 9,949`)**, **Core 2D world `66.87%` (`6,136 / 9,176`)**, **Full baseset `71.95%` (`12,056 / 16,757`)**.
+- **Next Phase 2 Batches**: Gen-2/Gen-3 lorries, remaining rail engines/wagons, aircraft (235 sprites), Toyland road & rail vehicles.
+
+### Phases 3 to 5 — Remaining Production (182 Unique Sheets Needing New 4x Art)
 - **Phase 2 — Vehicles**: Buses, gen-2/gen-3 lorries, remaining rail engines/wagons, aircraft, ships, Toyland vehicles.
 - **Phase 3 — Towns & Buildings**: Temperate, arctic (+ snow), tropical, and Toyland houses + company HQs & objects.
 - **Phase 4 — Industries & Stations**: Remaining industries (all climates), docks/locks, modern/old airports, depots, and road stops.

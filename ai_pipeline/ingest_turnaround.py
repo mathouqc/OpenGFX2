@@ -70,14 +70,14 @@ def find_grid_dividers(arr_rgb: np.ndarray, cols: int = 4, rows: int = 2) -> Tup
 
 
 def chroma_key_green_and_despill(cell_rgb: np.ndarray, allow_green_subject: bool = False) -> np.ndarray:
-    """Key pure chroma green (#00FF00) background cleanly and remove JPEG green fringe."""
+    """Key pure chroma green (#00FF00) background cleanly while preserving thin dark features (blades, masts)."""
     rgb = cell_rgb.astype(np.float32)
     r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
     max_rb = np.maximum(r, b)
     g_excess = g - max_rb
 
-    # Strong green pixels candidate for background
-    is_green = (g > 115.0) & (g_excess > 38.0)
+    # Pure bright chroma green background (protects dark 1-2px masts/propeller blades with JPEG tint)
+    is_green = (g > 145.0) & (g_excess > 65.0)
 
     # Flood-fill exterior background starting from the 4 cell borders
     border_seed = np.zeros_like(is_green, dtype=bool)
@@ -88,9 +88,9 @@ def chroma_key_green_and_despill(cell_rgb: np.ndarray, allow_green_subject: bool
 
     bg = ndimage.binary_propagation(border_seed, mask=is_green)
 
-    # Expand 1-2 px into soft green JPEG transition fringe around exterior silhouette
-    soft_green = (g > 75.0) & (g_excess > 16.0)
-    bg_ring1 = ndimage.binary_dilation(bg, iterations=2) & soft_green
+    # Expand 1 px into bright-green JPEG transition fringe (never into dark charcoal blades/outlines)
+    soft_green = (g > 130.0) & (g_excess > 40.0)
+    bg_ring1 = ndimage.binary_dilation(bg, iterations=1) & soft_green
     bg = bg | bg_ring1
 
     # Keep only the largest connected foreground component (drops stray JPEG dust)
@@ -99,7 +99,6 @@ def chroma_key_green_and_despill(cell_rgb: np.ndarray, allow_green_subject: bool
     if n_lab > 1:
         sizes = ndimage.sum(fg, labeled, range(1, n_lab + 1))
         main_lab = int(np.argmax(sizes)) + 1
-        # Keep main object plus any nearby component > 15% of main area
         max_sz = float(sizes[main_lab - 1])
         keep = np.zeros_like(fg)
         for i in range(1, n_lab + 1):
@@ -108,23 +107,21 @@ def chroma_key_green_and_despill(cell_rgb: np.ndarray, allow_green_subject: bool
         fg = keep
         bg = ~fg
 
-    # Despill residual green JPEG halo on exterior edge band (3 px inward from bg)
+    # Despill residual green JPEG halo cleanly (turns any slightly green-tinted dark blade into pure dark charcoal!)
     out = rgb.copy()
     edge_band = ndimage.binary_dilation(bg, iterations=4) & fg
     if not allow_green_subject:
-        # Clamp G <= max(R, B) across entire subject (safe for blue/grey/red/yellow vehicles)
-        spill = fg & (g_excess > 4.0)
+        spill = fg & (g_excess > 3.0)
         out[spill, 1] = max_rb[spill]
     else:
-        spill = edge_band & (g_excess > 6.0)
+        spill = edge_band & (g_excess > 5.0)
         out[spill, 1] = max_rb[spill]
 
-    # Soft anti-aliased alpha for high-res premultiplied downsampling
+    # Preserve thin dark blades at full opacity so premultiplied downsampling never drops them
     alpha = np.where(fg, 255.0, 0.0).astype(np.float32)
-    # Slightly attenuate extreme outer edge pixels that still had noticeable green excess
     outer_1px = ndimage.binary_dilation(bg, iterations=1) & fg
-    heavy_fringe = outer_1px & (g_excess > 12.0)
-    alpha[heavy_fringe] = np.clip(255.0 - (g_excess[heavy_fringe] - 12.0) * 8.0, 64.0, 255.0)
+    heavy_fringe = outer_1px & (g > 110.0) & (g_excess > 25.0)
+    alpha[heavy_fringe] = np.clip(255.0 - (g_excess[heavy_fringe] - 25.0) * 6.0, 128.0, 255.0)
 
     rgba = np.zeros((cell_rgb.shape[0], cell_rgb.shape[1], 4), dtype=np.uint8)
     rgba[:, :, :3] = np.clip(np.round(out), 0, 255).astype(np.uint8)
@@ -159,7 +156,7 @@ def premultiplied_resize(rgba: np.ndarray, target_size: Tuple[int, int]) -> np.n
     return out
 
 
-def register_to_reference(src_rgba: np.ndarray, ref_rgb_4x: np.ndarray, alpha_thresh: int = 120) -> Tuple[np.ndarray, float]:
+def register_to_reference(src_rgba: np.ndarray, ref_rgb_4x: np.ndarray, alpha_thresh: int = 92) -> Tuple[np.ndarray, float]:
     """Scale and register keyed high-res RGBA sprite into exact 4x reference box."""
     box_h, box_w = ref_rgb_4x.shape[:2]
     ref_fg = ~((ref_rgb_4x[:, :, 0] == 0) & (ref_rgb_4x[:, :, 1] == 0) & (ref_rgb_4x[:, :, 2] == 255))
@@ -213,12 +210,12 @@ def register_to_reference(src_rgba: np.ndarray, ref_rgb_4x: np.ndarray, alpha_th
     return out_rgb, iou
 
 
-def build_1cc_palmask_cell(cell_rgb: np.ndarray) -> np.ndarray:
+def build_1cc_palmask_cell(cell_rgb: np.ndarray, preserve_colors: bool = False) -> np.ndarray:
     """Build clean OpenTTD DOS palmask for a 1CC vehicle sprite.
 
-    - Index 0: magic blue background & unrestricted accent colors (yellow headlights, red taillights)
+    - Index 0: magic blue background & unrestricted accent colors (lights, cranes, decks)
     - Index 201 (1CC dark-blue set 198..205): all saturated royal-blue painted bodywork pixels
-    - Index 8 (greyscale set 1..15): strictly neutral / dark-tinted glass, tires, trim, grille
+    - Index 8 (greyscale set 1..15): strictly neutral / dark-tinted glass, tires, white cabins, black hulls
     """
     h, w, _ = cell_rgb.shape
     mask = np.zeros((h, w), dtype=np.uint8)
@@ -231,27 +228,35 @@ def build_1cc_palmask_cell(cell_rgb: np.ndarray) -> np.ndarray:
 
     cmax = np.maximum(np.maximum(r, g), b)
     cmin = np.minimum(np.minimum(r, g), b)
-    sat = (cmax - cmin) / np.maximum(cmax, 1.0)
+    chroma = cmax - cmin
+    sat = chroma / np.maximum(cmax, 1.0)
     br = b - r
     bg_diff = b - g
 
-    # Saturated royal-blue painted bodywork (clearly separated from dark cool-tinted glass
-    # which sits at sat ~ 0.35-0.52 and B-R ~ 20-50, while bodywork sits at sat >= 0.56 or B-R >= 60)
+    # Saturated royal-blue painted bodywork/hull (1CC)
     is_blue_body = fg & (bg_diff >= 10.0) & (
         ((br >= 58.0) & (sat >= 0.55))
         | ((br >= 36.0) & (sat >= 0.68))
     )
 
-    # Warm accent lights (red taillights / yellow headlights): leave unrestricted (0)
-    is_red = fg & ((r - g) >= 24.0) & ((r - b) >= 24.0)
-    is_yellow = fg & ((r - b) >= 22.0) & ((g - b) >= 18.0)
-
-    # Everything else on the vehicle (glass windows, tires, bumpers, grille, side trim, dark outlines):
-    # lock strictly to OpenTTD greyscale set (1..15) so 1CC never leaks into windows or chrome.
-    is_grey = fg & (~is_blue_body) & (~is_red) & (~is_yellow)
-
-    mask[is_blue_body] = 201
-    mask[is_grey] = 8
+    if preserve_colors:
+        # Only lock near-neutral white/silver/grey/black (plus very dark cool glass/shadows)
+        # to greyscale (1..15); leave vivid non-blue colors (orange cranes, red lifeboats,
+        # olive decks, yellow trim) unrestricted (0) so they dither in full DOS colour!
+        is_neutral = fg & (~is_blue_body) & (
+            (chroma <= 24.0)
+            | ((cmax < 95.0) & (sat < 0.35))
+            | ((b > r) & (b > g) & (~is_blue_body))  # slightly cool-tinted grey/white shadows stay grey!
+        )
+        mask[is_blue_body] = 201
+        mask[is_neutral] = 8
+    else:
+        # Buses / monochrome-trim vehicles: lock all non-light non-blue to greyscale
+        is_red = fg & ((r - g) >= 24.0) & ((r - b) >= 24.0)
+        is_yellow = fg & ((r - b) >= 22.0) & ((g - b) >= 18.0)
+        is_grey = fg & (~is_blue_body) & (~is_red) & (~is_yellow)
+        mask[is_blue_body] = 201
+        mask[is_grey] = 8
     return mask
 
 
@@ -261,6 +266,7 @@ def main() -> None:
     parser.add_argument("--turnarounds", nargs="+", required=True, help="List of gen0 gen1 ... turnaround image paths")
     parser.add_argument("--output", required=True, help="Target 4x *_32bpp.png path (repo-relative or absolute)")
     parser.add_argument("--write-palmask", action="store_true", help="Also write companion *_palmask.png for crisp 1CC separation")
+    parser.add_argument("--preserve-colors", action="store_true", help="Preserve non-blue vivid colors (orange cranes, olive decks, etc.) in palmask")
     parser.add_argument("--allow-green-subject", action="store_true", help="Only despill edge band if subject itself contains green")
     args = parser.parse_args()
 
@@ -303,7 +309,7 @@ def main() -> None:
             reg_rgb, iou = register_to_reference(keyed_rgba, ref_box)
             ious.append(iou)
             sheet_rgb[by0:by1, bx0:bx1] = reg_rgb
-            palmask_arr[by0:by1, bx0:bx1] = build_1cc_palmask_cell(reg_rgb)
+            palmask_arr[by0:by1, bx0:bx1] = build_1cc_palmask_cell(reg_rgb, preserve_colors=args.preserve_colors)
 
             Image.fromarray(reg_rgb).save(clean_dir / entry["filename"])
             print(f"  {gen_key} view {v} ({entry['filename']}): {bx1-bx0}x{by1-by0} IoU={iou:.3f}")
