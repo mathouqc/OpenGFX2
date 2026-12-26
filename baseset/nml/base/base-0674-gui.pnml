@@ -162,3 +162,4 @@ alternative_sprites(spr748, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons
 base_graphics spr752(752, "../graphics/selectors/64/selector_tile_8bpp.png") { template_selectors_tile(0, 0, 1) }
 #ez alternative_sprites(spr752, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/selectors/128/selector_tile_8bpp.png") { template_selectors_tile(0, 0, 2) }
 #ez alternative_sprites(spr752, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/selectors/256/selector_tile_8bpp.png") { template_selectors_tile(0, 0, 4) }
+#32 #ez alternative_sprites(spr752, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/selectors/256/selector_tile_rm32bpp.png", "../graphics/selectors/256/selector_tile_8bpp.png") { template_selectors_tile(0, 0, 4) }

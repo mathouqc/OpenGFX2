@@ -19,9 +19,11 @@ if (param_logos==1) {
     replace spr4836_temperatealt(4836, "../graphics/icons/1/title_letters_underground_8bpp.png") {template_spr4836_temperatealt(1)}
     alternative_sprites (spr4836_temperatealt, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/title_letters_underground_8bpp.png") {template_spr4836_temperatealt(2)}
     alternative_sprites (spr4836_temperatealt, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/title_letters_underground_8bpp.png") {template_spr4836_temperatealt(4)}
+    #32 #ez alternative_sprites (spr4836_temperatealt, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/title_letters_underground_bt32bpp.png") {template_spr4836_temperatealt(4)}
     replacenew ottd_gui12_temperatealt(OTTD_GUI, "../graphics/icons/1/title_letters_underground_8bpp.png", 12) {ottd_gui12_temperatealt(1)}
     alternative_sprites (ottd_gui12_temperatealt, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/title_letters_underground_8bpp.png") {ottd_gui12_temperatealt(2)}
     alternative_sprites (ottd_gui12_temperatealt, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/title_letters_underground_8bpp.png") {ottd_gui12_temperatealt(4)}
+    #32 #ez alternative_sprites (ottd_gui12_temperatealt, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/title_letters_underground_bt32bpp.png") {ottd_gui12_temperatealt(4)}
 }
 
 // openttd title screen logo arctic easter egg
@@ -45,7 +47,9 @@ if (param_logos==2) {
     replace spr4836_arcticalt(4836, "../graphics/icons/1/title_letters_cabriolet_8bpp.png") {template_spr4836_arcticalt(1)}
     alternative_sprites (spr4836_arcticalt, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/title_letters_cabriolet_8bpp.png") {template_spr4836_arcticalt(2)}
     alternative_sprites (spr4836_arcticalt, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/title_letters_cabriolet_8bpp.png") {template_spr4836_arcticalt(4)}
+    #32 #ez alternative_sprites (spr4836_arcticalt, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/title_letters_cabriolet_bt32bpp.png") {template_spr4836_arcticalt(4)}
     replacenew ottd_gui12_arcticalt(OTTD_GUI, "../graphics/icons/1/title_letters_cabriolet_8bpp.png", 12) {ottd_gui12_arcticalt(1)}
     alternative_sprites (ottd_gui12_arcticalt, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/title_letters_cabriolet_8bpp.png") {ottd_gui12_arcticalt(2)}
     alternative_sprites (ottd_gui12_arcticalt, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/title_letters_cabriolet_8bpp.png") {ottd_gui12_arcticalt(4)}
+    #32 #ez alternative_sprites (ottd_gui12_arcticalt, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/title_letters_cabriolet_bt32bpp.png") {ottd_gui12_arcticalt(4)}
 }
