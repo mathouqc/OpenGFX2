@@ -2,6 +2,7 @@
 //76 flat water tile
 base_graphics spr76(76, "../graphics/terrain/64/toyland_watertile_8bpp.png") { template_flattile_single(0, 0, 1) }
 #ez alternative_sprites(spr76, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/terrain/256/universal_watertile_8bpp.png") { template_flattile_single(0, 0, 4) }
+#32 #ez alternative_sprites(spr76, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/terrain/256/universal_watertile_rm32bpp.png", "../graphics/terrain/256/universal_watertile_8bpp.png") { template_flattile_single(0, 0, 4) }
 
 //77-84 shore tiles
 base_graphics spr77(77, "../graphics/terrain/64/pygen/toyland_grass_gridline_shoretiles_8bpp.png") { template_watertiles_base(0, 0, 1) }
