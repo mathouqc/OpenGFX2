@@ -31,3 +31,7 @@ previews/
 
 # outputs for CI
 opengfx2_classic-*
+
+# ai-highdef fork local environment and pipeline temp files
+.venv/
+ai_pipeline/tmp/
