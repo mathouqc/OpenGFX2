@@ -3,68 +3,68 @@
     "core_graphical": {
       "blocks": 1186,
       "total_sprites": 9949,
-      "complete_4x_32bpp": 6201,
-      "missing_4x_32bpp": 3748,
-      "complete_4x_any": 6324,
-      "missing_any_4x": 3625,
+      "complete_4x_32bpp": 6225,
+      "missing_4x_32bpp": 3724,
+      "complete_4x_any": 6348,
+      "missing_any_4x": 3601,
       "partial_4x_8bpp_only": 123,
       "partial_1x_32bpp_only": 1198,
       "partial_2x_only": 296,
-      "missing_1x_8bpp_only": 2131,
-      "completion_pct": 62.33,
-      "completion_any_4x_pct": 63.56
+      "missing_1x_8bpp_only": 2107,
+      "completion_pct": 62.57,
+      "completion_any_4x_pct": 63.81
     },
     "core_world_only": {
       "blocks": 1042,
       "total_sprites": 9176,
-      "complete_4x_32bpp": 6064,
-      "missing_4x_32bpp": 3112,
-      "complete_4x_any": 6186,
-      "missing_any_4x": 2990,
+      "complete_4x_32bpp": 6088,
+      "missing_4x_32bpp": 3088,
+      "complete_4x_any": 6210,
+      "missing_any_4x": 2966,
       "partial_4x_8bpp_only": 122,
       "partial_1x_32bpp_only": 1013,
       "partial_2x_only": 0,
-      "missing_1x_8bpp_only": 1977,
-      "completion_pct": 66.09,
-      "completion_any_4x_pct": 67.41
+      "missing_1x_8bpp_only": 1953,
+      "completion_pct": 66.35,
+      "completion_any_4x_pct": 67.68
     },
     "all_graphical_with_params": {
       "blocks": 1687,
       "total_sprites": 16757,
-      "complete_4x_32bpp": 11984,
-      "missing_4x_32bpp": 4773,
-      "complete_4x_any": 12107,
-      "missing_any_4x": 4650,
+      "complete_4x_32bpp": 12008,
+      "missing_4x_32bpp": 4749,
+      "complete_4x_any": 12131,
+      "missing_any_4x": 4626,
       "partial_4x_8bpp_only": 123,
       "partial_1x_32bpp_only": 1840,
       "partial_2x_only": 648,
-      "missing_1x_8bpp_only": 2162,
-      "completion_pct": 71.52,
-      "completion_any_4x_pct": 72.25
+      "missing_1x_8bpp_only": 2138,
+      "completion_pct": 71.66,
+      "completion_any_4x_pct": 72.39
     },
     "non_graphical_excluded": {
       "font_sprites": 3297,
       "recolour_sprites": 301,
       "empty_sprites": 141
     },
-    "unique_missing_sheets_core": 220,
-    "unique_missing_sheets_core_need_art": 185,
-    "unique_missing_sheets_all": 239
+    "unique_missing_sheets_core": 219,
+    "unique_missing_sheets_core_need_art": 184,
+    "unique_missing_sheets_all": 238
   },
   "by_category_core": {
     "Vehicles - Road": {
       "blocks": 134,
       "total_sprites": 1072,
-      "complete_4x_32bpp": 296,
-      "missing_4x_32bpp": 776,
-      "complete_4x_any": 296,
-      "missing_any_4x": 776,
+      "complete_4x_32bpp": 320,
+      "missing_4x_32bpp": 752,
+      "complete_4x_any": 320,
+      "missing_any_4x": 752,
       "partial_4x_8bpp_only": 0,
       "partial_1x_32bpp_only": 0,
       "partial_2x_only": 0,
-      "missing_1x_8bpp_only": 776,
-      "completion_pct": 27.61,
-      "completion_any_4x_pct": 27.61
+      "missing_1x_8bpp_only": 752,
+      "completion_pct": 29.85,
+      "completion_any_4x_pct": 29.85
     },
     "Industries": {
       "blocks": 85,
@@ -479,16 +479,16 @@
     "ogfx21_base": {
       "blocks": 615,
       "total_sprites": 4085,
-      "complete_4x_32bpp": 2043,
-      "missing_4x_32bpp": 2042,
-      "complete_4x_any": 2044,
-      "missing_any_4x": 2041,
+      "complete_4x_32bpp": 2067,
+      "missing_4x_32bpp": 2018,
+      "complete_4x_any": 2068,
+      "missing_any_4x": 2017,
       "partial_4x_8bpp_only": 1,
       "partial_1x_32bpp_only": 890,
       "partial_2x_only": 127,
-      "missing_1x_8bpp_only": 1024,
-      "completion_pct": 50.01,
-      "completion_any_4x_pct": 50.04
+      "missing_1x_8bpp_only": 1000,
+      "completion_pct": 50.6,
+      "completion_any_4x_pct": 50.62
     },
     "ogfx2c_arctic": {
       "blocks": 42,
@@ -1111,19 +1111,6 @@
       ],
       "source_files": [
         "baseset/nml/base/base-2905-rail-vehicles-engines.pnml"
-      ],
-      "has_existing_4x_asset_hint": false
-    },
-    {
-      "base_png": "graphics/vehicles/64/road_buses_8bpp.png",
-      "category": "Vehicles - Road",
-      "missing_sprites": 24,
-      "blocks": 3,
-      "statuses": [
-        "missing_1x_8bpp_only"
-      ],
-      "source_files": [
-        "baseset/nml/base/base-3092-road-vehicles.pnml"
       ],
       "has_existing_4x_asset_hint": false
     },
@@ -4145,19 +4132,6 @@
       ],
       "source_files": [
         "baseset/nml/base/base-2905-rail-vehicles-engines.pnml"
-      ],
-      "has_existing_4x_asset_hint": false
-    },
-    {
-      "base_png": "graphics/vehicles/64/road_buses_8bpp.png",
-      "category": "Vehicles - Road",
-      "missing_sprites": 24,
-      "blocks": 3,
-      "statuses": [
-        "missing_1x_8bpp_only"
-      ],
-      "source_files": [
-        "baseset/nml/base/base-3092-road-vehicles.pnml"
       ],
       "has_existing_4x_asset_hint": false
     },
@@ -8379,17 +8353,6 @@
       "grf": "ogfx21_base",
       "source_file": "baseset/nml/base/base-3092-road-vehicles.pnml",
       "kind": "base_graphics",
-      "block_id": "spr3092",
-      "category": "Vehicles - Road",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/road_buses_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3092-road-vehicles.pnml",
-      "kind": "base_graphics",
       "block_id": "spr3100",
       "category": "Vehicles - Road",
       "is_param_variant": false,
@@ -8638,28 +8601,6 @@
       "sprite_count": 8,
       "status": "missing_1x_8bpp_only",
       "base_png": "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3092-road-vehicles.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3284",
-      "category": "Vehicles - Road",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/road_buses_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3092-road-vehicles.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3476",
-      "category": "Vehicles - Road",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/road_buses_8bpp.png"
     },
     {
       "grf": "ogfx21_base",

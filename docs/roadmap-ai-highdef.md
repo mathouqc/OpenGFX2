@@ -93,7 +93,8 @@ Full reproducible inventory in [`docs/hd-inventory.md`](hd-inventory.md) and [`d
 | [`ai_pipeline/build.py`](../ai_pipeline/build.py) | Cross-platform builder (High Def & Classic) wrapping upstream scripts. |
 | [`ai_pipeline/fast_dither.py`](../ai_pipeline/fast_dither.py) | In-memory NumPy/SciPy accelerator for `custom_dither.py` and `openttd_palettise`. |
 | [`ai_pipeline/inventory_hd.py`](../ai_pipeline/inventory_hd.py) | Automated missing HD sprite inventory and completion calculator. |
-| [`ai_pipeline/sprite_pipeline.py`](../ai_pipeline/sprite_pipeline.py) | End-to-end AI pipeline (`extract` -> `image-generator` -> `ingest` -> `compose` -> `validate`), dry-run tested on `road_buses_32bpp.png` (24/24 sprites, IoU 1.000). |
+| [`ai_pipeline/sprite_pipeline.py`](../ai_pipeline/sprite_pipeline.py) | End-to-end AI pipeline (`extract` -> `image-generator` -> `ingest` -> `compose` -> `validate`). |
+| [`ai_pipeline/ingest_turnaround.py`](../ai_pipeline/ingest_turnaround.py) | Reusable 4x2 turnaround sheet slicer, chroma-green keyer/despiller, silhouette registrar, and 1CC palmask generator for 8-view vehicles. |
 | [`ai_pipeline/review_server.py`](../ai_pipeline/review_server.py) / [`review_ui.html`](../ai_pipeline/review_ui.html) | Mobile-first LAN web QA tool for 1x vs 4x visual review with live OpenTTD 1CC/2CC/STRUCT/Toyland recolouring, DOS palette animation, multi-frame playback, and persistent decisions. |
 | [`docs/ai-pipeline.md`](ai-pipeline.md) | Operational guide for the AI graphics production pipeline. |
 | [`docs/hd-inventory.md`](hd-inventory.md) / [`.json`](hd-inventory.json) | Detailed inventory by category, GRF, and unique source spritesheet. |
@@ -105,12 +106,11 @@ Full reproducible inventory in [`docs/hd-inventory.md`](hd-inventory.md) and [`d
 ### Phase 0 — Zero-AI Quick Wins ✅ Completed
 - Wired QA-verified existing `4x` assets into `#32 #ez` across 39 `.pnml` files, lifting core baseset completion from **44.57% -> 62.33%** (**+17.76 pts**) and full baseset completion from **53.29% -> 71.52%** (**+18.23 pts**).
 
-### Phase 1 — End-to-End AI Pilot (Artistic & Technical Calibration)
-1. Pick one compact, high-visibility non-`shapeproc` sheet, such as **`graphics/vehicles/64/road_buses_32bpp.png`** (24 sprites: 3 bus generations x 8 angles, with 1CC) or **`graphics/vehicles/64/water_32bpp.png`** (32 ship sprites).
-2. Run the full cycle `extract` -> `image-generator` (hero view + consistent multi-angle pass) -> `ingest` -> `compose` -> `validate` -> `#32 #ez` wiring -> High Def build -> in-game OpenTTD check at 1x/2x/4x zoom.
-3. Tune prompts, `chroma_tol`, `color_match`, and automated 1CC/2CC `palmask` projection based on real in-game results.
+### Phase 1 — End-to-End AI Pilot ✅ Completed (`road_buses_32bpp.png`, 24 sprites)
+- Generated all **3 bus generations × 8 dimetric angles** (`spr3284` 1920s bonnet bus, `spr3092` 1960s classic city bus, `spr3476` 1990s modern coach) using the 4×2 turnaround sheet + chroma-green `#00FF00` despill + saturation-based 1CC `palmask` workflow ([`ai_pipeline/ingest_turnaround.py`](../ai_pipeline/ingest_turnaround.py)), achieving **0.912 mean IoU** against 1x silhouettes.
+- Visually validated all 3 generations across 16 1CC company colours and 8-angle rotation on mobile QA (`ai_pipeline/review_server.py`), fixed minor side-profile wheel-rim mismatches on 3 sprites, and verified zero `nmlc` errors on both High Def and Classic builds (**Core: `62.57%` (`6,225 / 9,949`), Full: `71.66%` (`12,008 / 16,757`)**).
 
-### Phases 2 to 5 — Systematic Batch Production (185 Unique Sheets)
+### Phases 2 to 5 — Systematic Batch Production (184 Unique Sheets Remaining)
 - **Phase 2 — Vehicles**: Buses, gen-2/gen-3 lorries, remaining rail engines/wagons, aircraft, ships, Toyland vehicles.
 - **Phase 3 — Towns & Buildings**: Temperate, arctic (+ snow), tropical, and Toyland houses + company HQs & objects.
 - **Phase 4 — Industries & Stations**: Remaining industries (all climates), docks/locks, modern/old airports, depots, and road stops.

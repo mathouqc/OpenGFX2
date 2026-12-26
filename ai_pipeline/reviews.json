@@ -1990,5 +1990,26 @@
     "note": "",
     "sprite_idx": 0,
     "updated_at": "2026-12-26T18:20:50.277402+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3092": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 7,
+    "updated_at": "2026-12-26T20:18:01.330907+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3284": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 7,
+    "updated_at": "2026-12-26T20:18:11.816054+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3476": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "updated_at": "2026-12-26T20:18:21.776500+00:00"
   }
 }
