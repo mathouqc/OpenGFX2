@@ -1738,6 +1738,7 @@ if (param_gridlines==2) {
         // 4061 flat water tile
         replace watergrid_toyland_spr4061(4061, "../graphics/terrain/64/pygen/toyland_watertile_gridline_8bpp.png") { template_flattile_single(0, 0, 1) }
         #ez alternative_sprites(watergrid_toyland_spr4061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/terrain/256/pygen/toyland_watertile_gridline_8bpp.png") { template_flattile_single(0, 0, 4) }
+        #32 #ez alternative_sprites(watergrid_toyland_spr4061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/terrain/256/pygen/toyland_watertile_gridline_rm32bpp.png", "../graphics/terrain/256/pygen/toyland_watertile_gridline_8bpp.png") { template_flattile_single(0, 0, 4) }
 
         // 4061-4069 shore tiles
         replace watergrid_toyland_spr4062(4062, "../graphics/terrain/64/pygen/toyland_grass_gridline_shoretiles_gridline_8bpp.png") { template_watertiles_base(0, 0, 1) }
@@ -1763,7 +1764,8 @@ if (param_gridlines==2) {
     if ((climate==CLIMATE_TOYLAND && param_grass_toyland==4)) {
         // 4061 flat water tile
         replace watergrid_toyland_alt_spr4061(4061, "../graphics/terrain/64/pygen/toyland_watertile_gridline_8bpp.png") { template_flattile_single(0, 0, 1) }
-        #ez alternative_sprites(watergrid_toyland_spr4061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/terrain/256/pygen/toyland_watertile_gridline_8bpp.png") { template_flattile_single(0, 0, 4) }
+        #ez alternative_sprites(watergrid_toyland_alt_spr4061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/terrain/256/pygen/toyland_watertile_gridline_8bpp.png") { template_flattile_single(0, 0, 4) }
+        #32 #ez alternative_sprites(watergrid_toyland_alt_spr4061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/terrain/256/pygen/toyland_watertile_gridline_rm32bpp.png", "../graphics/terrain/256/pygen/toyland_watertile_gridline_8bpp.png") { template_flattile_single(0, 0, 4) }
 
         // 4061-4069 shore tiles
         replace watergrid_toyland_alt_spr4062(4062, "../graphics/terrain/64/pygen/toyland_grass_gridline_shoretiles_gridline_8bpp.png") { template_watertiles_base(0, 0, 1) }

@@ -6,384 +6,286 @@
 
 | Scope | Total Sprites | 32bpp 4x | 4x 8bpp Only (NML Wiring) | No 4x At All (Need Art) | 1x 32bpp Only | 2x GUI Only | 1x 8bpp Only | Strict 32bpp 4x % | Any 4x (8+32bpp) % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Core baseset (excl. param variants & fonts)** | 9949 | 4434 | 1744 | 3771 | 1262 | 296 | 2213 | **44.57%** | 62.10% |
-| **Core 2D world (excl. GUI, cursors, faces & logos)** | 9176 | 4395 | 1645 | 3136 | 1077 | 0 | 2059 | **47.90%** | 65.82% |
-| **Full baseset (incl. parameter variants)** | 16757 | 8930 | 3030 | 4797 | 1904 | 648 | 2245 | **53.29%** | 71.37% |
+| **Core baseset (excl. param variants & fonts)** | 9949 | 6201 | 123 | 3625 | 1198 | 296 | 2131 | **62.33%** | 63.56% |
+| **Core 2D world (excl. GUI, cursors, faces & logos)** | 9176 | 6064 | 122 | 2990 | 1013 | 0 | 1977 | **66.09%** | 67.41% |
+| **Full baseset (incl. parameter variants)** | 16757 | 11984 | 123 | 4650 | 1840 | 648 | 2162 | **71.52%** | 72.25% |
 
 - **Non-graphical items excluded from denominator**: 3297 font glyphs (vector-generated at 1x/2x/4x from OpenTTD-TTF), 301 `recolour_sprite` tables, 141 `template_empty()` placeholder slots.
-- **Quick wins identified (4x 8bpp already present, 32bpp 4x not yet wired in NML)**: **1744** core sprites (**3030** with parameter variants) — mainly trees, bridges, gen-1 lorries, and rail wagons/engines already present in `256/`.
-- **Unique 1x spritesheets missing 32bpp 4x**: **318** core sheets (of which **185** require new 4x artwork).
+- **Quick wins identified (4x 8bpp already present, 32bpp 4x not yet wired in NML)**: **123** core sprites (**123** with parameter variants) — mainly trees, bridges, gen-1 lorries, and rail wagons/engines already present in `256/`.
+- **Unique 1x spritesheets missing 32bpp 4x**: **220** core sheets (of which **185** require new 4x artwork).
 
 ## 2. Breakdown by Category (Core Baseset)
 
 | Category | Total | 32bpp 4x | Missing 32bpp 4x | 4x 8bpp Only | No 4x At All | 1x 32bpp | 2x Only | 1x 8bpp | 32bpp 4x % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Vehicles - Road | 1072 | 0 | 1072 | 296 | 776 | 0 | 0 | 776 | 0.00% |
-| Vehicles - Rail | 664 | 0 | 664 | 328 | 336 | 0 | 0 | 336 | 0.00% |
-| Bridges & Aqueducts | 552 | 48 | 504 | 472 | 32 | 8 | 0 | 24 | 8.70% |
-| Trees | 434 | 0 | 434 | 371 | 63 | 63 | 0 | 0 | 0.00% |
+| Vehicles - Road | 1072 | 296 | 776 | 0 | 776 | 0 | 0 | 776 | 27.61% |
 | Industries | 479 | 49 | 430 | 0 | 430 | 326 | 0 | 104 | 10.23% |
-| Stations, Depots & Airports | 501 | 110 | 391 | 0 | 391 | 247 | 0 | 144 | 21.96% |
-| GUI - Icons & Elements | 335 | 1 | 334 | 1 | 333 | 0 | 296 | 37 | 0.30% |
+| Vehicles - Rail | 664 | 328 | 336 | 0 | 336 | 0 | 0 | 336 | 49.40% |
+| GUI - Icons & Elements | 335 | 2 | 333 | 0 | 333 | 0 | 296 | 37 | 0.60% |
+| Stations, Depots & Airports | 501 | 208 | 293 | 0 | 293 | 215 | 0 | 78 | 41.52% |
 | Towns & Houses | 432 | 167 | 265 | 0 | 265 | 211 | 0 | 54 | 38.66% |
 | Vehicles - Aircraft | 235 | 0 | 235 | 0 | 235 | 0 | 0 | 235 | 0.00% |
-| Signals | 304 | 96 | 208 | 16 | 192 | 0 | 0 | 192 | 31.58% |
 | Company Faces | 185 | 0 | 185 | 0 | 185 | 185 | 0 | 0 | 0.00% |
-| Effects & Animations | 121 | 0 | 121 | 28 | 93 | 27 | 0 | 66 | 0.00% |
-| Rail Infrastructure | 676 | 556 | 120 | 96 | 24 | 0 | 0 | 24 | 82.25% |
+| Signals | 304 | 128 | 176 | 0 | 176 | 0 | 0 | 176 | 42.11% |
+| Bridges & Aqueducts | 552 | 416 | 136 | 104 | 32 | 8 | 0 | 24 | 75.36% |
 | GUI - Cursors | 115 | 0 | 115 | 0 | 115 | 0 | 0 | 115 | 0.00% |
+| Effects & Animations | 121 | 28 | 93 | 0 | 93 | 27 | 0 | 66 | 23.14% |
 | Objects & Company HQ | 93 | 1 | 92 | 0 | 92 | 63 | 0 | 29 | 1.08% |
-| GUI - Selectors | 87 | 0 | 87 | 87 | 0 | 0 | 0 | 0 | 0.00% |
-| Road & Tram Infrastructure | 308 | 242 | 66 | 20 | 46 | 44 | 0 | 2 | 78.57% |
 | Terrain & Ground | 766 | 700 | 66 | 0 | 66 | 47 | 0 | 19 | 91.38% |
+| Road & Tram Infrastructure | 308 | 244 | 64 | 18 | 46 | 44 | 0 | 2 | 79.22% |
+| Trees | 434 | 371 | 63 | 0 | 63 | 63 | 0 | 0 | 85.48% |
 | Vehicles - Ships | 48 | 0 | 48 | 0 | 48 | 0 | 0 | 48 | 0.00% |
-| Tunnels | 272 | 240 | 32 | 0 | 32 | 32 | 0 | 0 | 88.24% |
-| Foundations | 417 | 402 | 15 | 15 | 0 | 0 | 0 | 0 | 96.40% |
-| Logos & Screens | 51 | 38 | 13 | 11 | 2 | 0 | 0 | 2 | 74.51% |
+| Rail Infrastructure | 676 | 652 | 24 | 0 | 24 | 0 | 0 | 24 | 96.45% |
 | Rail & Road Infrastructure | 9 | 0 | 9 | 0 | 9 | 9 | 0 | 0 | 0.00% |
-| Water, Coasts & Canals | 1586 | 1577 | 9 | 3 | 6 | 0 | 0 | 6 | 99.43% |
+| Water, Coasts & Canals | 1586 | 1580 | 6 | 0 | 6 | 0 | 0 | 6 | 99.62% |
+| Logos & Screens | 51 | 49 | 2 | 0 | 2 | 0 | 0 | 2 | 96.08% |
+| GUI - Selectors | 87 | 86 | 1 | 1 | 0 | 0 | 0 | 0 | 98.85% |
+| Foundations | 417 | 417 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | Terrain - Farm Fields | 207 | 207 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| Tunnels | 272 | 272 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 
 ## 3. Parameter Variants Breakdown (`extra-param-*`)
 
 | Category | Total | 32bpp 4x | Missing 32bpp 4x | 4x 8bpp Only | No 4x At All | 1x 32bpp | 2x Only | 1x 8bpp | 32bpp 4x % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Param Variants - Trees | 1698 | 0 | 1698 | 1263 | 435 | 435 | 0 | 0 | 0.00% |
+| Param Variants - Trees | 1698 | 1263 | 435 | 0 | 435 | 435 | 0 | 0 | 74.38% |
 | Param Variants - Cursors | 352 | 0 | 352 | 0 | 352 | 0 | 352 | 0 | 0.00% |
-| Param Variants - Terrain & Infra | 4320 | 4080 | 240 | 1 | 239 | 207 | 0 | 32 | 94.44% |
-| Param Variants - Logos | 22 | 0 | 22 | 22 | 0 | 0 | 0 | 0 | 0.00% |
+| Param Variants - Terrain & Infra | 4320 | 4082 | 238 | 0 | 238 | 207 | 0 | 31 | 94.49% |
 | Param Variants - Foundations | 416 | 416 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| Param Variants - Logos | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 
 ## 4. Breakdown by GRF
 
 | GRF | Total | 32bpp 4x | Missing 32bpp 4x | 4x 8bpp Only | No 4x At All | 32bpp 4x % |
 |---|---:|---:|---:|---:|---:|---:|
-| `ogfx21_base` | 4085 | 1015 | 3070 | 1029 | 2041 | 24.85% |
-| `ogfx2c_arctic` | 343 | 264 | 79 | 6 | 73 | 76.97% |
-| `ogfx2h_tropical` | 520 | 437 | 83 | 2 | 81 | 84.04% |
-| `ogfx2t_toyland` | 1194 | 158 | 1036 | 347 | 689 | 13.23% |
-| `ogfx2i_logos` | 49 | 38 | 11 | 9 | 2 | 77.55% |
-| `ogfx2e_extra` | 10566 | 7018 | 3548 | 1637 | 1911 | 66.42% |
+| `ogfx21_base` | 4085 | 2043 | 2042 | 1 | 2041 | 50.01% |
+| `ogfx2c_arctic` | 343 | 302 | 41 | 0 | 41 | 88.05% |
+| `ogfx2h_tropical` | 520 | 471 | 49 | 0 | 49 | 90.58% |
+| `ogfx2t_toyland` | 1194 | 483 | 711 | 104 | 607 | 40.45% |
+| `ogfx2i_logos` | 49 | 47 | 2 | 0 | 2 | 95.92% |
+| `ogfx2e_extra` | 10566 | 8638 | 1928 | 18 | 1910 | 81.75% |
 
 ## 5. Unique Missing Source Spritesheets (Core Baseset, Sorted by Impact)
 
 | # | Category | Referenced 1x Sheet | Missing Core Sprites | Current Status | Existing 4x Source? |
 |---:|---|---|---:|---|---|
 | 1 | Company Faces | `graphics/icons/1/manager_faces_8bpp.png` | 185 | `partial_1x_32bpp_only` | No (needs art) |
-| 2 | Vehicles - Road | `graphics/vehicles/64/road_lorries_firstgeneration_8bpp.png` | 184 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 3 | Vehicles - Road | `graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png` | 184 | `missing_1x_8bpp_only` | No (needs art) |
-| 4 | Vehicles - Road | `graphics/vehicles/64/road_lorries_thirdgeneration_8bpp.png` | 184 | `missing_1x_8bpp_only` | No (needs art) |
-| 5 | GUI - Icons & Elements | `graphics/icons/1/icons_20px_8bpp.png` | 171 | `partial_2x_only` | No (needs art) |
-| 6 | Vehicles - Road | `graphics/vehicles/64/road_toyland_8bpp.png` | 160 | `missing_1x_8bpp_only` | No (needs art) |
-| 7 | Trees | `graphics/trees/64/pygen/temperate_8bpp.png` | 133 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 8 | GUI - Cursors | `graphics/cursors/1/pygen/default_8bpp.png` | 115 | `missing_1x_8bpp_only` | No (needs art) |
-| 9 | Vehicles - Rail | `graphics/vehicles/64/rail_wagons_8bpp.png` | 96 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 10 | Vehicles - Aircraft | `graphics/vehicles/64/air_real_8bpp.png` | 88 | `missing_1x_8bpp_only` | No (needs art) |
-| 11 | Vehicles - Rail | `graphics/vehicles/64/rail_wagons_toyland_8bpp.png` | 80 | `missing_1x_8bpp_only` | No (needs art) |
-| 12 | Trees | `graphics/trees/64/pygen/tropical_nonleaf_8bpp.png` | 77 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 13 | Vehicles - Rail | `graphics/vehicles/64/monolev_wagons_8bpp.png` | 76 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 14 | Vehicles - Rail | `graphics/vehicles/64/rail_engines_temperate_8bpp.png` | 76 | `missing_1x_8bpp_only, partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 15 | Vehicles - Aircraft | `graphics/vehicles/64/air_futuristic_8bpp.png` | 72 | `missing_1x_8bpp_only` | No (needs art) |
-| 16 | Vehicles - Road | `graphics/vehicles/64/road_lorries_firstgeneration_tropical_8bpp.png` | 72 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 17 | Vehicles - Road | `graphics/vehicles/64/road_lorries_secondgeneration_tropical_8bpp.png` | 72 | `missing_1x_8bpp_only` | No (needs art) |
-| 18 | Vehicles - Road | `graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png` | 72 | `missing_1x_8bpp_only` | No (needs art) |
-| 19 | Trees | `graphics/trees/64/toyland_trees_8bpp.png` | 63 | `partial_1x_32bpp_only` | No (needs art) |
-| 20 | Trees | `graphics/trees/64/pygen/arctic_8bpp.png` | 56 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 21 | Trees | `graphics/trees/64/pygen/arctic_snow_8bpp.png` | 56 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 22 | Vehicles - Rail | `graphics/vehicles/64/rail_engines_arctictropic_8bpp.png` | 56 | `missing_1x_8bpp_only` | No (needs art) |
-| 23 | GUI - Selectors | `graphics/selectors/64/selector_autorail_8bpp.png` | 55 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 24 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/docksandlocks_sealevel_8bpp.png` | 54 | `partial_1x_32bpp_only` | No (needs art) |
-| 25 | Vehicles - Rail | `graphics/vehicles/64/rail_engines_toyland_8bpp.png` | 52 | `missing_1x_8bpp_only` | No (needs art) |
-| 26 | Vehicles - Rail | `graphics/vehicles/64/rail_wagons_tropical_8bpp.png` | 52 | `missing_1x_8bpp_only, partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 27 | Trees | `graphics/trees/64/pygen/tropical_8bpp.png` | 49 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 28 | Industries | `graphics/industries/arctic/64/pygen/goldmine_combo_tiles_8bpp.png` | 48 | `partial_1x_32bpp_only` | No (needs art) |
-| 29 | Industries | `graphics/industries/temperate/64/pygen/ironoremine_combo_tiles_8bpp.png` | 48 | `partial_1x_32bpp_only` | No (needs art) |
-| 30 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/docksandlocks_8bpp.png` | 48 | `partial_1x_32bpp_only` | No (needs art) |
-| 31 | Vehicles - Aircraft | `graphics/vehicles/64/air_toyland_8bpp.png` | 48 | `missing_1x_8bpp_only` | No (needs art) |
-| 32 | Vehicles - Rail | `graphics/vehicles/64/rail_engines_tropical_8bpp.png` | 48 | `missing_1x_8bpp_only` | No (needs art) |
-| 33 | Vehicles - Road | `graphics/vehicles/64/road_lorries_firstgeneration_arctic_8bpp.png` | 40 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 34 | Vehicles - Road | `graphics/vehicles/64/road_lorries_secondgeneration_arctic_8bpp.png` | 40 | `missing_1x_8bpp_only` | No (needs art) |
-| 35 | Vehicles - Road | `graphics/vehicles/64/road_lorries_thirdgeneration_arctic_8bpp.png` | 40 | `missing_1x_8bpp_only` | No (needs art) |
-| 36 | GUI - Icons & Elements | `graphics/icons/1/flags_8bpp.png` | 36 | `missing_1x_8bpp_only` | No (needs art) |
-| 37 | Vehicles - Rail | `graphics/vehicles/64/monolev_wagons_tropical_8bpp.png` | 36 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 38 | Vehicles - Rail | `graphics/vehicles/64/rail_wagons_arctic_8bpp.png` | 36 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 39 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_road_8bpp.png` | 34 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 40 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_toyland_road_8bpp.png` | 34 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 41 | Vehicles - Ships | `graphics/vehicles/64/water_8bpp.png` | 32 | `missing_1x_8bpp_only` | No (needs art) |
-| 42 | Objects & Company HQ | `graphics/towns/temperate/64/pygen/hqs_combo_tiles_8bpp.png` | 29 | `partial_1x_32bpp_only` | No (needs art) |
-| 43 | Objects & Company HQ | `graphics/towns/toyland/64/pygen/hqs_toyland_tiles_8bpp.png` | 29 | `missing_1x_8bpp_only` | No (needs art) |
-| 44 | GUI - Icons & Elements | `graphics/icons/1/icons_cargo_8bpp.png` | 28 | `partial_2x_only` | No (needs art) |
-| 45 | Industries | `graphics/industries/temperate/64/pygen/steelmill_combo_tiles_8bpp.png` | 28 | `partial_1x_32bpp_only` | No (needs art) |
-| 46 | Industries | `graphics/industries/tropical/64/pygen/diamondmine_combo_tiles_8bpp.png` | 27 | `partial_1x_32bpp_only` | No (needs art) |
-| 47 | Road & Tram Infrastructure | `graphics/infrastructure/64/pygen/road_toyland_concrete_8bpp.png` | 27 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 48 | Rail Infrastructure | `graphics/infrastructure/64/pygen/maglev_toyland_grass_8bpp.png` | 26 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 49 | Rail Infrastructure | `graphics/infrastructure/64/pygen/monorail_toyland_grass_8bpp.png` | 26 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 50 | Rail Infrastructure | `graphics/infrastructure/64/pygen/rail_toyland_grass_8bpp.png` | 26 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 51 | Stations, Depots & Airports | `graphics/infrastructure/64/pygen/airport_modern_temperate_grass_8bpp.png` | 26 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 52 | Bridges & Aqueducts | `graphics/bridges/64/extra_legs_8bpp.png` | 24 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 53 | Effects & Animations | `graphics/effects/64/airport_radar_8bpp.png` | 24 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
-| 54 | GUI - Icons & Elements | `graphics/icons/1/icons_8px_8bpp.png` | 24 | `missing_1x_8bpp_only, partial_2x_only` | No (needs art) |
-| 55 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/docksandlocks_snow_8bpp.png` | 24 | `partial_1x_32bpp_only` | No (needs art) |
-| 56 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/roadstops_toyland_8bpp.png` | 24 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 57 | Towns & Houses | `graphics/towns/toyland/64/tall_8bpp.png` | 24 | `missing_1x_8bpp_only` | No (needs art) |
-| 58 | Vehicles - Rail | `graphics/vehicles/64/maglev_engines_8bpp.png` | 24 | `missing_1x_8bpp_only` | No (needs art) |
-| 59 | Vehicles - Road | `graphics/vehicles/64/road_buses_8bpp.png` | 24 | `missing_1x_8bpp_only` | No (needs art) |
-| 60 | GUI - Icons & Elements | `graphics/icons/1/icons_10px_8bpp.png` | 20 | `partial_2x_only` | No (needs art) |
-| 61 | Towns & Houses | `graphics/towns/toyland/64/short_8bpp.png` | 20 | `missing_1x_8bpp_only` | No (needs art) |
-| 62 | Vehicles - Rail | `graphics/vehicles/64/monolev_wagons_arctic_8bpp.png` | 20 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 63 | GUI - Selectors | `graphics/selectors/64/selector_tile_8bpp.png` | 19 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 64 | Road & Tram Infrastructure | `graphics/infrastructure/64/pygen/road_toyland_grass_8bpp.png` | 19 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 65 | Terrain & Ground | `graphics/terrain/64/pygen/temperate_groundtiles_rocks_alt_gridline_8bpp.png` | 19 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 66 | Industries | `graphics/industries/temperate/64/pygen/oilwells_8bpp.png` | 18 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
-| 67 | Road & Tram Infrastructure | `graphics/infrastructure/64/road_oneway_8bpp.png` | 18 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 68 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/shipdepots_regions_8bpp.png` | 18 | `partial_1x_32bpp_only` | No (needs art) |
-| 69 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_road_8bpp.png` | 16 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 70 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_toyland_road_8bpp.png` | 16 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 71 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_road_8bpp.png` | 16 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 72 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_toyland_road_8bpp.png` | 16 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 73 | Effects & Animations | `graphics/effects/64/explosion_large_8bpp.png` | 16 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 74 | Signals | `graphics/signals/64/base_8bpp.png` | 16 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 75 | Signals | `graphics/signals/64/base_semaphore_leftside_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 76 | Signals | `graphics/signals/64/base_semaphore_rightside_8bpp.png` | 16 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 77 | Signals | `graphics/signals/64/pbs_semaphore_leftside_oneway_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 78 | Signals | `graphics/signals/64/pbs_semaphore_leftside_twoway_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 79 | Signals | `graphics/signals/64/pbs_semaphore_rightside_oneway_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 80 | Signals | `graphics/signals/64/pbs_semaphore_rightside_twoway_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 81 | Signals | `graphics/signals/64/presignal_semaphore_leftside_combo_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 82 | Signals | `graphics/signals/64/presignal_semaphore_leftside_entry_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 83 | Signals | `graphics/signals/64/presignal_semaphore_leftside_exit_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 84 | Signals | `graphics/signals/64/presignal_semaphore_rightside_combo_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 85 | Signals | `graphics/signals/64/presignal_semaphore_rightside_entry_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 86 | Signals | `graphics/signals/64/presignal_semaphore_rightside_exit_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 87 | Stations, Depots & Airports | `graphics/infrastructure/64/pygen/airport_modern_toyland_grass_8bpp.png` | 16 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 88 | Terrain & Ground | `graphics/infrastructure/64/pygen/airport_modern_arctic_grass_8bpp.png` | 16 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 89 | Terrain & Ground | `graphics/infrastructure/64/pygen/airport_modern_tropical_grass_8bpp.png` | 16 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 90 | Vehicles - Aircraft | `graphics/vehicles/64/disaster_other_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 91 | Vehicles - Ships | `graphics/vehicles/64/water_toyland_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
-| 92 | Effects & Animations | `graphics/effects/64/industries_bubblegenerator_bubbles_8bpp.png` | 15 | `missing_1x_8bpp_only` | No (needs art) |
-| 93 | Industries | `graphics/industries/temperate/64/pygen/oil_refinery_8bpp.png` | 15 | `partial_1x_32bpp_only` | No (needs art) |
-| 94 | Industries | `graphics/stations/general/64/pygen/modernairport_8bpp.png` | 15 | `partial_1x_32bpp_only` | No (needs art) |
-| 95 | Objects & Company HQ | `graphics/towns/arctic/64/pygen/hqs_combo_tiles_8bpp.png` | 15 | `partial_1x_32bpp_only` | No (needs art) |
-| 96 | Objects & Company HQ | `graphics/towns/tropical/64/pygen/hqs_combo_tiles_8bpp.png` | 15 | `partial_1x_32bpp_only` | No (needs art) |
-| 97 | Foundations | `graphics/foundations/64/foundations_toyland_8bpp.png` | 14 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 98 | GUI - Icons & Elements | `graphics/icons/1/icons_16px_8bpp.png` | 14 | `partial_2x_only` | No (needs art) |
-| 99 | Industries | `graphics/industries/tropical/64/pygen/copperoremine_idmap_8bpp.png` | 14 | `partial_1x_32bpp_only` | No (needs art) |
-| 100 | Towns & Houses | `graphics/towns/arctic/64/pygen/houses_8bpp.png` | 14 | `partial_1x_32bpp_only` | No (needs art) |
-| 101 | Logos & Screens | `graphics/icons/1/title_letters_alt_8bpp.png` | 13 | `missing_1x_8bpp_only, partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 102 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_maglev_8bpp.png` | 12 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 103 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_monorail_8bpp.png` | 12 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 104 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_rail_8bpp.png` | 12 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 105 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_toyland_maglev_8bpp.png` | 12 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 106 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_toyland_monorail_8bpp.png` | 12 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 107 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_toyland_rail_8bpp.png` | 12 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 108 | Effects & Animations | `graphics/effects/64/explosion_small_8bpp.png` | 12 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 109 | GUI - Selectors | `graphics/selectors/64/selector_halftile_8bpp.png` | 12 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 110 | Industries | `graphics/industries/arctic/64/pygen/farm_base_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 111 | Industries | `graphics/industries/arctic/64/pygen/farm_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 112 | Industries | `graphics/industries/arctic/64/pygen/foodprocessingplant_combo_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 113 | Industries | `graphics/industries/arctic/64/pygen/printingworks_combo_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 114 | Industries | `graphics/industries/tropical/64/pygen/lumbermill_combo_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 115 | Towns & Houses | `graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 116 | Towns & Houses | `graphics/towns/temperate/64/pygen/2x2_mallandstadia_combo_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 117 | Towns & Houses | `graphics/towns/temperate/64/pygen/officeblocks_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 118 | Towns & Houses | `graphics/towns/tropical/64/pygen/flats_combo_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 119 | Towns & Houses | `graphics/towns/tropical/64/pygen/houses_combo_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
-| 120 | Vehicles - Rail | `graphics/vehicles/64/monorail_engines_8bpp.png` | 12 | `missing_1x_8bpp_only` | No (needs art) |
-| 121 | Industries | `graphics/industries/temperate/64/pygen/sawmill_8bpp.png` | 11 | `partial_1x_32bpp_only` | No (needs art) |
-| 122 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/modernairport_toyland_8bpp.png` | 11 | `missing_1x_8bpp_only` | No (needs art) |
-| 123 | Industries | `graphics/industries/temperate/64/pygen/oilrig_tiles_8bpp.png` | 10 | `partial_1x_32bpp_only` | No (needs art) |
-| 124 | Industries | `graphics/industries/temperate/64/pygen/powerstation_8bpp.png` | 10 | `partial_1x_32bpp_only` | No (needs art) |
-| 125 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/maglevstations_toyland_8bpp.png` | 10 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 126 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/monorailstations_toyland_8bpp.png` | 10 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 127 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/railstations_toyland_8bpp.png` | 10 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 128 | Towns & Houses | `graphics/towns/temperate/64/pygen/tallofficeblock_8bpp.png` | 10 | `partial_1x_32bpp_only` | No (needs art) |
-| 129 | GUI - Icons & Elements | `graphics/icons/1/airports_8bpp.png` | 9 | `partial_2x_only` | No (needs art) |
-| 130 | Industries | `graphics/industries/toyland/64/pygen/sweet_factory_tiles_8bpp.png` | 9 | `missing_1x_8bpp_only` | No (needs art) |
-| 131 | Industries | `graphics/industries/toyland/64/pygen/toy_shop_tiles_8bpp.png` | 9 | `missing_1x_8bpp_only` | No (needs art) |
-| 132 | Bridges & Aqueducts | `graphics/bridges/64/aqueduct_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 133 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_general_maglev_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 134 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_general_monorail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 135 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_general_road_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 136 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_general_toyland_maglev_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 137 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_general_toyland_monorail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 138 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_general_toyland_road_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 139 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_norecolour_rail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 140 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_norecolour_toyland_rail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 141 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_maglev_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 142 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_monorail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 143 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_rail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 144 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_road_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 145 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_toyland_maglev_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 146 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_toyland_monorail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 147 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_toyland_rail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 148 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_toyland_road_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 149 | Effects & Animations | `graphics/effects/64/airport_windsock_8bpp.png` | 8 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
-| 150 | Effects & Animations | `graphics/effects/64/industries_powerstation_smoke_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
-| 151 | Industries | `graphics/industries/arctic/64/pygen/papermill_8bpp.png` | 8 | `partial_1x_32bpp_only` | No (needs art) |
-| 152 | Industries | `graphics/industries/toyland/64/plastic_fountain_aboveground_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
-| 153 | Industries | `graphics/industries/toyland/64/plastic_fountain_ground_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
-| 154 | Stations, Depots & Airports | `graphics/infrastructure/64/rail_fences_toyland_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
-| 155 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/modernairdepots_regions_8bpp.png` | 8 | `partial_1x_32bpp_only` | No (needs art) |
-| 156 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/oldairport_multitile_combo_tiles_8bpp.png` | 8 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
-| 157 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/tunnels_maglev_arctic_grass_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 158 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/tunnels_maglev_tropical_grass_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 159 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/tunnels_monorail_arctic_grass_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 160 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/tunnels_monorail_tropical_grass_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 161 | Towns & Houses | `graphics/towns/temperate/64/pygen/2x2_mallandstadia_base_tiles_8bpp.png` | 8 | `partial_1x_32bpp_only` | No (needs art) |
-| 162 | Towns & Houses | `graphics/towns/temperate/64/pygen/2x2_mallandstadia_tiles_8bpp.png` | 8 | `partial_1x_32bpp_only` | No (needs art) |
-| 163 | Tunnels | `graphics/stations/general/64/pygen/tunnels_rail_arctic_grass_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 164 | Tunnels | `graphics/stations/general/64/pygen/tunnels_rail_tropical_grass_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 165 | Tunnels | `graphics/stations/general/64/pygen/tunnels_road_arctic_grass_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 166 | Tunnels | `graphics/stations/general/64/pygen/tunnels_road_tropical_grass_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 167 | Vehicles - Aircraft | `graphics/vehicles/64/vehicles_air_rotoreffect_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
-| 168 | GUI - Icons & Elements | `graphics/icons/1/bridges_8bpp.png` | 7 | `partial_2x_only` | No (needs art) |
-| 169 | GUI - Icons & Elements | `graphics/icons/1/bridges_toyland_8bpp.png` | 7 | `partial_2x_only` | No (needs art) |
-| 170 | Industries | `graphics/industries/arctic/64/pygen/papermill_combo_8bpp.png` | 7 | `partial_1x_32bpp_only` | No (needs art) |
-| 171 | Stations, Depots & Airports | `graphics/infrastructure/64/pygen/airport_old_temperate_grass_8bpp.png` | 7 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 172 | Stations, Depots & Airports | `graphics/infrastructure/64/pygen/airport_old_toyland_grass_8bpp.png` | 7 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 173 | Terrain & Ground | `graphics/infrastructure/64/pygen/airport_old_arctic_grass_8bpp.png` | 7 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 174 | Terrain & Ground | `graphics/infrastructure/64/pygen/airport_old_tropical_grass_8bpp.png` | 7 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
-| 175 | Towns & Houses | `graphics/towns/temperate/64/pygen/tallofficeblock_base_8bpp.png` | 7 | `partial_1x_32bpp_only` | No (needs art) |
-| 176 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_maglev_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 177 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_monorail_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 178 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_rail_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 179 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_toyland_maglev_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 180 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_toyland_monorail_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 181 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_toyland_rail_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 182 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_road_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 183 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_toyland_road_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 184 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_maglev_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 185 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_monorail_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 186 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_rail_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 187 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_toyland_maglev_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 188 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_toyland_monorail_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 189 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_toyland_rail_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 190 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_road_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 191 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_toyland_road_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 192 | Effects & Animations | `graphics/effects/64/industries_powerstation_sparks_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 193 | Effects & Animations | `graphics/effects/64/industries_sugarmine_sugar_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 194 | Effects & Animations | `graphics/effects/64/vehicle_running_smoke_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 195 | Effects & Animations | `graphics/effects/64/vehicle_running_sparks_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 196 | GUI - Icons & Elements | `graphics/icons/1/company_colour_swatches_8bpp.png` | 6 | `partial_2x_only` | No (needs art) |
-| 197 | Industries | `graphics/industries/temperate/64/pygen/farm_base_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 198 | Industries | `graphics/industries/temperate/64/pygen/farm_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 199 | Industries | `graphics/industries/toyland/64/forest_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 200 | Industries | `graphics/industries/toyland/64/pygen/fizzy_drink_factory_tiles_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 201 | Industries | `graphics/industries/tropical/64/pygen/waterprocessingplant_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 202 | Rail Infrastructure | `graphics/infrastructure/64/maglev_bits_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 203 | Rail Infrastructure | `graphics/infrastructure/64/monorail_bits_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 204 | Rail Infrastructure | `graphics/infrastructure/64/rail_bits_masked_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 205 | Road & Tram Infrastructure | `graphics/infrastructure/64/road_reconstruction_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 206 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/docksandlocks_toyland_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 207 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/maglevdepots_regions_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 208 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/maglevdepots_toyland_regions_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 209 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/monoraildepots_regions_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 210 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/monoraildepots_toyland_regions_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 211 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/raildepots_toyland_regions_8bpp.png` | 6 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 212 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/roaddepots_toyland_regions_8bpp.png` | 6 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 213 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/tramdepots_regions_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 214 | Towns & Houses | `graphics/towns/arctic/64/pygen/1x2_tallofficeblock_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 215 | Towns & Houses | `graphics/towns/arctic/64/pygen/2x1_hotel_combo_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 216 | Towns & Houses | `graphics/towns/arctic/64/pygen/houses_base_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 217 | Towns & Houses | `graphics/towns/arctic/64/pygen/houses_snow_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 218 | Towns & Houses | `graphics/towns/arctic/64/pygen/houses_snow_base_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 219 | Towns & Houses | `graphics/towns/arctic/64/pygen/largehouses_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 220 | Towns & Houses | `graphics/towns/arctic/64/pygen/shopsandoffices_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 221 | Towns & Houses | `graphics/towns/toyland/64/pygen/2x1_boot_tiles_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
-| 222 | Towns & Houses | `graphics/towns/tropical/64/pygen/1x2_tallofficeblock_combo_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
-| 223 | Effects & Animations | `graphics/effects/64/industries_copperoremine_smoke_8bpp.png` | 5 | `partial_1x_32bpp_only` | No (needs art) |
-| 224 | Effects & Animations | `graphics/effects/64/vehicle_running_steam_8bpp.png` | 5 | `missing_1x_8bpp_only` | No (needs art) |
-| 225 | GUI - Icons & Elements | `graphics/icons/1/icons_network_8bpp.png` | 5 | `partial_2x_only` | No (needs art) |
-| 226 | Industries | `graphics/industries/toyland/64/battery_farm_8bpp.png` | 5 | `missing_1x_8bpp_only` | No (needs art) |
-| 227 | Industries | `graphics/industries/toyland/64/pygen/toy_factory_tiles_8bpp.png` | 5 | `missing_1x_8bpp_only` | No (needs art) |
-| 228 | Industries | `graphics/industries/toyland/64/sugarmine_sieve_8bpp.png` | 5 | `missing_1x_8bpp_only` | No (needs art) |
-| 229 | Towns & Houses | `graphics/towns/arctic/64/pygen/tallofficeblock_base_8bpp.png` | 5 | `partial_1x_32bpp_only` | No (needs art) |
-| 230 | Towns & Houses | `graphics/towns/temperate/64/pygen/modernoffice_8bpp.png` | 5 | `partial_1x_32bpp_only` | No (needs art) |
-| 231 | Towns & Houses | `graphics/towns/temperate/64/pygen/statues_8bpp.png` | 5 | `partial_1x_32bpp_only` | No (needs art) |
-| 232 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_road_8bpp.png` | 4 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 233 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_toyland_road_8bpp.png` | 4 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 234 | Effects & Animations | `graphics/effects/64/vehicle_breakdownsmoke_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
-| 235 | Industries | `graphics/industries/toyland/64/pygen/bubble_generator_tiles_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
-| 236 | Industries | `graphics/industries/toyland/64/pygen/sugar_mine_stockpile_tiles_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
-| 237 | Industries | `graphics/industries/toyland/64/pygen/toffee_quarry_tiles_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
-| 238 | Industries | `graphics/industries/toyland/64/pygen/toy_factory_constr_tiles_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
-| 239 | Industries | `graphics/industries/toyland/64/sugarmine_pile_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
-| 240 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_concrete_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 241 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_grass_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 242 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_concrete_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 243 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_grass_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 244 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_concrete_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 245 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_grass_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
-| 246 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/railwaypoint_8bpp.png` | 4 | `partial_1x_32bpp_only` | No (needs art) |
-| 247 | Towns & Houses | `graphics/towns/arctic/64/pygen/largeofficeblock_8bpp.png` | 4 | `partial_1x_32bpp_only` | No (needs art) |
-| 248 | Towns & Houses | `graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png` | 4 | `partial_1x_32bpp_only` | No (needs art) |
-| 249 | Towns & Houses | `graphics/towns/tropical/64/pygen/shantyhouses_combo_8bpp.png` | 4 | `partial_1x_32bpp_only` | No (needs art) |
-| 250 | Water, Coasts & Canals | `graphics/terrain/64/universal_bouy_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
-| 251 | GUI - Icons & Elements | `graphics/icons/1/icons_textdelete_8bpp.png` | 3 | `partial_2x_only` | No (needs art) |
-| 252 | Industries | `graphics/industries/arctic/64/pygen/goldminewinch_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
-| 253 | Industries | `graphics/industries/toyland/64/cola_wells_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
-| 254 | Industries | `graphics/industries/toyland/64/pygen/sugar_mine_stand_tiles_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
-| 255 | Industries | `graphics/industries/toyland/64/toy_factory_stomper_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
-| 256 | Industries | `graphics/industries/tropical/64/pygen/watertower_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
-| 257 | Road & Tram Infrastructure | `graphics/towns/streetfurniture/64/town_tree_8bpp.png` | 3 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 258 | Towns & Houses | `graphics/terrain/64/toyland_towntiles_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
-| 259 | Towns & Houses | `graphics/towns/arctic/64/pygen/shopsandoffices_snow_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
-| 260 | Towns & Houses | `graphics/towns/toyland/64/church_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
-| 261 | Towns & Houses | `graphics/towns/tropical/64/pygen/tallofficeblock_combo_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
-| 262 | Vehicles - Aircraft | `graphics/vehicles/64/disaster_airship_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
-| 263 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_maglev_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 264 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_monorail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 265 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_rail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 266 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_toyland_maglev_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 267 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_toyland_monorail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 268 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_toyland_rail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 269 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_maglev_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 270 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_monorail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 271 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_rail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 272 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_toyland_maglev_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 273 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_toyland_monorail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 274 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_toyland_rail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 275 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_maglev_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 276 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_monorail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 277 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_rail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 278 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_toyland_maglev_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 279 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_toyland_monorail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 280 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_toyland_rail_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 281 | GUI - Icons & Elements | `graphics/icons/1/icons_7px_8bpp.png` | 2 | `partial_2x_only` | No (needs art) |
-| 282 | Industries | `graphics/industries/arctic/64/pygen/bank_base_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 283 | Industries | `graphics/industries/arctic/64/pygen/bank_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 284 | Road & Tram Infrastructure | `graphics/towns/streetfurniture/64/town_lamp_toyland_8bpp.png` | 2 | `missing_1x_8bpp_only` | No (needs art) |
-| 285 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/heliport_combo_8bpp.png` | 2 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
-| 286 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/modernairdepots_toyland_regions_8bpp.png` | 2 | `missing_1x_8bpp_only` | No (needs art) |
-| 287 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/oldairdepots_regions_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 288 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/oldairdepots_toyland_regions_8bpp.png` | 2 | `missing_1x_8bpp_only` | No (needs art) |
-| 289 | Towns & Houses | `graphics/terrain/64/temperate_park_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 290 | Towns & Houses | `graphics/towns/arctic/64/pygen/1x2_tallofficeblock_base_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 291 | Towns & Houses | `graphics/towns/arctic/64/pygen/1x2_tallofficeblock_snow_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 292 | Towns & Houses | `graphics/towns/arctic/64/pygen/2x1_hotel_snow_combo_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 293 | Towns & Houses | `graphics/towns/arctic/64/pygen/church_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 294 | Towns & Houses | `graphics/towns/arctic/64/pygen/largehouses_snow_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 295 | Towns & Houses | `graphics/towns/temperate/64/pygen/modernoffice_base_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
-| 296 | Water, Coasts & Canals | `graphics/terrain/64/universal_watertile_8bpp.png` | 2 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 297 | Foundations | `graphics/terrain/64/general_blacktile_8bpp.png` | 1 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 298 | GUI - Icons & Elements | `graphics/icons/1/icons_3px_8bpp.png` | 1 | `partial_2x_only` | No (needs art) |
-| 299 | GUI - Selectors | `graphics/selectors/64/selector_point_8bpp.png` | 1 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 300 | Industries | `graphics/industries/arctic/64/pygen/oilwells_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 301 | Industries | `graphics/industries/temperate/64/pygen/oilwells_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 302 | Industries | `graphics/industries/toyland/64/bubble_generator_plunger_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
-| 303 | Industries | `graphics/industries/toyland/64/toffee_quarry_cutter_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
-| 304 | Industries | `graphics/industries/tropical/64/pygen/oilwells_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 305 | Towns & Houses | `graphics/towns/arctic/64/pygen/church_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 306 | Towns & Houses | `graphics/towns/arctic/64/pygen/church_combo_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 307 | Towns & Houses | `graphics/towns/arctic/64/pygen/church_snow_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 308 | Towns & Houses | `graphics/towns/arctic/64/pygen/largehouses_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 309 | Towns & Houses | `graphics/towns/arctic/64/pygen/largehouses_snow_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 310 | Towns & Houses | `graphics/towns/arctic/64/pygen/largeofficeblock_snow_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 311 | Towns & Houses | `graphics/towns/arctic/64/pygen/shopsandoffices_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 312 | Towns & Houses | `graphics/towns/arctic/64/pygen/shopsandoffices_combo_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 313 | Towns & Houses | `graphics/towns/temperate/64/pygen/officeblocks_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 314 | Towns & Houses | `graphics/towns/toyland/64/company_statue_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
-| 315 | Towns & Houses | `graphics/towns/tropical/64/pygen/churches_combo_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
-| 316 | Water, Coasts & Canals | `graphics/terrain/64/toyland_bouyonly_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
-| 317 | Water, Coasts & Canals | `graphics/terrain/64/toyland_watertile_8bpp.png` | 1 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
-| 318 | Water, Coasts & Canals | `graphics/terrain/64/universal_bouyonly_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
+| 2 | Vehicles - Road | `graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png` | 184 | `missing_1x_8bpp_only` | No (needs art) |
+| 3 | Vehicles - Road | `graphics/vehicles/64/road_lorries_thirdgeneration_8bpp.png` | 184 | `missing_1x_8bpp_only` | No (needs art) |
+| 4 | GUI - Icons & Elements | `graphics/icons/1/icons_20px_8bpp.png` | 171 | `partial_2x_only` | No (needs art) |
+| 5 | Vehicles - Road | `graphics/vehicles/64/road_toyland_8bpp.png` | 160 | `missing_1x_8bpp_only` | No (needs art) |
+| 6 | GUI - Cursors | `graphics/cursors/1/pygen/default_8bpp.png` | 115 | `missing_1x_8bpp_only` | No (needs art) |
+| 7 | Vehicles - Aircraft | `graphics/vehicles/64/air_real_8bpp.png` | 88 | `missing_1x_8bpp_only` | No (needs art) |
+| 8 | Vehicles - Rail | `graphics/vehicles/64/rail_wagons_toyland_8bpp.png` | 80 | `missing_1x_8bpp_only` | No (needs art) |
+| 9 | Vehicles - Aircraft | `graphics/vehicles/64/air_futuristic_8bpp.png` | 72 | `missing_1x_8bpp_only` | No (needs art) |
+| 10 | Vehicles - Road | `graphics/vehicles/64/road_lorries_secondgeneration_tropical_8bpp.png` | 72 | `missing_1x_8bpp_only` | No (needs art) |
+| 11 | Vehicles - Road | `graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png` | 72 | `missing_1x_8bpp_only` | No (needs art) |
+| 12 | Trees | `graphics/trees/64/toyland_trees_8bpp.png` | 63 | `partial_1x_32bpp_only` | No (needs art) |
+| 13 | Vehicles - Rail | `graphics/vehicles/64/rail_engines_temperate_8bpp.png` | 60 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 14 | Vehicles - Rail | `graphics/vehicles/64/rail_engines_arctictropic_8bpp.png` | 56 | `missing_1x_8bpp_only` | No (needs art) |
+| 15 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/docksandlocks_sealevel_8bpp.png` | 54 | `partial_1x_32bpp_only` | No (needs art) |
+| 16 | Vehicles - Rail | `graphics/vehicles/64/rail_engines_toyland_8bpp.png` | 52 | `missing_1x_8bpp_only` | No (needs art) |
+| 17 | Industries | `graphics/industries/arctic/64/pygen/goldmine_combo_tiles_8bpp.png` | 48 | `partial_1x_32bpp_only` | No (needs art) |
+| 18 | Industries | `graphics/industries/temperate/64/pygen/ironoremine_combo_tiles_8bpp.png` | 48 | `partial_1x_32bpp_only` | No (needs art) |
+| 19 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/docksandlocks_8bpp.png` | 48 | `partial_1x_32bpp_only` | No (needs art) |
+| 20 | Vehicles - Aircraft | `graphics/vehicles/64/air_toyland_8bpp.png` | 48 | `missing_1x_8bpp_only` | No (needs art) |
+| 21 | Vehicles - Rail | `graphics/vehicles/64/rail_engines_tropical_8bpp.png` | 48 | `missing_1x_8bpp_only` | No (needs art) |
+| 22 | Vehicles - Road | `graphics/vehicles/64/road_lorries_secondgeneration_arctic_8bpp.png` | 40 | `missing_1x_8bpp_only` | No (needs art) |
+| 23 | Vehicles - Road | `graphics/vehicles/64/road_lorries_thirdgeneration_arctic_8bpp.png` | 40 | `missing_1x_8bpp_only` | No (needs art) |
+| 24 | GUI - Icons & Elements | `graphics/icons/1/flags_8bpp.png` | 36 | `missing_1x_8bpp_only` | No (needs art) |
+| 25 | Vehicles - Ships | `graphics/vehicles/64/water_8bpp.png` | 32 | `missing_1x_8bpp_only` | No (needs art) |
+| 26 | Objects & Company HQ | `graphics/towns/temperate/64/pygen/hqs_combo_tiles_8bpp.png` | 29 | `partial_1x_32bpp_only` | No (needs art) |
+| 27 | Objects & Company HQ | `graphics/towns/toyland/64/pygen/hqs_toyland_tiles_8bpp.png` | 29 | `missing_1x_8bpp_only` | No (needs art) |
+| 28 | GUI - Icons & Elements | `graphics/icons/1/icons_cargo_8bpp.png` | 28 | `partial_2x_only` | No (needs art) |
+| 29 | Industries | `graphics/industries/temperate/64/pygen/steelmill_combo_tiles_8bpp.png` | 28 | `partial_1x_32bpp_only` | No (needs art) |
+| 30 | Industries | `graphics/industries/tropical/64/pygen/diamondmine_combo_tiles_8bpp.png` | 27 | `partial_1x_32bpp_only` | No (needs art) |
+| 31 | Road & Tram Infrastructure | `graphics/infrastructure/64/pygen/road_toyland_concrete_8bpp.png` | 27 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 32 | Bridges & Aqueducts | `graphics/bridges/64/pygen/suspension_toyland_road_8bpp.png` | 26 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 33 | Stations, Depots & Airports | `graphics/infrastructure/64/pygen/airport_modern_temperate_grass_8bpp.png` | 26 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 34 | Bridges & Aqueducts | `graphics/bridges/64/extra_legs_8bpp.png` | 24 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 35 | Effects & Animations | `graphics/effects/64/airport_radar_8bpp.png` | 24 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
+| 36 | GUI - Icons & Elements | `graphics/icons/1/icons_8px_8bpp.png` | 24 | `missing_1x_8bpp_only, partial_2x_only` | No (needs art) |
+| 37 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/docksandlocks_snow_8bpp.png` | 24 | `partial_1x_32bpp_only` | No (needs art) |
+| 38 | Towns & Houses | `graphics/towns/toyland/64/tall_8bpp.png` | 24 | `missing_1x_8bpp_only` | No (needs art) |
+| 39 | Vehicles - Rail | `graphics/vehicles/64/maglev_engines_8bpp.png` | 24 | `missing_1x_8bpp_only` | No (needs art) |
+| 40 | Vehicles - Road | `graphics/vehicles/64/road_buses_8bpp.png` | 24 | `missing_1x_8bpp_only` | No (needs art) |
+| 41 | GUI - Icons & Elements | `graphics/icons/1/icons_10px_8bpp.png` | 20 | `partial_2x_only` | No (needs art) |
+| 42 | Towns & Houses | `graphics/towns/toyland/64/short_8bpp.png` | 20 | `missing_1x_8bpp_only` | No (needs art) |
+| 43 | Road & Tram Infrastructure | `graphics/infrastructure/64/pygen/road_toyland_grass_8bpp.png` | 19 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 44 | Terrain & Ground | `graphics/terrain/64/pygen/temperate_groundtiles_rocks_alt_gridline_8bpp.png` | 19 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 45 | Industries | `graphics/industries/temperate/64/pygen/oilwells_8bpp.png` | 18 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
+| 46 | Road & Tram Infrastructure | `graphics/infrastructure/64/road_oneway_8bpp.png` | 18 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 47 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/shipdepots_regions_8bpp.png` | 18 | `partial_1x_32bpp_only` | No (needs art) |
+| 48 | Bridges & Aqueducts | `graphics/bridges/64/pygen/girder_toyland_road_8bpp.png` | 16 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 49 | Signals | `graphics/signals/64/base_semaphore_leftside_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 50 | Signals | `graphics/signals/64/pbs_semaphore_leftside_oneway_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 51 | Signals | `graphics/signals/64/pbs_semaphore_leftside_twoway_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 52 | Signals | `graphics/signals/64/pbs_semaphore_rightside_oneway_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 53 | Signals | `graphics/signals/64/pbs_semaphore_rightside_twoway_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 54 | Signals | `graphics/signals/64/presignal_semaphore_leftside_combo_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 55 | Signals | `graphics/signals/64/presignal_semaphore_leftside_entry_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 56 | Signals | `graphics/signals/64/presignal_semaphore_leftside_exit_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 57 | Signals | `graphics/signals/64/presignal_semaphore_rightside_combo_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 58 | Signals | `graphics/signals/64/presignal_semaphore_rightside_entry_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 59 | Signals | `graphics/signals/64/presignal_semaphore_rightside_exit_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 60 | Stations, Depots & Airports | `graphics/infrastructure/64/pygen/airport_modern_toyland_grass_8bpp.png` | 16 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 61 | Terrain & Ground | `graphics/infrastructure/64/pygen/airport_modern_arctic_grass_8bpp.png` | 16 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 62 | Terrain & Ground | `graphics/infrastructure/64/pygen/airport_modern_tropical_grass_8bpp.png` | 16 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 63 | Vehicles - Aircraft | `graphics/vehicles/64/disaster_other_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 64 | Vehicles - Ships | `graphics/vehicles/64/water_toyland_8bpp.png` | 16 | `missing_1x_8bpp_only` | No (needs art) |
+| 65 | Effects & Animations | `graphics/effects/64/industries_bubblegenerator_bubbles_8bpp.png` | 15 | `missing_1x_8bpp_only` | No (needs art) |
+| 66 | Industries | `graphics/industries/temperate/64/pygen/oil_refinery_8bpp.png` | 15 | `partial_1x_32bpp_only` | No (needs art) |
+| 67 | Industries | `graphics/stations/general/64/pygen/modernairport_8bpp.png` | 15 | `partial_1x_32bpp_only` | No (needs art) |
+| 68 | Objects & Company HQ | `graphics/towns/arctic/64/pygen/hqs_combo_tiles_8bpp.png` | 15 | `partial_1x_32bpp_only` | No (needs art) |
+| 69 | Objects & Company HQ | `graphics/towns/tropical/64/pygen/hqs_combo_tiles_8bpp.png` | 15 | `partial_1x_32bpp_only` | No (needs art) |
+| 70 | GUI - Icons & Elements | `graphics/icons/1/icons_16px_8bpp.png` | 14 | `partial_2x_only` | No (needs art) |
+| 71 | Industries | `graphics/industries/tropical/64/pygen/copperoremine_idmap_8bpp.png` | 14 | `partial_1x_32bpp_only` | No (needs art) |
+| 72 | Towns & Houses | `graphics/towns/arctic/64/pygen/houses_8bpp.png` | 14 | `partial_1x_32bpp_only` | No (needs art) |
+| 73 | Industries | `graphics/industries/arctic/64/pygen/farm_base_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 74 | Industries | `graphics/industries/arctic/64/pygen/farm_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 75 | Industries | `graphics/industries/arctic/64/pygen/foodprocessingplant_combo_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 76 | Industries | `graphics/industries/arctic/64/pygen/printingworks_combo_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 77 | Industries | `graphics/industries/tropical/64/pygen/lumbermill_combo_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 78 | Towns & Houses | `graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 79 | Towns & Houses | `graphics/towns/temperate/64/pygen/2x2_mallandstadia_combo_tiles_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 80 | Towns & Houses | `graphics/towns/temperate/64/pygen/officeblocks_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 81 | Towns & Houses | `graphics/towns/tropical/64/pygen/flats_combo_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 82 | Towns & Houses | `graphics/towns/tropical/64/pygen/houses_combo_8bpp.png` | 12 | `partial_1x_32bpp_only` | No (needs art) |
+| 83 | Vehicles - Rail | `graphics/vehicles/64/monorail_engines_8bpp.png` | 12 | `missing_1x_8bpp_only` | No (needs art) |
+| 84 | Industries | `graphics/industries/temperate/64/pygen/sawmill_8bpp.png` | 11 | `partial_1x_32bpp_only` | No (needs art) |
+| 85 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/modernairport_toyland_8bpp.png` | 11 | `missing_1x_8bpp_only` | No (needs art) |
+| 86 | Industries | `graphics/industries/temperate/64/pygen/oilrig_tiles_8bpp.png` | 10 | `partial_1x_32bpp_only` | No (needs art) |
+| 87 | Industries | `graphics/industries/temperate/64/pygen/powerstation_8bpp.png` | 10 | `partial_1x_32bpp_only` | No (needs art) |
+| 88 | Towns & Houses | `graphics/towns/temperate/64/pygen/tallofficeblock_8bpp.png` | 10 | `partial_1x_32bpp_only` | No (needs art) |
+| 89 | GUI - Icons & Elements | `graphics/icons/1/airports_8bpp.png` | 9 | `partial_2x_only` | No (needs art) |
+| 90 | Industries | `graphics/industries/toyland/64/pygen/sweet_factory_tiles_8bpp.png` | 9 | `missing_1x_8bpp_only` | No (needs art) |
+| 91 | Industries | `graphics/industries/toyland/64/pygen/toy_shop_tiles_8bpp.png` | 9 | `missing_1x_8bpp_only` | No (needs art) |
+| 92 | Bridges & Aqueducts | `graphics/bridges/64/aqueduct_8bpp.png` | 8 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 93 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_general_toyland_road_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 94 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_toyland_maglev_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 95 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_toyland_monorail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 96 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_toyland_rail_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 97 | Bridges & Aqueducts | `graphics/bridges/64/pygen/ramps_wood_toyland_road_8bpp.png` | 8 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 98 | Effects & Animations | `graphics/effects/64/airport_windsock_8bpp.png` | 8 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
+| 99 | Effects & Animations | `graphics/effects/64/industries_powerstation_smoke_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
+| 100 | Industries | `graphics/industries/arctic/64/pygen/papermill_8bpp.png` | 8 | `partial_1x_32bpp_only` | No (needs art) |
+| 101 | Industries | `graphics/industries/toyland/64/plastic_fountain_aboveground_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
+| 102 | Industries | `graphics/industries/toyland/64/plastic_fountain_ground_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
+| 103 | Stations, Depots & Airports | `graphics/infrastructure/64/rail_fences_toyland_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
+| 104 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/modernairdepots_regions_8bpp.png` | 8 | `partial_1x_32bpp_only` | No (needs art) |
+| 105 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/oldairport_multitile_combo_tiles_8bpp.png` | 8 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
+| 106 | Towns & Houses | `graphics/towns/temperate/64/pygen/2x2_mallandstadia_base_tiles_8bpp.png` | 8 | `partial_1x_32bpp_only` | No (needs art) |
+| 107 | Towns & Houses | `graphics/towns/temperate/64/pygen/2x2_mallandstadia_tiles_8bpp.png` | 8 | `partial_1x_32bpp_only` | No (needs art) |
+| 108 | Vehicles - Aircraft | `graphics/vehicles/64/vehicles_air_rotoreffect_8bpp.png` | 8 | `missing_1x_8bpp_only` | No (needs art) |
+| 109 | GUI - Icons & Elements | `graphics/icons/1/bridges_8bpp.png` | 7 | `partial_2x_only` | No (needs art) |
+| 110 | GUI - Icons & Elements | `graphics/icons/1/bridges_toyland_8bpp.png` | 7 | `partial_2x_only` | No (needs art) |
+| 111 | Industries | `graphics/industries/arctic/64/pygen/papermill_combo_8bpp.png` | 7 | `partial_1x_32bpp_only` | No (needs art) |
+| 112 | Stations, Depots & Airports | `graphics/infrastructure/64/pygen/airport_old_temperate_grass_8bpp.png` | 7 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 113 | Stations, Depots & Airports | `graphics/infrastructure/64/pygen/airport_old_toyland_grass_8bpp.png` | 7 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 114 | Terrain & Ground | `graphics/infrastructure/64/pygen/airport_old_arctic_grass_8bpp.png` | 7 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 115 | Terrain & Ground | `graphics/infrastructure/64/pygen/airport_old_tropical_grass_8bpp.png` | 7 | `partial_1x_32bpp_only` | Yes (NML wiring / check) |
+| 116 | Towns & Houses | `graphics/towns/temperate/64/pygen/tallofficeblock_base_8bpp.png` | 7 | `partial_1x_32bpp_only` | No (needs art) |
+| 117 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelslow_toyland_road_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 118 | Bridges & Aqueducts | `graphics/bridges/64/pygen/tubular_toyland_road_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 119 | Bridges & Aqueducts | `graphics/bridges/64/pygen/wood_toyland_road_8bpp.png` | 6 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 120 | Effects & Animations | `graphics/effects/64/industries_powerstation_sparks_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 121 | Effects & Animations | `graphics/effects/64/industries_sugarmine_sugar_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 122 | Effects & Animations | `graphics/effects/64/vehicle_running_smoke_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 123 | Effects & Animations | `graphics/effects/64/vehicle_running_sparks_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 124 | GUI - Icons & Elements | `graphics/icons/1/company_colour_swatches_8bpp.png` | 6 | `partial_2x_only` | No (needs art) |
+| 125 | Industries | `graphics/industries/temperate/64/pygen/farm_base_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 126 | Industries | `graphics/industries/temperate/64/pygen/farm_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 127 | Industries | `graphics/industries/toyland/64/forest_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 128 | Industries | `graphics/industries/toyland/64/pygen/fizzy_drink_factory_tiles_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 129 | Industries | `graphics/industries/tropical/64/pygen/waterprocessingplant_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 130 | Road & Tram Infrastructure | `graphics/infrastructure/64/road_reconstruction_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 131 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/docksandlocks_toyland_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 132 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/maglevdepots_regions_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 133 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/maglevdepots_toyland_regions_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 134 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/monoraildepots_regions_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 135 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/monoraildepots_toyland_regions_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 136 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/tramdepots_regions_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 137 | Towns & Houses | `graphics/towns/arctic/64/pygen/1x2_tallofficeblock_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 138 | Towns & Houses | `graphics/towns/arctic/64/pygen/2x1_hotel_combo_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 139 | Towns & Houses | `graphics/towns/arctic/64/pygen/houses_base_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 140 | Towns & Houses | `graphics/towns/arctic/64/pygen/houses_snow_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 141 | Towns & Houses | `graphics/towns/arctic/64/pygen/houses_snow_base_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 142 | Towns & Houses | `graphics/towns/arctic/64/pygen/largehouses_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 143 | Towns & Houses | `graphics/towns/arctic/64/pygen/shopsandoffices_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 144 | Towns & Houses | `graphics/towns/toyland/64/pygen/2x1_boot_tiles_8bpp.png` | 6 | `missing_1x_8bpp_only` | No (needs art) |
+| 145 | Towns & Houses | `graphics/towns/tropical/64/pygen/1x2_tallofficeblock_combo_tiles_8bpp.png` | 6 | `partial_1x_32bpp_only` | No (needs art) |
+| 146 | Effects & Animations | `graphics/effects/64/industries_copperoremine_smoke_8bpp.png` | 5 | `partial_1x_32bpp_only` | No (needs art) |
+| 147 | Effects & Animations | `graphics/effects/64/vehicle_running_steam_8bpp.png` | 5 | `missing_1x_8bpp_only` | No (needs art) |
+| 148 | GUI - Icons & Elements | `graphics/icons/1/icons_network_8bpp.png` | 5 | `partial_2x_only` | No (needs art) |
+| 149 | Industries | `graphics/industries/toyland/64/battery_farm_8bpp.png` | 5 | `missing_1x_8bpp_only` | No (needs art) |
+| 150 | Industries | `graphics/industries/toyland/64/pygen/toy_factory_tiles_8bpp.png` | 5 | `missing_1x_8bpp_only` | No (needs art) |
+| 151 | Industries | `graphics/industries/toyland/64/sugarmine_sieve_8bpp.png` | 5 | `missing_1x_8bpp_only` | No (needs art) |
+| 152 | Towns & Houses | `graphics/towns/arctic/64/pygen/tallofficeblock_base_8bpp.png` | 5 | `partial_1x_32bpp_only` | No (needs art) |
+| 153 | Towns & Houses | `graphics/towns/temperate/64/pygen/modernoffice_8bpp.png` | 5 | `partial_1x_32bpp_only` | No (needs art) |
+| 154 | Towns & Houses | `graphics/towns/temperate/64/pygen/statues_8bpp.png` | 5 | `partial_1x_32bpp_only` | No (needs art) |
+| 155 | Bridges & Aqueducts | `graphics/bridges/64/pygen/steelfast_toyland_road_8bpp.png` | 4 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 156 | Effects & Animations | `graphics/effects/64/vehicle_breakdownsmoke_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
+| 157 | Industries | `graphics/industries/toyland/64/pygen/bubble_generator_tiles_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
+| 158 | Industries | `graphics/industries/toyland/64/pygen/sugar_mine_stockpile_tiles_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
+| 159 | Industries | `graphics/industries/toyland/64/pygen/toffee_quarry_tiles_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
+| 160 | Industries | `graphics/industries/toyland/64/pygen/toy_factory_constr_tiles_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
+| 161 | Industries | `graphics/industries/toyland/64/sugarmine_pile_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
+| 162 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_concrete_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 163 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_grass_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 164 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_concrete_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 165 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_grass_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 166 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_concrete_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 167 | Rail Infrastructure | `graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_grass_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 168 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/railwaypoint_8bpp.png` | 4 | `partial_1x_32bpp_only` | No (needs art) |
+| 169 | Towns & Houses | `graphics/towns/arctic/64/pygen/largeofficeblock_8bpp.png` | 4 | `partial_1x_32bpp_only` | No (needs art) |
+| 170 | Towns & Houses | `graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png` | 4 | `partial_1x_32bpp_only` | No (needs art) |
+| 171 | Towns & Houses | `graphics/towns/tropical/64/pygen/shantyhouses_combo_8bpp.png` | 4 | `partial_1x_32bpp_only` | No (needs art) |
+| 172 | Vehicles - Rail | `graphics/vehicles/64/rail_wagons_tropical_8bpp.png` | 4 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 173 | Water, Coasts & Canals | `graphics/terrain/64/universal_bouy_8bpp.png` | 4 | `missing_1x_8bpp_only` | No (needs art) |
+| 174 | GUI - Icons & Elements | `graphics/icons/1/icons_textdelete_8bpp.png` | 3 | `partial_2x_only` | No (needs art) |
+| 175 | Industries | `graphics/industries/arctic/64/pygen/goldminewinch_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
+| 176 | Industries | `graphics/industries/toyland/64/cola_wells_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
+| 177 | Industries | `graphics/industries/toyland/64/pygen/sugar_mine_stand_tiles_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
+| 178 | Industries | `graphics/industries/toyland/64/toy_factory_stomper_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
+| 179 | Industries | `graphics/industries/tropical/64/pygen/watertower_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
+| 180 | Towns & Houses | `graphics/terrain/64/toyland_towntiles_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
+| 181 | Towns & Houses | `graphics/towns/arctic/64/pygen/shopsandoffices_snow_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
+| 182 | Towns & Houses | `graphics/towns/toyland/64/church_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
+| 183 | Towns & Houses | `graphics/towns/tropical/64/pygen/tallofficeblock_combo_8bpp.png` | 3 | `partial_1x_32bpp_only` | No (needs art) |
+| 184 | Vehicles - Aircraft | `graphics/vehicles/64/disaster_airship_8bpp.png` | 3 | `missing_1x_8bpp_only` | No (needs art) |
+| 185 | GUI - Icons & Elements | `graphics/icons/1/icons_7px_8bpp.png` | 2 | `partial_2x_only` | No (needs art) |
+| 186 | Industries | `graphics/industries/arctic/64/pygen/bank_base_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 187 | Industries | `graphics/industries/arctic/64/pygen/bank_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 188 | Logos & Screens | `graphics/icons/1/title_letters_alt_8bpp.png` | 2 | `missing_1x_8bpp_only` | Yes (NML wiring / check) |
+| 189 | Road & Tram Infrastructure | `graphics/towns/streetfurniture/64/town_lamp_toyland_8bpp.png` | 2 | `missing_1x_8bpp_only` | No (needs art) |
+| 190 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/heliport_combo_8bpp.png` | 2 | `missing_1x_8bpp_only, partial_1x_32bpp_only` | No (needs art) |
+| 191 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/modernairdepots_toyland_regions_8bpp.png` | 2 | `missing_1x_8bpp_only` | No (needs art) |
+| 192 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/oldairdepots_regions_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 193 | Stations, Depots & Airports | `graphics/stations/general/64/pygen/oldairdepots_toyland_regions_8bpp.png` | 2 | `missing_1x_8bpp_only` | No (needs art) |
+| 194 | Towns & Houses | `graphics/terrain/64/temperate_park_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 195 | Towns & Houses | `graphics/towns/arctic/64/pygen/1x2_tallofficeblock_base_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 196 | Towns & Houses | `graphics/towns/arctic/64/pygen/1x2_tallofficeblock_snow_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 197 | Towns & Houses | `graphics/towns/arctic/64/pygen/2x1_hotel_snow_combo_tiles_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 198 | Towns & Houses | `graphics/towns/arctic/64/pygen/church_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 199 | Towns & Houses | `graphics/towns/arctic/64/pygen/largehouses_snow_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 200 | Towns & Houses | `graphics/towns/temperate/64/pygen/modernoffice_base_8bpp.png` | 2 | `partial_1x_32bpp_only` | No (needs art) |
+| 201 | GUI - Icons & Elements | `graphics/icons/1/icons_3px_8bpp.png` | 1 | `partial_2x_only` | No (needs art) |
+| 202 | GUI - Selectors | `graphics/selectors/64/selector_point_8bpp.png` | 1 | `partial_4x_8bpp_only` | Yes (NML wiring / check) |
+| 203 | Industries | `graphics/industries/arctic/64/pygen/oilwells_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 204 | Industries | `graphics/industries/temperate/64/pygen/oilwells_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 205 | Industries | `graphics/industries/toyland/64/bubble_generator_plunger_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
+| 206 | Industries | `graphics/industries/toyland/64/toffee_quarry_cutter_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
+| 207 | Industries | `graphics/industries/tropical/64/pygen/oilwells_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 208 | Towns & Houses | `graphics/towns/arctic/64/pygen/church_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 209 | Towns & Houses | `graphics/towns/arctic/64/pygen/church_combo_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 210 | Towns & Houses | `graphics/towns/arctic/64/pygen/church_snow_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 211 | Towns & Houses | `graphics/towns/arctic/64/pygen/largehouses_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 212 | Towns & Houses | `graphics/towns/arctic/64/pygen/largehouses_snow_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 213 | Towns & Houses | `graphics/towns/arctic/64/pygen/largeofficeblock_snow_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 214 | Towns & Houses | `graphics/towns/arctic/64/pygen/shopsandoffices_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 215 | Towns & Houses | `graphics/towns/arctic/64/pygen/shopsandoffices_combo_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 216 | Towns & Houses | `graphics/towns/temperate/64/pygen/officeblocks_base_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 217 | Towns & Houses | `graphics/towns/toyland/64/company_statue_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
+| 218 | Towns & Houses | `graphics/towns/tropical/64/pygen/churches_combo_8bpp.png` | 1 | `partial_1x_32bpp_only` | No (needs art) |
+| 219 | Water, Coasts & Canals | `graphics/terrain/64/toyland_bouyonly_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |
+| 220 | Water, Coasts & Canals | `graphics/terrain/64/universal_bouyonly_8bpp.png` | 1 | `missing_1x_8bpp_only` | No (needs art) |

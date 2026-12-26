@@ -13,3 +13,5 @@ base_graphics spr310(310, "../graphics/infrastructure/64/pygen/levelcrossing_roa
 //314-321 arctic maglev tunnel
 base_graphics spr314(314, "../graphics/stations/general/64/pygen/tunnels_maglev_arctic_grass_8bpp.png") { template_tunnels_general(0, 0, 1) }
 #32 alternative_sprites(spr314, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/tunnels_maglev_arctic_grass_bt32bpp.png") { template_tunnels_general(0, 0, 1) }
+#ez alternative_sprites(spr314, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/tunnels_maglev_arctic_grass_8bpp.png") { template_tunnels_general(0, 0, 4) }
+#32 #ez alternative_sprites(spr314, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/tunnels_maglev_arctic_grass_bt32bpp.png") { template_tunnels_general(0, 0, 4) }

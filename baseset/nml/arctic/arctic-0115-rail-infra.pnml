@@ -24,6 +24,8 @@ base_graphics spr151(151, "../graphics/infrastructure/64/pygen/levelcrossing_roa
 //155-162 arctic monorail tunnel
 base_graphics spr155(155, "../graphics/stations/general/64/pygen/tunnels_monorail_arctic_grass_8bpp.png") { template_tunnels_general(0, 0, 1) }
 #32 alternative_sprites(spr155, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/tunnels_monorail_arctic_grass_bt32bpp.png") { template_tunnels_general(0, 0, 1) }
+#ez alternative_sprites(spr155, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/tunnels_monorail_arctic_grass_8bpp.png") { template_tunnels_general(0, 0, 4) }
+#32 #ez alternative_sprites(spr155, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/tunnels_monorail_arctic_grass_bt32bpp.png") { template_tunnels_general(0, 0, 4) }
 
 //163-168 arctic rail overlay tracks
 base_graphics spr163(163, "../graphics/infrastructure/64/rail_bits_masked_8bpp.png") { template_railoverlay_base(0, 0, 1) }

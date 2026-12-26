@@ -17,3 +17,5 @@ base_graphics spr298(298, "../graphics/infrastructure/64/pygen/levelcrossing_roa
 //302-309 tropical maglev tunnel
 base_graphics spr302(302, "../graphics/stations/general/64/pygen/tunnels_maglev_tropical_grass_8bpp.png") { template_tunnels_general(0, 0, 1) }
 #32 alternative_sprites(spr302, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/tunnels_maglev_tropical_grass_bt32bpp.png") { template_tunnels_general(0, 0, 1) }
+#ez alternative_sprites(spr302, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/tunnels_maglev_tropical_grass_8bpp.png") { template_tunnels_general(0, 0, 4) }
+#32 #ez alternative_sprites(spr302, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/tunnels_maglev_tropical_grass_bt32bpp.png") { template_tunnels_general(0, 0, 4) }
