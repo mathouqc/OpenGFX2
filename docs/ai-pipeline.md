@@ -1,0 +1,93 @@
+# AI Graphics Production Pipeline — OpenGFX2 High Def (32bpp 4x)
+
+This pipeline connects AI image generation (via the `image-generator` subagent) directly into OpenGFX2's official build chain (`graphics/custom_dither.py` -> `templates/nml_preprocessor.py` -> `nmlc`) without altering any existing 1x graphics.
+
+---
+
+## Workflow Overview
+
+```mermaid
+flowchart LR
+    A["1x Source Sheet (*_32bpp.png)"] --> B["1. extract (sprite_pipeline.py)"]
+    B --> C["refs_4x + guides + manifest.json"]
+    C --> D["2. AI Generation (image-generator subagent)"]
+    D --> E["raw_ai/sprite_NNN.png"]
+    E --> F["3. ingest (keying, alignment, color match)"]
+    F --> G["4. compose (256/*_32bpp.png + palmask)"]
+    G --> H["5. validate (size, boxes, IoU, halos, preview)"]
+    H --> I["6. NML Wiring (#32 #ez) & High Def Build"]
+```
+
+---
+
+## Step-by-Step Guide
+
+### 1. Extract a 1x Spritesheet (`extract`)
+Automatically detects sprites using the exact same `find_sprites()` algorithm as `graphics/custom_dither.py`, creates 4x nearest-neighbor silhouette references and padded high-res guides on flat magenta (`#FF00FF`), detects company colours (`1CC` indices `198..205`, `2CC` indices `80..87`) or animated indices (`227..254`), and writes `manifest.json` with pre-filled prompts.
+
+```powershell
+.venv\Scripts\python.exe -X utf8 ai_pipeline/sprite_pipeline.py extract `
+  graphics/vehicles/64/road_buses_32bpp.png `
+  --workdir ai_pipeline/tmp/road_buses
+```
+
+Outputs in `ai_pipeline/tmp/road_buses/` (gitignored):
+- `manifest.json`: 1x/4x bounding boxes, recommended 32bpp mode (`bt32bpp` or `rm32bpp`), per-sprite prompts.
+- `refs_4x/sprite_NNN.png`: exact `(w*4, h*4)` silhouette/alignment reference.
+- `guides/sprite_NNN.png`: padded 512x512 visual reference image for `image-generator`.
+
+### 2. Generate 4x Artwork (`image-generator`)
+For each `sprite_NNN.png` entry in `manifest.json`:
+- Provide `guides/sprite_NNN.png` and the `prompt` (refined for the exact vehicle/building model if needed) to the `image-generator` subagent.
+- Save the generated output to `ai_pipeline/tmp/<batch>/raw_ai/sprite_NNN.png` (`.jpg`/`.webp` are also accepted by `ingest`).
+- For multi-angle spritesheets (e.g., 8 orientations of a vehicle), generate a hero view (SW/SE) first and pass that validated hero render as a style reference when generating the remaining 7 angles to preserve consistent livery and materials.
+
+### 3. Clean & Align (`ingest`)
+Removes uniform/magenta backgrounds via border flood-fill + magenta fringe de-spill, scales proportionally into the exact 4x reference bounding box (`bottom` alignment for buildings/trees/signals, `center` for vehicles/icons), applies gentle color anchoring (`--color-match 0.2`), and writes halo-free magic-blue (`#0000FF`) 4x cells.
+
+```powershell
+.venv\Scripts\python.exe -X utf8 ai_pipeline/sprite_pipeline.py ingest `
+  --workdir ai_pipeline/tmp/road_buses
+```
+
+### 4. Compose the 4x Spritesheet (`compose`)
+Reassembles all ingested 4x cells into an exact `4x` spritesheet with pure-white `(255, 255, 255)` gutters (and writes a matching 4x `*_palmask.png` if a 1x palmask exists).
+
+```powershell
+.venv\Scripts\python.exe -X utf8 ai_pipeline/sprite_pipeline.py compose `
+  --workdir ai_pipeline/tmp/road_buses `
+  --output graphics/vehicles/256/road_buses_32bpp.png
+```
+
+### 5. Automated QA Validation (`validate`)
+Checks:
+- Exact `4x` sheet dimensions,
+- Exact `find_sprites()` box count matching the 1x sheet,
+- Silhouette overlap (`IoU`) against the 4x nearest-neighbor reference,
+- Absence of near-blue (`#0000FF`) halo artifacts,
+- Side-by-side contact sheet (`preview_compare.png`: 1x nearest 4x vs AI 4x) for human visual QA.
+
+```powershell
+.venv\Scripts\python.exe -X utf8 ai_pipeline/sprite_pipeline.py validate `
+  --workdir ai_pipeline/tmp/road_buses `
+  --sheet graphics/vehicles/256/road_buses_32bpp.png
+```
+
+### 6. NML Wiring & Build
+1. Add the `#ez` and `#32 #ez` lines to the target `.pnml` file (choosing `_bt32bpp.png` or `_rm32bpp.png` + `_8bpp.png` per `recommended_sheet_mode` in `manifest.json`).
+2. Compile and verify:
+   ```powershell
+   .venv\Scripts\python.exe -X utf8 ai_pipeline/build.py --target highdef
+   .venv\Scripts\python.exe -X utf8 ai_pipeline/inventory_hd.py
+   ```
+3. Inspect the resulting `baseset/OpenGFX2_HighDef-*.tar` directly inside OpenTTD at 1x, 2x, and 4x zoom.
+
+---
+
+## Special Case: Procedural Buildings (`*_shape.png`)
+
+Many buildings (`graphics/towns/*/64/`, `graphics/industries/*/64/`, `graphics/stations/general/64/`) are generated via `shapeproc.py` from `*_shape.png`. Two compatible options exist for 4x HD:
+1. **Direct 32bpp spritesheet in `256/`**: extract the final 1x sheet from `64/pygen/*_32bpp.png`, produce the 4x sheet in `256/<name>_32bpp.png` (+ `*_palmask.png` derived from `64/pygen/*_palmask.png`), and point `#32 #ez` to `256/<name>_{bt32bpp,rm32bpp}.png`. `custom_dither_directory` automatically converts `256/` without affecting `64/pygen/`.
+2. **Native `shapeproc` workflow**: author a 4x `*_shape.png` in `256/` (only useful for simple geometric structures where procedural brick/window textures are sufficient).
+
+For AI-assisted production, **Option 1 (direct 32bpp sheet in `256/`)** yields richer architectural detail and requires zero changes to `generate_graphics.py`.
