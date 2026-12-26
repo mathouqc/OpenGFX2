@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>OpenGFX2 HD Sprite Review</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #18202a;
+    --panel2: #202a37;
+    --border: #2c394b;
+    --text: #e8eef5;
+    --muted: #8ea0b5;
+    --accent: #3b9eff;
+    --ok: #22c55e;
+    --bad: #ef4444;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    overscroll-behavior: none;
+  }
+  button, select, input, textarea {
+    font: inherit; color: inherit;
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px;
+  }
+  button { cursor: pointer; font-weight: 600; transition: transform .05s, background .15s; }
+  button:active { transform: scale(0.97); }
+  button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.ok { background: #14532d; border-color: var(--ok); color: #dcfce7; }
+  button.ok.active { background: var(--ok); color: #052e16; }
+  button.bad { background: #450a0a; border-color: var(--bad); color: #fee2e2; }
+  button.bad.active { background: var(--bad); color: #fff; }
+
+  .app {
+    display: flex; flex-direction: column;
+    min-height: 100dvh; max-width: 960px; margin: 0 auto;
+    padding-bottom: 78px;
+  }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(15,20,25,.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+  }
+  .top-row {
+    display: flex; align-items: center; gap: 6px; justify-content: space-between;
+  }
+  .title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .pill {
+    font-size: 11px; padding: 2px 7px; border-radius: 999px;
+    background: var(--panel2); border: 1px solid var(--border); color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill.rm { border-color: #38bdf8; color: #7dd3fc; }
+  .pill.bt { border-color: #a78bfa; color: #ddd6fe; }
+  .pill.ok { border-color: var(--ok); color: #86efac; }
+  .pill.bad { border-color: var(--bad); color: #fca5a5; }
+  .pill.warn { border-color: var(--warn); color: #fde68a; }
+
+  .filter-row {
+    display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap;
+  }
+  .filter-row select { flex: 1; min-width: 110px; font-size: 12px; padding: 5px 7px; }
+  .progress-bar {
+    height: 4px; background: var(--panel2); border-radius: 2px; overflow: hidden; margin-top: 6px;
+    display: flex;
+  }
+  .progress-ok { background: var(--ok); height: 100%; }
+  .progress-bad { background: var(--bad); height: 100%; }
+
+  /* Block Info Bar */
+  .meta-bar {
+    padding: 8px 10px; background: var(--panel); border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .meta-main { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .block-name { font-weight: 700; font-size: 14px; word-break: break-all; }
+  .block-sub { font-size: 11px; color: var(--muted); word-break: break-all; }
+  .warn-banner {
+    background: rgba(245,158,11,.15); border: 1px solid var(--warn); color: #fde68a;
+    border-radius: 8px; padding: 6px 8px; font-size: 12px; margin-top: 4px;
+  }
+
+  /* Viewport */
+  .stage-wrap {
+    padding: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .mode-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  }
+  .mode-tabs button { padding: 6px; font-size: 12px; }
+
+  .stage {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 250px;
+    display: flex; align-items: center; justify-content: center;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .bg-grass { background: #4a7828; }
+  .bg-snow { background: #d8e4ec; }
+  .bg-desert { background: #c9a76a; }
+  .bg-water { background: #265080; }
+  .bg-dark { background: #141920; }
+  .bg-blue { background: #0000ff; }
+  .bg-checker {
+    background-image:
+      linear-gradient(45deg, #2a3340 25%, transparent 25%),
+      linear-gradient(-45deg, #2a3340 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #2a3340 75%),
+      linear-gradient(-45deg, transparent 75%, #2a3340 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    background-color: #1c242e;
+  }
+
+  .sbs-grid {
+    display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 2px;
+    background: rgba(0,0,0,.3);
+  }
+  .sbs-cell {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 26px 6px 10px; position: relative; min-height: 240px;
+  }
+  .cell-label {
+    position: absolute; top: 6px; left: 6px;
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    background: rgba(0,0,0,.62); color: #fff;
+  }
+  canvas.sprite-cv {
+    image-rendering: pixelated;
+    max-width: 100%;
+    display: block;
+  }
+
+  /* Swipe slider */
+  .swipe-box {
+    position: relative;
+    display: inline-block;
+    margin: 24px 8px 12px;
+    touch-action: none;
+  }
+  .swipe-top {
+    position: absolute; top: 0; left: 0; bottom: 0; overflow: hidden;
+    border-right: 2px solid #fff;
+    box-shadow: 2px 0 8px rgba(0,0,0,.5);
+  }
+  .swipe-handle {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #fff; color: #111; font-weight: 900; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.6); pointer-events: none;
+  }
+  .swipe-hint {
+    position: absolute; bottom: 6px; right: 8px;
+    font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 2px 7px; border-radius: 6px;
+  }
+
+  /* Sprite index / animation stepper */
+  .stepper {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: var(--panel); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .stepper input[type="range"] { flex: 1; padding: 0; min-width: 90px; }
+
+  /* Controls Accordion / Cards */
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; margin: 0 10px 8px;
+  }
+  .card-title {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .ctrl-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .ctrl-field { display: flex; flex-direction: column; gap: 4px; }
+  .ctrl-field label { font-size: 11px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; padding: 5px 9px; border-radius: 999px;
+    background: var(--panel2); border: 1px solid var(--border);
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip.bad.active { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+  .swatch-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 6px; border: 2px solid transparent; padding: 0;
+  }
+  .swatch.active { border-color: #fff; transform: scale(1.1); }
+
+  /* Sticky Bottom Action Bar (Thumb zone!) */
+  .bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: rgba(15,20,25,.97); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bottom-inner {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: 46px 1fr 1fr 46px; gap: 8px;
+  }
+  .bottom-inner button { padding: 11px 6px; font-size: 14px; }
+
+  /* Reject Sheet Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,.7); display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--panel); border-top: 1px solid var(--border);
+    border-radius: 16px 16px 0 0; width: 100%; max-width: 640px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .modal textarea { width: 100%; min-height: 70px; resize: vertical; }
+  .modal-actions { display: flex; gap: 8px; }
+  .modal-actions button { flex: 1; padding: 10px; }
+
+  /* Block Picker Drawer */
+  .drawer-list {
+    max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;
+  }
+  .drawer-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--border);
+    text-align: left;
+  }
+  .drawer-item.current { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top-row">
+      <div class="title">
+        <span>OpenGFX2 HD QA</span>
+        <span id="counterPill" class="pill">0 / 0</span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button id="btnList" style="font-size:12px;padding:5px 8px;">Liste</button>
+        <button id="btnReload" style="font-size:12px;padding:5px 8px;" title="Recharger depuis le disque">↻</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <select id="selScope">
+        <option value="changed">Modifiés (branche / Phase 0)</option>
+        <option value="core">Tous HD cœur</option>
+        <option value="all">Tous HD (+ variantes param)</option>
+      </select>
+      <select id="selCat"><option value="">Toutes catégories</option></select>
+      <select id="selStatus">
+        <option value="">Tous statuts</option>
+        <option value="pending">À valider</option>
+        <option value="approved">Validés</option>
+        <option value="rejected">Rejetés</option>
+      </select>
+    </div>
+    <div class="progress-bar">
+      <div id="progOk" class="progress-ok" style="width:0%"></div>
+      <div id="progBad" class="progress-bad" style="width:0%"></div>
+    </div>
+  </header>
+
+  <div class="meta-bar">
+    <div class="meta-main">
+      <span id="blockTitle" class="block-name">Chargement…</span>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <span id="modePill" class="pill">—</span>
+        <span id="statusPill" class="pill">À valider</span>
+      </div>
+    </div>
+    <div id="blockSub" class="block-sub"></div>
+    <div id="diagPills" class="chips" style="margin-top:2px;"></div>
+    <div id="warnBox" class="warn-banner" style="display:none;"></div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="mode-tabs">
+      <button id="tabSbs" class="active">Côte à côte</button>
+      <button id="tabSwipe">Rideau ⇔</button>
+      <button id="tabBlink">Bascule 1x/4x</button>
+    </div>
+
+    <div id="stage" class="stage bg-grass"></div>
+
+    <div class="stepper">
+      <button id="btnSprPrev" style="padding:5px 10px;">◀</button>
+      <input id="sprSlider" type="range" min="0" max="0" value="0" />
+      <button id="btnSprNext" style="padding:5px 10px;">▶</button>
+      <span id="sprLabel" class="pill">1 / 1</span>
+      <button id="btnPlayFrames" style="font-size:12px;padding:5px 9px;">▶ Défiler</button>
+    </div>
+  </div>
+
+  <!-- Recolouring & Animation Controls -->
+  <div class="card">
+    <div class="card-title">
+      <span>Recoloration &amp; Animation OpenTTD</span>
+      <button id="btnResetRecol" style="font-size:11px;padding:3px 7px;">Reset</button>
+    </div>
+    <div class="ctrl-grid">
+      <div class="ctrl-field">
+        <label>1CC (Couleur compagnie 1)</label>
+        <select id="sel1cc"></select>
+      </div>
+      <div class="ctrl-field">
+        <label>2CC (Couleur compagnie 2)</label>
+        <select id="sel2cc"></select>
+      </div>
+      <div class="ctrl-field">
+        <label>Structure / Pont / Sélecteur</label>
+        <select id="selStruct"></select>
+      </div>
+      <div class="ctrl-field">
+        <label>Zoom affichage</label>
+        <select id="selZoom">
+          <option value="auto" selected>Auto (écran)</option>
+          <option value="1">1× (natif 4x)</option>
+          <option value="2">2×</option>
+          <option value="3">3×</option>
+          <option value="4">4×</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips" style="margin-top:10px;">
+      <button id="btnPalAnim" class="chip active">✨ Animation palette ON</button>
+      <button id="btnHL1cc" class="chip">Masque 1CC</button>
+      <button id="btnHL2cc" class="chip">Masque 2CC</button>
+      <button id="btnHLAnim" class="chip">Masque Anim</button>
+      <button id="btnHLStruct" class="chip">Masque STRUCT</button>
+    </div>
+
+    <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:11px;color:var(--muted);">Fond :</span>
+      <div id="bgSwatches" class="swatch-row"></div>
+    </div>
+  </div>
+
+  <!-- Review Note Display if any -->
+  <div id="reviewNoteCard" class="card" style="display:none;">
+    <div class="card-title"><span>Note de révision enregistrée</span></div>
+    <div id="reviewNoteBody" style="font-size:13px;"></div>
+  </div>
+</div>
+
+<!-- Thumb-friendly bottom bar -->
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button id="btnPrevBlock" title="Bloc précédent">◀</button>
+    <button id="btnReject" class="bad">✕ Rejeter</button>
+    <button id="btnApprove" class="ok">✓ Valider</button>
+    <button id="btnNextBlock" title="Bloc suivant">▶</button>
+  </div>
+</div>
+
+<!-- Reject modal -->
+<div id="rejectModal" class="modal-backdrop">
+  <div class="modal">
+    <div style="font-weight:700;font-size:15px;">Signaler un problème sur ce bloc</div>
+    <div id="rejectTags" class="chips"></div>
+    <textarea id="rejectNote" placeholder="Commentaire optionnel (ex. pont mal recoloré, halo bleu, décalage d'offset…)"></textarea>
+    <div class="modal-actions">
+      <button id="btnCancelReject">Annuler</button>
+      <button id="btnConfirmReject" class="bad active">Enregistrer le rejet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Block List Modal -->
+<div id="listModal" class="modal-backdrop">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-weight:700;font-size:15px;">Blocs filtrés</span>
+      <button id="btnCloseList" style="padding:4px 10px;">Fermer</button>
+    </div>
+    <input id="searchInput" type="search" placeholder="Filtrer par nom de bloc, fichier, catégorie…" />
+    <div id="drawerList" class="drawer-list"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const ISSUE_TAGS = [
+    ["recolour", "Recoloration cassée"],
+    ["animation", "Animation cassée"],
+    ["alignment", "Alignement / Offset"],
+    ["halo", "Halo / Détourage"],
+    ["style", "Direction artistique"],
+    ["placeholder", "Placeholder / Basse déf"],
+  ];
+
+  const BACKGROUNDS = [
+    ["bg-grass", "#4a7828", "Herbe"],
+    ["bg-snow", "#d8e4ec", "Neige"],
+    ["bg-desert", "#c9a76a", "Désert"],
+    ["bg-water", "#265080", "Eau"],
+    ["bg-checker", "#2a3340", "Damier"],
+    ["bg-dark", "#141920", "Sombre"],
+    ["bg-blue", "#0000ff", "Bleu magique"],
+  ];
+
+  const state = {
+    palette: null,
+    catalog: null,
+    filtered: [],
+    blockPos: 0,
+    spriteIdx: 0,
+    spriteData: null,
+    hdRgbaImg: null,
+    viewMode: "sbs", // sbs | swipe | blink
+    blinkShowHd: true,
+    swipeRatio: 0.5,
+    bgClass: "bg-grass",
+    zoom: "auto",
+    cc1: "Dark Blue (Default)",
+    cc2: "Green",
+    structMap: "None",
+    palAnimOn: true,
+    hl1cc: false,
+    hl2cc: false,
+    hlAnim: false,
+    hlStruct: false,
+    frameTimer: null,
+    animStartMs: performance.now(),
+    rejectSelectedTags: new Set(),
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function buildActiveLut(nowMs) {
+    const pal = state.palette.dos_palette;
+    const lut = new Uint8Array(256 * 3);
+    // Start with identity index map
+    const mapIdx = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) mapIdx[i] = i;
+
+    // 1CC (198..205 -> 0xC6..0xCD)
+    const r1 = state.palette.cc_ramps[state.cc1];
+    if (r1) {
+      for (let k = 0; k < 8; k++) mapIdx[198 + k] = r1[k];
+    }
+    // 2CC (80..87 -> 0x50..0x57)
+    const r2 = state.palette.cc_ramps[state.cc2];
+    if (r2 && state.cc2 !== "Green (Default 2CC)") {
+      for (let k = 0; k < 8; k++) mapIdx[80 + k] = r2[k];
+    }
+    // STRUCT / Bridge / Selector / Crash map
+    const sm = state.palette.struct_maps[state.structMap];
+    if (sm) {
+      for (const [src, dst] of Object.entries(sm)) {
+        mapIdx[Number(src)] = dst;
+      }
+    }
+
+    // Populate RGB from mapped index
+    for (let i = 0; i < 256; i++) {
+      const m = mapIdx[i];
+      lut[i * 3] = pal[m][0];
+      lut[i * 3 + 1] = pal[m][1];
+      lut[i * 3 + 2] = pal[m][2];
+    }
+
+    // Apply OpenTTD DOS palette animation cycles
+    if (state.palAnimOn) {
+      for (const cyc of state.palette.anim_cycles) {
+        const arr = cyc.indices;
+        const len = arr.length;
+        const step = Math.floor(nowMs / cyc.period_ms) % len;
+        for (let k = 0; k < len; k++) {
+          const dstIdx = arr[k];
+          const srcIdx = arr[(k + step) % len];
+          lut[dstIdx * 3] = pal[srcIdx][0];
+          lut[dstIdx * 3 + 1] = pal[srcIdx][1];
+          lut[dstIdx * 3 + 2] = pal[srcIdx][2];
+        }
+      }
+    }
+    return lut;
+  }
+
+  function applyHighlight(idx, r, g, b, pulse) {
+    if (state.hl1cc && idx >= 198 && idx <= 205) return [0, 255, 255];
+    if (state.hl2cc && idx >= 80 && idx <= 87) return [50, 255, 50];
+    if (state.hlAnim && idx >= 227 && idx <= 254) return pulse ? [255, 0, 255] : [255, 255, 0];
+    if (state.hlStruct && ((idx >= 0x46 && idx <= 0x4F) || (idx >= 0x90 && idx <= 0x99))) return [255, 140, 0];
+    return [r, g, b];
+  }
+
+  function renderIndexedToCanvas(canvas, w, h, idxBytes, lut, rmValBytes, rmAlphaBytes, pulse) {
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    const ctx = canvas.getContext("2d");
+    const imgData = ctx.createImageData(w, h);
+    const dst = imgData.data;
+    const n = w * h;
+    const useRm = rmValBytes && rmAlphaBytes;
+
+    for (let i = 0; i < n; i++) {
+      const pIdx = idxBytes[i];
+      const o = i * 4;
+      if (pIdx === 0 || (useRm && rmAlphaBytes[i] === 0)) {
+        dst[o + 3] = 0;
+        continue;
+      }
+      let r = lut[pIdx * 3];
+      let g = lut[pIdx * 3 + 1];
+      let b = lut[pIdx * 3 + 2];
+
+      if (useRm) {
+        // OpenGFX2 custom_dither make_32bpp_remainder inverse:
+        // rm_v = max(src32) - max(src8) + 128 => deltaV = rm_v - 128
+        const dv = rmValBytes[i] - 128;
+        const maxC = Math.max(r, g, b);
+        if (maxC > 0) {
+          const targetMax = Math.max(0, Math.min(255, maxC + dv));
+          const scale = targetMax / maxC;
+          r = Math.min(255, Math.round(r * scale));
+          g = Math.min(255, Math.round(g * scale));
+          b = Math.min(255, Math.round(b * scale));
+        } else {
+          const v = Math.max(0, Math.min(255, dv));
+          r = g = b = v;
+        }
+      }
+
+      if (state.hl1cc || state.hl2cc || state.hlAnim || state.hlStruct) {
+        const hl = applyHighlight(pIdx, r, g, b, pulse);
+        r = hl[0]; g = hl[1]; b = hl[2];
+      }
+
+      dst[o] = r;
+      dst[o + 1] = g;
+      dst[o + 2] = b;
+      dst[o + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function computeDisplaySize(hdW, hdH, isSbs) {
+    const stageW = $("stage").clientWidth || 340;
+    const availW = isSbs ? Math.floor((stageW - 28) / 2) : Math.floor(stageW - 24);
+    const maxH = 380;
+    if (state.zoom === "auto") {
+      const scale = Math.min(availW / Math.max(1, hdW), maxH / Math.max(1, hdH), 3.0);
+      return [Math.max(48, Math.round(hdW * scale)), Math.max(48, Math.round(hdH * scale))];
+    }
+    const z = Number(state.zoom);
+    return [Math.round(hdW * z), Math.round(hdH * z)];
+  }
+
+  let cvOrig = null;
+  let cvHd = null;
+
+  function rebuildStageDOM() {
+    const stage = $("stage");
+    stage.className = "stage " + state.bgClass;
+    stage.innerHTML = "";
+    if (!state.spriteData) return;
+
+    const d = state.spriteData;
+    const [dw, dh] = computeDisplaySize(d.hd_w, d.hd_h, state.viewMode === "sbs");
+
+    cvOrig = document.createElement("canvas");
+    cvOrig.className = "sprite-cv";
+    cvOrig.style.width = dw + "px";
+    cvOrig.style.height = dh + "px";
+
+    cvHd = document.createElement("canvas");
+    cvHd.className = "sprite-cv";
+    cvHd.style.width = dw + "px";
+    cvHd.style.height = dh + "px";
+
+    if (state.viewMode === "sbs") {
+      const grid = document.createElement("div");
+      grid.className = "sbs-grid";
+      const c1 = document.createElement("div");
+      c1.className = "sbs-cell " + state.bgClass;
+      c1.innerHTML = `<span class="cell-label">1x Original (${d.orig_w}×${d.orig_h})</span>`;
+      c1.appendChild(cvOrig);
+
+      const c2 = document.createElement("div");
+      c2.className = "sbs-cell " + state.bgClass;
+      c2.innerHTML = `<span class="cell-label">4x HD ${d.mode} (${d.hd_w}×${d.hd_h})</span>`;
+      c2.appendChild(cvHd);
+
+      grid.appendChild(c1);
+      grid.appendChild(c2);
+      stage.appendChild(grid);
+    } else if (state.viewMode === "swipe") {
+      const box = document.createElement("div");
+      box.className = "swipe-box";
+      box.style.width = dw + "px";
+      box.style.height = dh + "px";
+
+      cvHd.style.position = "absolute";
+      cvHd.style.left = "0"; cvHd.style.top = "0";
+      box.appendChild(cvHd);
+
+      const topWrap = document.createElement("div");
+      topWrap.className = "swipe-top";
+      topWrap.style.width = Math.round(dw * state.swipeRatio) + "px";
+      topWrap.appendChild(cvOrig);
+      box.appendChild(topWrap);
+
+      const handle = document.createElement("div");
+      handle.className = "swipe-handle";
+      handle.style.left = Math.round(dw * state.swipeRatio) + "px";
+      handle.textContent = "⇔";
+      box.appendChild(handle);
+
+      const lblL = document.createElement("span");
+      lblL.className = "cell-label";
+      lblL.textContent = "← 1x Original | 4x HD →";
+      stage.appendChild(lblL);
+
+      const hint = document.createElement("span");
+      hint.className = "swipe-hint";
+      hint.textContent = "Glisser le doigt";
+      stage.appendChild(hint);
+
+      const updateSwipe = (clientX) => {
+        const rect = box.getBoundingClientRect();
+        const r = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        state.swipeRatio = r;
+        const px = Math.round(dw * r);
+        topWrap.style.width = px + "px";
+        handle.style.left = px + "px";
+      };
+      let dragging = false;
+      box.addEventListener("pointerdown", (e) => { dragging = true; box.setPointerCapture(e.pointerId); updateSwipe(e.clientX); });
+      box.addEventListener("pointermove", (e) => { if (dragging) updateSwipe(e.clientX); });
+      box.addEventListener("pointerup", () => { dragging = false; });
+
+      stage.appendChild(box);
+    } else {
+      // Blink / tap toggle
+      const cell = document.createElement("div");
+      cell.className = "sbs-cell";
+      cell.style.width = "100%";
+      cell.style.cursor = "pointer";
+      const lbl = document.createElement("span");
+      lbl.className = "cell-label";
+      const updateBlink = () => {
+        lbl.textContent = state.blinkShowHd
+          ? `4x HD (${d.mode}) — toucher pour voir 1x`
+          : `1x Original — toucher pour voir 4x HD`;
+        cvHd.style.display = state.blinkShowHd ? "block" : "none";
+        cvOrig.style.display = state.blinkShowHd ? "none" : "block";
+      };
+      cell.addEventListener("click", () => { state.blinkShowHd = !state.blinkShowHd; updateBlink(); });
+      cell.appendChild(lbl);
+      cell.appendChild(cvOrig);
+      cell.appendChild(cvHd);
+      updateBlink();
+      stage.appendChild(cell);
+    }
+
+    drawFrame(performance.now());
+  }
+
+  function drawFrame(nowMs) {
+    if (!state.spriteData || !cvOrig || !cvHd) return;
+    const d = state.spriteData;
+    const lut = buildActiveLut(nowMs);
+    const pulse = Math.floor(nowMs / 350) % 2 === 0;
+
+    renderIndexedToCanvas(cvOrig, d.orig_w, d.orig_h, d._origIdx, lut, null, null, pulse);
+
+    if (d.mode === "rm32bpp" && d._hdMaskIdx) {
+      renderIndexedToCanvas(cvHd, d.hd_w, d.hd_h, d._hdMaskIdx, lut, d._hdRmVal, d._hdRmAlpha, pulse);
+    } else if (state.hdRgbaImg) {
+      if (cvHd.width !== d.hd_w || cvHd.height !== d.hd_h) {
+        cvHd.width = d.hd_w;
+        cvHd.height = d.hd_h;
+      }
+      const ctx = cvHd.getContext("2d");
+      ctx.clearRect(0, 0, d.hd_w, d.hd_h);
+      ctx.drawImage(state.hdRgbaImg, 0, 0);
+    }
+  }
+
+  function animLoop(nowMs) {
+    if (state.spriteData && (state.palAnimOn || state.hlAnim)) {
+      drawFrame(nowMs);
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  function applyFilters(keepUid = null) {
+    const scope = $("selScope").value;
+    const cat = $("selCat").value;
+    const st = $("selStatus").value;
+    const blocks = state.catalog.blocks;
+
+    state.filtered = blocks.filter((b) => {
+      if (scope === "changed" && !b.changed_in_branch) return false;
+      if (scope === "core" && b.is_param_variant) return false;
+      if (cat && b.category !== cat) return false;
+      const revStatus = (b.review && b.review.status) || "pending";
+      if (st && revStatus !== st) return false;
+      return true;
+    });
+
+    if (keepUid) {
+      const idx = state.filtered.findIndex((b) => b.uid === keepUid);
+      state.blockPos = idx >= 0 ? idx : 0;
+    } else {
+      state.blockPos = 0;
+    }
+    updateProgress();
+    loadCurrentBlock();
+  }
+
+  function updateProgress() {
+    const list = state.filtered;
+    const total = list.length;
+    let ok = 0, bad = 0;
+    for (const b of list) {
+      const s = (b.review && b.review.status) || "pending";
+      if (s === "approved") ok++;
+      else if (s === "rejected") bad++;
+    }
+    $("progOk").style.width = total ? (100 * ok / total) + "%" : "0%";
+    $("progBad").style.width = total ? (100 * bad / total) + "%" : "0%";
+    $("counterPill").textContent = total ? `${state.blockPos + 1} / ${total} (✓${ok} ✕${bad})` : "0 / 0";
+  }
+
+  async function loadCurrentBlock() {
+    stopFramePlayback();
+    if (!state.filtered.length) {
+      $("blockTitle").textContent = "Aucun bloc dans ce filtre";
+      $("blockSub").textContent = "";
+      $("stage").innerHTML = `<div style="padding:30px;color:var(--muted);">Change de filtre ci-dessus.</div>`;
+      state.spriteData = null;
+      return;
+    }
+    const blk = state.filtered[state.blockPos];
+    state.spriteIdx = 0;
+    $("blockTitle").textContent = `${blk.block_id} · ${blk.category}`;
+    $("blockSub").textContent = `${blk.source_file} (${blk.sprite_count} sprites) → ${blk.hd_png}`;
+
+    const mp = $("modePill");
+    mp.textContent = blk.mode === "rm32bpp" ? "rm32bpp + masque 8bpp" : "bt32bpp (sans masque)";
+    mp.className = "pill " + (blk.mode === "rm32bpp" ? "rm" : "bt");
+
+    renderReviewState(blk.review);
+    updateProgress();
+    await loadCurrentSprite();
+  }
+
+  function renderReviewState(rev) {
+    const st = (rev && rev.status) || "pending";
+    const sp = $("statusPill");
+    sp.className = "pill " + (st === "approved" ? "ok" : st === "rejected" ? "bad" : "");
+    sp.textContent = st === "approved" ? "✓ Validé" : st === "rejected" ? "✕ Rejeté" : "À valider";
+    $("btnApprove").classList.toggle("active", st === "approved");
+    $("btnReject").classList.toggle("active", st === "rejected");
+
+    if (rev && (rev.note || (rev.tags && rev.tags.length))) {
+      $("reviewNoteCard").style.display = "block";
+      const t = (rev.tags || []).map((x) => `<span class="pill bad">${x}</span>`).join(" ");
+      $("reviewNoteBody").innerHTML = `${t} ${rev.note ? `<div style="margin-top:6px;">${rev.note}</div>` : ""}`;
+    } else {
+      $("reviewNoteCard").style.display = "none";
+    }
+  }
+
+  async function loadCurrentSprite() {
+    const blk = state.filtered[state.blockPos];
+    if (!blk) return;
+    $("sprSlider").max = Math.max(0, blk.sprite_count - 1);
+    $("sprSlider").value = state.spriteIdx;
+    $("sprLabel").textContent = `${state.spriteIdx + 1} / ${blk.sprite_count}`;
+
+    const res = await fetch(`/api/sprite?uid=${encodeURIComponent(blk.uid)}&idx=${state.spriteIdx}`);
+    const d = await res.json();
+    if (d.error) {
+      $("warnBox").style.display = "block";
+      $("warnBox").textContent = "Erreur chargement sprite : " + d.error;
+      return;
+    }
+
+    d._origIdx = b64ToBytes(d.orig_idx_b64);
+    if (d.mode === "rm32bpp" && d.hd_mask_idx_b64) {
+      d._hdMaskIdx = b64ToBytes(d.hd_mask_idx_b64);
+      d._hdRmVal = b64ToBytes(d.hd_rm_val_b64);
+      d._hdRmAlpha = b64ToBytes(d.hd_rm_alpha_b64);
+      state.hdRgbaImg = null;
+    } else if (d.hd_rgba_png_b64) {
+      const img = new Image();
+      await new Promise((resolve) => {
+        img.onload = resolve;
+        img.src = "data:image/png;base64," + d.hd_rgba_png_b64;
+      });
+      state.hdRgbaImg = img;
+    }
+    state.spriteData = d;
+
+    // Diagnostics pills
+    const diag = d.diagnostics;
+    const pills = [];
+    if (diag.orig_has_1cc || diag.hd_has_1cc) pills.push(`<span class="pill rm">1CC (1x:${diag.orig_has_1cc ? "oui" : "non"} / 4x:${diag.hd_has_1cc ? "oui" : "non"})</span>`);
+    if (diag.orig_has_2cc || diag.hd_has_2cc) pills.push(`<span class="pill rm">2CC</span>`);
+    if (diag.orig_has_anim || diag.hd_has_anim) pills.push(`<span class="pill warn">Animé (1x:${diag.orig_has_anim ? "oui" : "non"} / 4x:${diag.hd_has_anim ? "oui" : "non"})</span>`);
+    if (diag.orig_has_struct || diag.orig_has_toyland_struct) pills.push(`<span class="pill warn">STRUCT recolorable</span>`);
+    $("diagPills").innerHTML = pills.join("");
+
+    if (diag.warnings && diag.warnings.length) {
+      $("warnBox").style.display = "block";
+      $("warnBox").textContent = "⚠ " + diag.warnings.join(" | ");
+    } else {
+      $("warnBox").style.display = "none";
+    }
+
+    rebuildStageDOM();
+  }
+
+  async function saveReview(status, tags = [], note = "") {
+    const blk = state.filtered[state.blockPos];
+    if (!blk) return;
+    const res = await fetch("/api/review", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ uid: blk.uid, status, tags, note, sprite_idx: state.spriteIdx }),
+    });
+    const out = await res.json();
+    if (out.ok) {
+      blk.review = out.review;
+      renderReviewState(blk.review);
+      updateProgress();
+    }
+  }
+
+  function stopFramePlayback() {
+    if (state.frameTimer) {
+      clearInterval(state.frameTimer);
+      state.frameTimer = null;
+      $("btnPlayFrames").classList.remove("active");
+      $("btnPlayFrames").textContent = "▶ Défiler";
+    }
+  }
+
+  function toggleFramePlayback() {
+    if (state.frameTimer) {
+      stopFramePlayback();
+      return;
+    }
+    const blk = state.filtered[state.blockPos];
+    if (!blk || blk.sprite_count <= 1) return;
+    $("btnPlayFrames").classList.add("active");
+    $("btnPlayFrames").textContent = "⏸ Pause";
+    state.frameTimer = setInterval(() => {
+      state.spriteIdx = (state.spriteIdx + 1) % blk.sprite_count;
+      loadCurrentSprite();
+    }, 450);
+  }
+
+  function openListDrawer() {
+    const q = ($("searchInput").value || "").toLowerCase();
+    const listEl = $("drawerList");
+    listEl.innerHTML = "";
+    state.filtered.forEach((b, idx) => {
+      const hay = `${b.block_id} ${b.category} ${b.source_file} ${b.hd_png}`.toLowerCase();
+      if (q && !hay.includes(q)) return;
+      const st = (b.review && b.review.status) || "pending";
+      const badge = st === "approved" ? "✓" : st === "rejected" ? "✕" : "•";
+      const btn = document.createElement("button");
+      btn.className = "drawer-item" + (idx === state.blockPos ? " current" : "");
+      btn.innerHTML = `
+        <div>
+          <div style="font-weight:700;font-size:13px;">${badge} ${b.block_id} <span style="font-weight:400;color:var(--muted);">(${b.sprite_count})</span></div>
+          <div style="font-size:11px;color:var(--muted);">${b.category} · ${b.mode}</div>
+        </div>
+        <span class="pill ${st === "approved" ? "ok" : st === "rejected" ? "bad" : ""}">${st}</span>`;
+      btn.onclick = () => {
+        state.blockPos = idx;
+        $("listModal").classList.remove("open");
+        loadCurrentBlock();
+      };
+      listEl.appendChild(btn);
+    });
+    $("listModal").classList.add("open");
+  }
+
+  async function init() {
+    const [palRes, catRes] = await Promise.all([fetch("/api/palette"), fetch("/api/catalog")]);
+    state.palette = await palRes.json();
+    state.catalog = await catRes.json();
+
+    // Populate categories
+    const selCat = $("selCat");
+    for (const c of state.catalog.categories) {
+      const opt = document.createElement("option");
+      opt.value = c; opt.textContent = c;
+      selCat.appendChild(opt);
+    }
+
+    // If no changed files in git diff, switch default scope to "core"
+    if (state.catalog.changed_blocks === 0) {
+      $("selScope").value = "core";
+    }
+
+    // Populate 1CC / 2CC / STRUCT selects
+    for (const name of Object.keys(state.palette.cc_ramps)) {
+      const o1 = document.createElement("option");
+      o1.value = name; o1.textContent = name;
+      $("sel1cc").appendChild(o1);
+    }
+    const o2Def = document.createElement("option");
+    o2Def.value = "Green (Default 2CC)"; o2Def.textContent = "Green (Default 2CC)";
+    $("sel2cc").appendChild(o2Def);
+    for (const name of Object.keys(state.palette.cc_ramps)) {
+      const o2 = document.createElement("option");
+      o2.value = name; o2.textContent = name;
+      $("sel2cc").appendChild(o2);
+    }
+    state.cc2 = "Green (Default 2CC)";
+
+    for (const name of Object.keys(state.palette.struct_maps)) {
+      const os = document.createElement("option");
+      os.value = name; os.textContent = name;
+      $("selStruct").appendChild(os);
+    }
+
+    // Background swatches
+    const swWrap = $("bgSwatches");
+    BACKGROUNDS.forEach(([cls, col, label]) => {
+      const b = document.createElement("button");
+      b.className = "swatch" + (cls === state.bgClass ? " active" : "");
+      b.style.background = col;
+      b.title = label;
+      b.onclick = () => {
+        state.bgClass = cls;
+        swWrap.querySelectorAll(".swatch").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        rebuildStageDOM();
+      };
+      swWrap.appendChild(b);
+    });
+
+    // Reject tags
+    const rtWrap = $("rejectTags");
+    ISSUE_TAGS.forEach(([code, label]) => {
+      const b = document.createElement("button");
+      b.className = "chip bad";
+      b.textContent = label;
+      b.onclick = () => {
+        if (state.rejectSelectedTags.has(code)) {
+          state.rejectSelectedTags.delete(code);
+          b.classList.remove("active");
+        } else {
+          state.rejectSelectedTags.add(code);
+          b.classList.add("active");
+        }
+      };
+      rtWrap.appendChild(b);
+    });
+
+    // Event bindings
+    $("selScope").onchange = () => applyFilters();
+    $("selCat").onchange = () => applyFilters();
+    $("selStatus").onchange = () => applyFilters();
+
+    const setMode = (m) => {
+      state.viewMode = m;
+      $("tabSbs").classList.toggle("active", m === "sbs");
+      $("tabSwipe").classList.toggle("active", m === "swipe");
+      $("tabBlink").classList.toggle("active", m === "blink");
+      rebuildStageDOM();
+    };
+    $("tabSbs").onclick = () => setMode("sbs");
+    $("tabSwipe").onclick = () => setMode("swipe");
+    $("tabBlink").onclick = () => setMode("blink");
+
+    $("sel1cc").onchange = (e) => { state.cc1 = e.target.value; drawFrame(performance.now()); };
+    $("sel2cc").onchange = (e) => { state.cc2 = e.target.value; drawFrame(performance.now()); };
+    $("selStruct").onchange = (e) => { state.structMap = e.target.value; drawFrame(performance.now()); };
+    $("selZoom").onchange = (e) => { state.zoom = e.target.value; rebuildStageDOM(); };
+
+    $("btnResetRecol").onclick = () => {
+      state.cc1 = "Dark Blue (Default)"; $("sel1cc").value = state.cc1;
+      state.cc2 = "Green (Default 2CC)"; $("sel2cc").value = state.cc2;
+      state.structMap = "None"; $("selStruct").value = "None";
+      state.hl1cc = state.hl2cc = state.hlAnim = state.hlStruct = false;
+      ["btnHL1cc", "btnHL2cc", "btnHLAnim", "btnHLStruct"].forEach((id) => $(id).classList.remove("active"));
+      drawFrame(performance.now());
+    };
+
+    $("btnPalAnim").onclick = () => {
+      state.palAnimOn = !state.palAnimOn;
+      $("btnPalAnim").classList.toggle("active", state.palAnimOn);
+      $("btnPalAnim").textContent = state.palAnimOn ? "✨ Animation palette ON" : "Animation palette OFF";
+      drawFrame(performance.now());
+    };
+    const bindToggle = (id, key) => {
+      $(id).onclick = () => {
+        state[key] = !state[key];
+        $(id).classList.toggle("active", state[key]);
+        drawFrame(performance.now());
+      };
+    };
+    bindToggle("btnHL1cc", "hl1cc");
+    bindToggle("btnHL2cc", "hl2cc");
+    bindToggle("btnHLAnim", "hlAnim");
+    bindToggle("btnHLStruct", "hlStruct");
+
+    $("btnSprPrev").onclick = () => {
+      const blk = state.filtered[state.blockPos];
+      if (!blk) return;
+      state.spriteIdx = (state.spriteIdx - 1 + blk.sprite_count) % blk.sprite_count;
+      loadCurrentSprite();
+    };
+    $("btnSprNext").onclick = () => {
+      const blk = state.filtered[state.blockPos];
+      if (!blk) return;
+      state.spriteIdx = (state.spriteIdx + 1) % blk.sprite_count;
+      loadCurrentSprite();
+    };
+    $("sprSlider").oninput = (e) => {
+      state.spriteIdx = Number(e.target.value);
+      loadCurrentSprite();
+    };
+    $("btnPlayFrames").onclick = toggleFramePlayback;
+
+    $("btnPrevBlock").onclick = () => {
+      if (!state.filtered.length) return;
+      state.blockPos = (state.blockPos - 1 + state.filtered.length) % state.filtered.length;
+      loadCurrentBlock();
+    };
+    $("btnNextBlock").onclick = () => {
+      if (!state.filtered.length) return;
+      state.blockPos = (state.blockPos + 1) % state.filtered.length;
+      loadCurrentBlock();
+    };
+    $("btnApprove").onclick = async () => {
+      await saveReview("approved", [], "");
+      if (state.blockPos < state.filtered.length - 1) {
+        state.blockPos++;
+        loadCurrentBlock();
+      }
+    };
+    $("btnReject").onclick = () => {
+      const blk = state.filtered[state.blockPos];
+      if (!blk) return;
+      state.rejectSelectedTags = new Set((blk.review && blk.review.tags) || []);
+      $("rejectNote").value = (blk.review && blk.review.note) || "";
+      $("rejectTags").querySelectorAll("button").forEach((b, i) => {
+        b.classList.toggle("active", state.rejectSelectedTags.has(ISSUE_TAGS[i][0]));
+      });
+      $("rejectModal").classList.add("open");
+    };
+    $("btnCancelReject").onclick = () => $("rejectModal").classList.remove("open");
+    $("btnConfirmReject").onclick = async () => {
+      await saveReview("rejected", Array.from(state.rejectSelectedTags), $("rejectNote").value.trim());
+      $("rejectModal").classList.remove("open");
+      if (state.blockPos < state.filtered.length - 1) {
+        state.blockPos++;
+        loadCurrentBlock();
+      }
+    };
+
+    $("btnList").onclick = openListDrawer;
+    $("btnCloseList").onclick = () => $("listModal").classList.remove("open");
+    $("searchInput").oninput = openListDrawer;
+
+    $("btnReload").onclick = async () => {
+      const curUid = state.filtered[state.blockPos] ? state.filtered[state.blockPos].uid : null;
+      await fetch("/api/reload");
+      const r = await fetch("/api/catalog");
+      state.catalog = await r.json();
+      applyFilters(curUid);
+    };
+
+    window.addEventListener("resize", () => rebuildStageDOM());
+
+    applyFilters();
+    requestAnimationFrame(animLoop);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
