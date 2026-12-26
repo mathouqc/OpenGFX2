@@ -8,3 +8,5 @@ base_graphics spr381(381, "../graphics/vehicles/64/air_toyland_8bpp.png") { temp
 
 //389-393 helicopter rotor
 base_graphics spr389(389, "../graphics/vehicles/64/vehicles_air_rotoreffect_8bpp.png") { template_vehicle_air_4view(0, 0, 1) }
+#ez alternative_sprites(spr389, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/vehicles_air_rotoreffect_8bpp.png") { template_vehicle_air_4view(0, 0, 4) }
+#32 #ez alternative_sprites(spr389, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/vehicles_air_rotoreffect_bt32bpp.png") { template_vehicle_air_4view(0, 0, 4) }
