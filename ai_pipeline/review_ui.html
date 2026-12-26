@@ -826,6 +826,10 @@
     // Diagnostics pills
     const diag = d.diagnostics;
     const pills = [];
+    if (typeof diag.iou === "number") {
+      const cls = diag.iou >= 0.78 ? "ok" : diag.iou >= 0.60 ? "warn" : "bad";
+      pills.push(`<span class="pill ${cls}" title="Intersection over Union (1x vs 4x silhouette)">IoU ${(diag.iou * 100).toFixed(1)}% (${diag.iou.toFixed(3)})</span>`);
+    }
     if (diag.orig_has_1cc || diag.hd_has_1cc) pills.push(`<span class="pill rm">1CC (1x:${diag.orig_has_1cc ? "oui" : "non"} / 4x:${diag.hd_has_1cc ? "oui" : "non"})</span>`);
     if (diag.orig_has_2cc || diag.hd_has_2cc) pills.push(`<span class="pill rm">2CC</span>`);
     if (diag.orig_has_anim || diag.hd_has_anim) pills.push(`<span class="pill warn">Animé (1x:${diag.orig_has_anim ? "oui" : "non"} / 4x:${diag.hd_has_anim ? "oui" : "non"})</span>`);

@@ -2053,5 +2053,96 @@
     "note": "",
     "sprite_idx": 7,
     "updated_at": "2026-12-26T21:00:27.009744+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3741": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 4,
+    "updated_at": "2026-12-26T22:23:48.609465+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3757": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "updated_at": "2026-12-26T22:23:58.618431+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3749": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "updated_at": "2026-12-26T22:24:07.175416+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3765": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "updated_at": "2026-12-26T22:24:16.309045+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3773": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 7,
+    "updated_at": "2026-12-26T22:24:46.387801+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3781": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "updated_at": "2026-12-26T22:25:00.546374+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3789": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 3,
+    "updated_at": "2026-12-26T22:25:07.536132+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3797": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 4,
+    "updated_at": "2026-12-26T22:25:13.427729+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3805": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 4,
+    "updated_at": "2026-12-26T22:25:17.549938+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3813": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 7,
+    "updated_at": "2026-12-26T22:25:23.737411+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3893": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 7,
+    "updated_at": "2026-12-26T22:25:30.034399+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3901": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "updated_at": "2026-12-26T22:25:38.221608+00:00"
+  },
+  "ogfx2t_toyland:baseset/nml/toyland/toyland-0341-aircraft.pnml:spr389": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "updated_at": "2026-12-26T22:25:41.583364+00:00"
   }
 }

@@ -36,11 +36,15 @@ Outputs in `ai_pipeline/tmp/road_buses/` (gitignored):
 - `refs_4x/sprite_NNN.png`: exact `(w*4, h*4)` silhouette/alignment reference.
 - `guides/sprite_NNN.png`: padded 512x512 visual reference image for `image-generator`.
 
-### 2. Generate 4x Artwork (`image-generator`)
-For each `sprite_NNN.png` entry in `manifest.json`:
-- Provide `guides/sprite_NNN.png` and the `prompt` (refined for the exact vehicle/building model if needed) to the `image-generator` subagent.
+### 2. Generate 4x Artwork (`image-generator` or Codex Handoff)
+For **8-view vehicles** (road, rail, ships, aircraft), the proven production workflow is **4×2 turnaround sheets** on flat chroma green (`#00FF00`) with thin crisp white dividers:
+- **Mandatory visual references**: always inspect and pass existing official OpenGFX2 4x sprites (e.g., `graphics/vehicles/256/road_lorries_firstgeneration_32bpp.png` or already-approved 4x sheets in the same category such as `graphics/vehicles/256/air_real_32bpp.png`) alongside the `*_guide_4x2.png` pose sheet — never rely on text descriptions alone.
+- **Natural self-colored edges**: instruct the generator to match OpenGFX2's self-colored shaded edges (brighter edges on sunlit top/right faces, darker self-colored shading only on shaded undersides — **NO uniform black ink / comic outline**).
+- Ingest the resulting turnaround sheets with `ai_pipeline/ingest_turnaround.py` (which preserves thin dark propellers/masts, clamps foreground `RGB(255,255,255)` to `(254,254,254)` for `find_sprites()`, registers silhouettes, and generates crisp 1CC `*_palmask.png` files).
+
+For individual standalone sprites via `manifest.json`:
+- Provide `guides/sprite_NNN.png` + an official 4x style reference and the `prompt` to the `image-generator` subagent.
 - Save the generated output to `ai_pipeline/tmp/<batch>/raw_ai/sprite_NNN.png` (`.jpg`/`.webp` are also accepted by `ingest`).
-- For multi-angle spritesheets (e.g., 8 orientations of a vehicle), generate a hero view (SW/SE) first and pass that validated hero render as a style reference when generating the remaining 7 angles to preserve consistent livery and materials.
 
 ### 3. Clean & Align (`ingest`)
 Removes uniform/magenta backgrounds via border flood-fill + magenta fringe de-spill, scales proportionally into the exact 4x reference bounding box (`bottom` alignment for buildings/trees/signals, `center` for vehicles/icons), applies gentle color anchoring (`--color-match 0.2`), and writes halo-free magic-blue (`#0000FF`) 4x cells.

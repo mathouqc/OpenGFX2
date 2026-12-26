@@ -62,12 +62,12 @@ Complete **100% of 32bpp 4x zoom sprites** (`ZOOM_LEVEL_IN_4X`, `BIT_DEPTH_32BPP
 ### OpenGFX2 Art Direction
 - **Projection**: strict OpenTTD 2:1 dimetric projection (`64x31 px` base tile at 1x -> **`256x127 px` at 4x**).
 - **Lighting**: sunlight from **upper-right (South-East / East)** — brighter right faces, shaded left faces, lightly highlighted top ridges.
-- **Visual style**: crisp, stylized miniature / scale-model aesthetic with clean edges and readable fine textures at OpenTTD game scale. **Avoid**: noisy photorealism, painterly blur, anti-aliased halos on exterior edges, or color drift relative to the 1x sprite.
+- **Visual style & mandatory visual references**: crisp, stylized miniature / scale-model aesthetic with **natural self-colored shaded edges** (brighter self-colored edges on sunlit top/right faces, darker self-colored shading only on shaded undersides/left faces — **NO uniform black ink / comic outline** around bright surfaces!). Before generating any new 4x asset, agents (including Codex) **MUST inspect existing official OpenGFX2 4x sprites in the repository** (e.g., `graphics/vehicles/256/road_lorries_firstgeneration_32bpp.png`, `graphics/vehicles/256/rail_engines_temperate_32bpp.png`, or already-approved 4x sheets in the same category such as `graphics/vehicles/256/air_real_32bpp.png`) as direct visual style references rather than relying on text descriptions alone. **Avoid**: uniform black ink outlines, noisy photorealism, painterly blur, anti-aliased halos on exterior edges, or color drift relative to the 1x sprite.
 - **Climate consistency**: match each climate's palette (`temperate`, `arctic` + snow, `tropical` + desert, `toyland`).
 
 ### Source Spritesheet Technical Constraints (`*_32bpp.png` in `256/` or `4/`)
 1. **Exact dimensions**: strictly **4x the width and 4x the height** of the corresponding 1x spritesheet.
-2. **Sprite gutters**: pure white **`RGB(255, 255, 255)`** between sprite boxes (required by `find_sprites()` in `graphics/custom_dither.py`). A 1 px border at 1x becomes **4 px** at 4x.
+2. **Sprite gutters**: pure white **`RGB(255, 255, 255)`** between sprite boxes (required by `find_sprites()` in `graphics/custom_dither.py`). A 1 px border at 1x becomes **4 px** at 4x. Never use pure `RGB(255, 255, 255)` inside foreground sprites (clamp foreground highlights to `RGB(254, 254, 254)` so `find_sprites()` never splits white wings/cabins).
 3. **Intra-sprite transparency**:
    - Either pure magic blue **`RGB(0, 0, 255)`** background (with zero bluish anti-aliased fringe pixels along edges),
    - Or clean RGBA alpha (`A=0` outside the silhouette, `A=255` on opaque object pixels).

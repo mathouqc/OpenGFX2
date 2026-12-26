@@ -95,7 +95,7 @@ Full reproducible inventory in [`docs/hd-inventory.md`](hd-inventory.md) and [`d
 | [`ai_pipeline/inventory_hd.py`](../ai_pipeline/inventory_hd.py) | Automated missing HD sprite inventory and completion calculator. |
 | [`ai_pipeline/sprite_pipeline.py`](../ai_pipeline/sprite_pipeline.py) | End-to-end AI pipeline (`extract` -> `image-generator` -> `ingest` -> `compose` -> `validate`). |
 | [`ai_pipeline/ingest_turnaround.py`](../ai_pipeline/ingest_turnaround.py) | Reusable 4x2 turnaround sheet slicer, chroma-green keyer/despiller, silhouette registrar, and 1CC palmask generator for 8-view vehicles. |
-| [`ai_pipeline/review_server.py`](../ai_pipeline/review_server.py) / [`review_ui.html`](../ai_pipeline/review_ui.html) | Mobile-first LAN web QA tool for 1x vs 4x visual review with live OpenTTD 1CC/2CC/STRUCT/Toyland recolouring, DOS palette animation, multi-frame playback, and persistent decisions. |
+| [`ai_pipeline/review_server.py`](../ai_pipeline/review_server.py) / [`review_ui.html`](../ai_pipeline/review_ui.html) | Mobile-first LAN web QA tool for 1x vs 4x visual review with live IoU badge, OpenTTD 1CC/2CC/STRUCT/Toyland recolouring, DOS palette animation, multi-frame playback, and persistent decisions. |
 | [`docs/ai-pipeline.md`](ai-pipeline.md) | Operational guide for the AI graphics production pipeline. |
 | [`docs/hd-inventory.md`](hd-inventory.md) / [`.json`](hd-inventory.json) | Detailed inventory by category, GRF, and unique source spritesheet. |
 
@@ -114,10 +114,13 @@ Full reproducible inventory in [`docs/hd-inventory.md`](hd-inventory.md) and [`d
 - **Batch 2.1 — Ships (`Vehicles - Ships`: `0.00% -> 100.00%`, 48 / 48 sprites) ✅ Completed**:
   - `graphics/vehicles/256/water_32bpp.png` + `water_palmask.png` (32 sprites: oil tanker `spr3669`, cargo freighter `spr3677`, passenger ferry `spr3685`, SR.N4 hovercraft `spr3693` — mean IoU **0.93+**, thin-blade-preserving chroma-keying).
   - `graphics/vehicles/256/water_toyland_32bpp.png` + `water_toyland_palmask.png` (16 sprites: Toyland cargo boat `spr401` & Toyland passenger ferry `spr409`, smiling eyes protected as non-1CC fixed sky-blue — mean IoU **0.902**).
-  - Current completion: **Core `63.05%` (`6,273 / 9,949`)**, **Core 2D world `66.87%` (`6,136 / 9,176`)**, **Full baseset `71.95%` (`12,056 / 16,757`)**.
-- **Next Phase 2 Batches**: Gen-2/Gen-3 lorries, remaining rail engines/wagons, aircraft (235 sprites), Toyland road & rail vehicles.
+- **Batch 2.2A — Real-World Aircraft & Helicopter Rotor (`Vehicles - Aircraft`: `0.00% -> 40.85%`, 96 / 235 sprites) ✅ Completed**:
+  - `graphics/vehicles/256/air_real_32bpp.png` + `air_real_palmask.png` (88 sprites: 11 classic aircraft & helicopters `spr3741..spr3813`, `spr3893`, vertical-centered, foreground white clamped to `254`, softened self-colored outer edges).
+  - `graphics/vehicles/256/vehicles_air_rotoreffect_32bpp.png` (4 procedural 2:1 dimetric spinning rotor frames wired to base `spr3901` & Toyland `spr389`).
+  - Current completion: **Core `64.02%` (`6,369 / 9,949`)**, **Core 2D world `67.92%` (`6,232 / 9,176`)**, **Full baseset `72.52%` (`12,152 / 16,757`)**.
+- **Next Phase 2 Batches**: Batch 2.2B `air_futuristic` (72 sprites) -> Batch 2.2C `air_toyland` + `disaster_*` (67 sprites, completing Aircraft 100%) -> Gen-2/Gen-3 lorries -> remaining rail engines/wagons -> Toyland road & rail vehicles.
 
-### Phases 3 to 5 — Remaining Production (182 Unique Sheets Needing New 4x Art)
+### Phases 3 to 5 — Remaining Production (180 Unique Sheets Needing New 4x Art)
 - **Phase 2 — Vehicles**: Buses, gen-2/gen-3 lorries, remaining rail engines/wagons, aircraft, ships, Toyland vehicles.
 - **Phase 3 — Towns & Buildings**: Temperate, arctic (+ snow), tropical, and Toyland houses + company HQs & objects.
 - **Phase 4 — Industries & Stations**: Remaining industries (all climates), docks/locks, modern/old airports, depots, and road stops.

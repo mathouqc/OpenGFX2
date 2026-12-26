@@ -646,8 +646,14 @@ class SpriteCatalog:
             "hd_has_anim": False,
             "hd_has_struct": False,
             "hd_has_toyland_struct": False,
+            "iou": None,
             "warnings": [],
         }
+
+        # Upscale 1x foreground mask to 4x sprite dimensions for exact IoU computation
+        orig_fg_4x = np.array(
+            Image.fromarray((idx1_arr != 0).astype(np.uint8) * 255).resize((c4.width, c4.height), Image.Resampling.NEAREST)
+        ) > 0
 
         payload: Dict[str, Any] = {
             "uid": uid,
@@ -682,6 +688,11 @@ class SpriteCatalog:
             diag["hd_has_struct"] = bool(uniq4 & IDX_STRUCT)
             diag["hd_has_toyland_struct"] = bool(uniq4 & IDX_TOYLAND_STRUCT)
 
+            hd_fg = (idx4_arr != 0) & (rm_a > 0)
+            inter = int(np.logical_and(orig_fg_4x, hd_fg).sum())
+            union = int(np.logical_or(orig_fg_4x, hd_fg).sum())
+            diag["iou"] = round(inter / max(1, union), 3)
+
             payload["hd_mask_idx_b64"] = base64.b64encode(idx4_arr.tobytes()).decode("ascii")
             payload["hd_rm_val_b64"] = base64.b64encode(rm_v.tobytes()).decode("ascii")
             payload["hd_rm_alpha_b64"] = base64.b64encode(rm_a.tobytes()).decode("ascii")
@@ -696,6 +707,11 @@ class SpriteCatalog:
             buf = io.BytesIO()
             c4_rgba.save(buf, format="PNG")
             payload["hd_rgba_png_b64"] = base64.b64encode(buf.getvalue()).decode("ascii")
+
+            hd_fg = arr4[:, :, 3] > 0
+            inter = int(np.logical_and(orig_fg_4x, hd_fg).sum())
+            union = int(np.logical_or(orig_fg_4x, hd_fg).sum())
+            diag["iou"] = round(inter / max(1, union), 3)
 
             if diag["orig_has_anim"]:
                 diag["warnings"].append("1x uses animated DOS indices but 4x is wired as bt32bpp (no animation mask!)")

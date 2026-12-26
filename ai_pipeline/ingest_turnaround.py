@@ -156,7 +156,12 @@ def premultiplied_resize(rgba: np.ndarray, target_size: Tuple[int, int]) -> np.n
     return out
 
 
-def register_to_reference(src_rgba: np.ndarray, ref_rgb_4x: np.ndarray, alpha_thresh: int = 92) -> Tuple[np.ndarray, float]:
+def register_to_reference(
+    src_rgba: np.ndarray,
+    ref_rgb_4x: np.ndarray,
+    alpha_thresh: int = 92,
+    center_vertical: bool = False,
+) -> Tuple[np.ndarray, float]:
     """Scale and register keyed high-res RGBA sprite into exact 4x reference box."""
     box_h, box_w = ref_rgb_4x.shape[:2]
     ref_fg = ~((ref_rgb_4x[:, :, 0] == 0) & (ref_rgb_4x[:, :, 1] == 0) & (ref_rgb_4x[:, :, 2] == 255))
@@ -182,10 +187,11 @@ def register_to_reference(src_rgba: np.ndarray, ref_rgb_4x: np.ndarray, alpha_th
     resized = premultiplied_resize(crop, (tw, th))
     fg_mask = resized[:, :, 3] >= alpha_thresh
 
-    # Bottom-align to ground contact baseline (ry1) and center horizontally on reference center
+    # Center horizontally; vertically either center (aircraft) or bottom-align (ground vehicles/ships)
     ref_cx = (rx0 + rx1) / 2.0
+    ref_cy = (ry0 + ry1) / 2.0
     dx = int(round(ref_cx - tw / 2.0))
-    dy = ry1 - th
+    dy = int(round(ref_cy - th / 2.0)) if center_vertical else (ry1 - th)
     dx = max(0, min(box_w - tw, dx))
     dy = max(0, min(box_h - th, dy))
 
@@ -196,6 +202,9 @@ def register_to_reference(src_rgba: np.ndarray, ref_rgb_4x: np.ndarray, alpha_th
     # Ensure no foreground pixel accidentally equals exact magic blue (0, 0, 255)
     accidental_blue = fg_mask & (sub_rgb[:, :, 0] == 0) & (sub_rgb[:, :, 1] == 0) & (sub_rgb[:, :, 2] == 255)
     sub_rgb[accidental_blue, 2] = 254
+    # Ensure no foreground pixel equals pure white (255, 255, 255), reserved for sprite gutters in custom_dither.find_sprites()
+    accidental_white = fg_mask & (sub_rgb[:, :, 0] == 255) & (sub_rgb[:, :, 1] == 255) & (sub_rgb[:, :, 2] == 255)
+    sub_rgb[accidental_white] = [254, 254, 254]
 
     region = out_rgb[dy : dy + th, dx : dx + tw]
     region[fg_mask] = sub_rgb[fg_mask]
@@ -208,6 +217,40 @@ def register_to_reference(src_rgba: np.ndarray, ref_rgb_4x: np.ndarray, alpha_th
     union = np.logical_or(out_fg, ref_fg).sum()
     iou = float(inter) / float(max(1, union))
     return out_rgb, iou
+
+
+def soften_dark_ink_outline(cell_rgb: np.ndarray) -> np.ndarray:
+    """Opt-in filter: convert artificial 1px black-ink outer outline bordering bright surfaces
+    into natural OpenGFX2 self-colored shaded edges (leaves dark props/cockpits/engines intact)."""
+    h, w, _ = cell_rgb.shape
+    out = cell_rgb.copy()
+    is_bg = (cell_rgb[:, :, 0] == 0) & (cell_rgb[:, :, 1] == 0) & (cell_rgb[:, :, 2] == 255)
+    fg = ~is_bg
+    outer1 = fg & ndimage.binary_dilation(is_bg, iterations=1)
+    inner = fg & (~outer1)
+
+    ys, xs = np.where(outer1)
+    for y, x in zip(ys, xs):
+        px = cell_rgb[y, x]
+        if int(px.max()) >= 82:
+            continue
+        # Inspect 3x3 interior neighbors (strictly inside outer1)
+        y0, y1 = max(0, y - 1), min(h, y + 2)
+        x0, x1 = max(0, x - 1), min(w, x + 2)
+        in_mask = inner[y0:y1, x0:x1]
+        if not in_mask.any():
+            # Thin 1-2px feature like a propeller blade or mast: DO NOT TOUCH!
+            continue
+        in_pxs = cell_rgb[y0:y1, x0:x1][in_mask].astype(np.float32)
+        # Only soften if the interior surface directly behind this outline pixel is genuinely bright
+        mean_rgb = in_pxs.mean(axis=0)
+        if float(mean_rgb.max()) >= 115.0:
+            # Blend into natural self-colored shaded edge (78% of adjacent surface color)
+            shaded = np.clip(np.round(mean_rgb * 0.78), 0, 254).astype(np.uint8)
+            if shaded[0] == 0 and shaded[1] == 0 and shaded[2] == 255:
+                shaded[2] = 254
+            out[y, x] = shaded
+    return out
 
 
 def build_1cc_palmask_cell(cell_rgb: np.ndarray, preserve_colors: bool = False) -> np.ndarray:
@@ -268,6 +311,8 @@ def main() -> None:
     parser.add_argument("--write-palmask", action="store_true", help="Also write companion *_palmask.png for crisp 1CC separation")
     parser.add_argument("--preserve-colors", action="store_true", help="Preserve non-blue vivid colors (orange cranes, olive decks, etc.) in palmask")
     parser.add_argument("--allow-green-subject", action="store_true", help="Only despill edge band if subject itself contains green")
+    parser.add_argument("--center-vertical", action="store_true", help="Center sprites vertically on reference bbox (recommended for aircraft)")
+    parser.add_argument("--soften-dark-outline", action="store_true", help="Opt-in: convert artificial 1px black-ink outer border into self-colored edges (default: off)")
     args = parser.parse_args()
 
     workdir = Path(args.workdir)
@@ -306,7 +351,9 @@ def main() -> None:
             bx0, by0, bx1, by1 = entry["bbox_4x"]
             ref_box = arr4x_nn[by0:by1, bx0:bx1]
 
-            reg_rgb, iou = register_to_reference(keyed_rgba, ref_box)
+            reg_rgb, iou = register_to_reference(keyed_rgba, ref_box, center_vertical=args.center_vertical)
+            if args.soften_dark_outline:
+                reg_rgb = soften_dark_ink_outline(reg_rgb)
             ious.append(iou)
             sheet_rgb[by0:by1, bx0:bx1] = reg_rgb
             palmask_arr[by0:by1, bx0:bx1] = build_1cc_palmask_cell(reg_rgb, preserve_colors=args.preserve_colors)
