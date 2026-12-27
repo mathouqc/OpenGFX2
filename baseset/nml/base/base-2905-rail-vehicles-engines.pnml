@@ -18,10 +18,22 @@ base_graphics spr2973(2973, "../graphics/vehicles/64/rail_engines_temperate_8bpp
 
 //2981-2992 monorail engines
 base_graphics spr2981(2981, "../graphics/vehicles/64/monorail_engines_8bpp.png") { template_vehicle_rail_4view(0, 0, 1) } // X2001
+#ez alternative_sprites(spr2981, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/monorail_engines_8bpp.png") { template_vehicle_rail_4view(0, 0, 4) }
+#32 #ez alternative_sprites(spr2981, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/monorail_engines_rm32bpp.png", "../graphics/vehicles/256/monorail_engines_8bpp.png") { template_vehicle_rail_4view(0, 0, 4) }
 base_graphics spr2985(2985,"../graphics/vehicles/64/monorail_engines_8bpp.png") { template_vehicle_rail_8view(0, 1, 1) } // Millenium
+#ez alternative_sprites(spr2985, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/monorail_engines_8bpp.png") { template_vehicle_rail_8view(0, 1, 4) }
+#32 #ez alternative_sprites(spr2985, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/monorail_engines_rm32bpp.png", "../graphics/vehicles/256/monorail_engines_8bpp.png") { template_vehicle_rail_8view(0, 1, 4) }
 
 //2993-3016 maglev engines
 base_graphics spr2993(2993, "../graphics/vehicles/64/maglev_engines_8bpp.png") { template_vehicle_rail_8view(0, 2, 1) } // Lev3 Pegasus
+#ez alternative_sprites(spr2993, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/maglev_engines_8bpp.png") { template_vehicle_rail_8view(0, 2, 4) }
+#32 #ez alternative_sprites(spr2993, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/maglev_engines_rm32bpp.png", "../graphics/vehicles/256/maglev_engines_8bpp.png") { template_vehicle_rail_8view(0, 2, 4) }
 base_graphics spr3001(3001, "../graphics/vehicles/64/maglev_engines_8bpp.png") { template_vehicle_rail_8view(0, 3, 1) } // Lev4 Chimaera
+#ez alternative_sprites(spr3001, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/maglev_engines_8bpp.png") { template_vehicle_rail_8view(0, 3, 4) }
+#32 #ez alternative_sprites(spr3001, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/maglev_engines_rm32bpp.png", "../graphics/vehicles/256/maglev_engines_8bpp.png") { template_vehicle_rail_8view(0, 3, 4) }
 base_graphics spr3009(3009, "../graphics/vehicles/64/maglev_engines_8bpp.png") { template_vehicle_rail_4view(0, 0, 1) } // Lev1 Leviathan
+#ez alternative_sprites(spr3009, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/maglev_engines_8bpp.png") { template_vehicle_rail_4view(0, 0, 4) }
+#32 #ez alternative_sprites(spr3009, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/maglev_engines_rm32bpp.png", "../graphics/vehicles/256/maglev_engines_8bpp.png") { template_vehicle_rail_4view(0, 0, 4) }
 base_graphics spr3013(3013, "../graphics/vehicles/64/maglev_engines_8bpp.png") { template_vehicle_rail_4view(0, 1, 1) } // Lev2 Cyclops
+#ez alternative_sprites(spr3013, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/maglev_engines_8bpp.png") { template_vehicle_rail_4view(0, 1, 4) }
+#32 #ez alternative_sprites(spr3013, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/maglev_engines_rm32bpp.png", "../graphics/vehicles/256/maglev_engines_8bpp.png") { template_vehicle_rail_4view(0, 1, 4) }
