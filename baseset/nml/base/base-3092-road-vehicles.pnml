@@ -21,8 +21,14 @@ base_graphics spr3140(3140, "../graphics/vehicles/64/road_lorries_secondgenerati
 #ez alternative_sprites(spr3140, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 5, 4) }
 #32 #ez alternative_sprites(spr3140, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 5, 4) }
 base_graphics spr3148(3148, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 6, 1) } //grain unloaded
+#ez alternative_sprites(spr3148, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 6, 4) }
+#32 #ez alternative_sprites(spr3148, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 6, 4) }
 base_graphics spr3156(3156, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 7, 1) } //wood unloaded
+#ez alternative_sprites(spr3156, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 7, 4) }
+#32 #ez alternative_sprites(spr3156, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 7, 4) }
 base_graphics spr3164(3164, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 8, 1) } //steel/paper unloaded
+#ez alternative_sprites(spr3164, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 8, 4) }
+#32 #ez alternative_sprites(spr3164, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 8, 4) }
 base_graphics spr3172(3172, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 9, 1) } //iron/copper ore unloaded
 base_graphics spr3180(3180, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 10, 1) } //armoured
 #ez alternative_sprites(spr3180, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 10, 4) }
@@ -31,12 +37,22 @@ base_graphics spr3188(3188, "../graphics/vehicles/64/road_lorries_secondgenerati
 #ez alternative_sprites(spr3188, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 0, 4) }
 #32 #ez alternative_sprites(spr3188, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 0, 4) }
 base_graphics spr3196(3196, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 6, 1) } //grain loaded
+#ez alternative_sprites(spr3196, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 6, 4) }
+#32 #ez alternative_sprites(spr3196, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 6, 4) }
 base_graphics spr3204(3204, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 7, 1) } //wood loaded
+#ez alternative_sprites(spr3204, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 7, 4) }
+#32 #ez alternative_sprites(spr3204, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 7, 4) }
 base_graphics spr3212(3212, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 8, 1) } //steel loaded
+#ez alternative_sprites(spr3212, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 8, 4) }
+#32 #ez alternative_sprites(spr3212, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 8, 4) }
 base_graphics spr3220(3220, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 9, 1) } //iron ore loaded
 base_graphics spr3228(3228, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(2, 8, 1) } //paper loaded
+#ez alternative_sprites(spr3228, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(2, 8, 4) }
+#32 #ez alternative_sprites(spr3228, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(2, 8, 4) }
 base_graphics spr3236(3236, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(2, 9, 1) } //copper ore loaded
 base_graphics spr3244(3244, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 11, 1) } //water
+#ez alternative_sprites(spr3244, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 11, 4) }
+#32 #ez alternative_sprites(spr3244, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_rm32bpp.png", "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 11, 4) }
 base_graphics spr3252(3252, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 12, 1) } //fruit unloaded
 base_graphics spr3260(3260, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 13, 1) } //rubber unloaded
 base_graphics spr3268(3268, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(1, 12, 1) } //fruit loaded
