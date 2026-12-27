@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>OpenGFX2 HD — Hub Multi-Worktrees</title>
+<style>
+  :root {
+    --bg: #0f1318;
+    --panel: #181e27;
+    --panel2: #202836;
+    --border: #2c3749;
+    --text: #e8eef7;
+    --muted: #93a3b8;
+    --accent: #3b82f6;
+    --ok: #22c55e;
+    --bad: #ef4444;
+    --warn: #f59e0b;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+  }
+  .app { max-width: 780px; margin: 0 auto; padding-bottom: 36px; }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(15, 19, 24, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .title { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: var(--panel2); border: 1px solid var(--border); color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill.ok { color: #86efac; border-color: #166534; background: #0f291a; }
+  .pill.bad { color: #fca5a5; border-color: #991b1b; background: #2c1215; }
+  .pill.warn { color: #fde68a; border-color: #92400e; background: #2b1d0d; }
+  .pill.blue { color: #93c5fd; border-color: #1d4ed8; background: #10213d; }
+
+  button, a.btn {
+    background: var(--panel2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 12px; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  button:active, a.btn:active { transform: scale(0.98); }
+  a.btn.primary {
+    background: #1d4ed8; border-color: #3b82f6; color: #fff;
+    width: 100%; padding: 11px 14px; font-size: 14px;
+  }
+  a.btn.primary.ready {
+    background: #15803d; border-color: #22c55e;
+  }
+  a.btn.secondary {
+    background: var(--panel); border-color: var(--border); color: var(--text);
+    width: 100%; padding: 9px 14px;
+  }
+  button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .summary-strip {
+    margin: 12px; padding: 12px 14px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .stat-group { display: flex; gap: 14px; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-val { font-size: 17px; font-weight: 800; }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+
+  .cards { display: flex; flex-direction: column; gap: 12px; padding: 0 12px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card.live { border-color: #166534; }
+  .card.attention { border-color: #2563eb; box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25); }
+  .card-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  }
+  .wt-name { font-size: 15px; font-weight: 700; word-break: break-word; }
+  .wt-sub { font-size: 11px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .progress-bar {
+    height: 6px; border-radius: 999px; background: var(--panel2);
+    overflow: hidden; display: flex;
+  }
+  .progress-ok { background: var(--ok); height: 100%; }
+  .progress-bad { background: var(--bad); height: 100%; }
+
+  .meta-lines {
+    font-size: 12px; color: var(--muted);
+    display: flex; flex-direction: column; gap: 4px;
+    background: rgba(15, 19, 24, 0.45);
+    border: 1px solid rgba(44, 55, 73, 0.6);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .meta-lines code { color: #cbd5e1; font-size: 11px; }
+  .footer-note {
+    text-align: center; font-size: 11px; color: var(--muted);
+    margin-top: 16px; padding: 0 14px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title">
+      <span>OpenGFX2 HD Hub</span>
+      <span id="liveCountPill" class="pill">Chargement…</span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button id="btnAuto" class="active" style="font-size:12px;padding:6px 9px;">Auto 10s</button>
+      <button id="btnRefresh" style="font-size:12px;padding:6px 10px;" title="Actualiser">↻</button>
+    </div>
+  </header>
+
+  <div class="summary-strip" id="summaryStrip">
+    <div class="stat-group">
+      <div class="stat">
+        <span class="stat-val" id="statCore">—</span>
+        <span class="stat-lbl">Core 32bpp 4x</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="statFull">—</span>
+        <span class="stat-lbl">Global (+params)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="statPending">—</span>
+        <span class="stat-lbl">Blocs à valider</span>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);" id="lastUpdated">—</div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="footer-note">
+    Un seul favori pour tous tes worktrees. Les liens s'adaptent automatiquement à l'adresse IP ou Tailscale utilisée.
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let autoOn = true;
+  let timer = null;
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function makePortUrl(port, path = "/") {
+    const proto = window.location.protocol || "http:";
+    const host = window.location.hostname || "localhost";
+    return `${proto}//${host}:${port}${path}`;
+  }
+
+  function renderHub(data) {
+    const inv = data.inventory || {};
+    if (inv.core_pct !== undefined) {
+      $("statCore").textContent = `${inv.core_pct.toFixed(2)}%`;
+      $("statFull").textContent = `${inv.full_pct.toFixed(2)}%`;
+    }
+
+    const wts = data.worktrees || [];
+    let liveCnt = 0;
+    let totalPending = 0;
+    for (const w of wts) {
+      if (w.live) {
+        liveCnt++;
+        if (!w.is_main) totalPending += (w.live.changed_pending || 0) + (w.live.changed_rereview || 0);
+      }
+    }
+    $("liveCountPill").textContent = `${liveCnt} serveur(s) QA actif(s) · ${wts.length} worktree(s)`;
+    $("liveCountPill").className = "pill " + (liveCnt > 0 ? "ok" : "");
+    $("statPending").textContent = String(totalPending);
+    $("lastUpdated").textContent = "MAJ " + new Date().toLocaleTimeString();
+
+    const wrap = $("cards");
+    wrap.innerHTML = "";
+
+    // Sort: non-main worktrees with pending or fixed-to-rereview first, then live non-main, then main
+    const sorted = [...wts].sort((a, b) => {
+      if (a.is_main !== b.is_main) return a.is_main ? 1 : -1;
+      const ap = a.live ? ((a.live.changed_pending || 0) + (a.live.changed_rereview || 0)) : -1;
+      const bp = b.live ? ((b.live.changed_pending || 0) + (b.live.changed_rereview || 0)) : -1;
+      if (bp !== ap) return bp - ap;
+      if (Boolean(b.live) !== Boolean(a.live)) return b.live ? 1 : -1;
+      return a.name.localeCompare(b.name);
+    });
+
+    for (const w of sorted) {
+      const card = document.createElement("div");
+      const live = w.live;
+      const rrCnt = live ? (live.changed_rereview || 0) : 0;
+      const hasPending = live && ((live.changed_pending || 0) > 0 || rrCnt > 0) && !w.is_main;
+      card.className = "card" + (hasPending ? " attention" : (live ? " live" : ""));
+
+      let statusPill = `<span class="pill">⚪ Serveur QA arrêté</span>`;
+      if (live) {
+        if (!w.is_main && rrCnt > 0 && (live.changed_pending || 0) === 0) {
+          statusPill = `<span class="pill warn">🔄 ${rrCnt} corrigé(s) à revérifier (:${live.port})</span>`;
+        } else if (!w.is_main && live.changed_pending > 0) {
+          const extra = rrCnt > 0 ? ` + 🔄 ${rrCnt}` : "";
+          statusPill = `<span class="pill blue">🔵 ${live.changed_pending} à valider${extra} (:${live.port})</span>`;
+        } else if (!w.is_main && live.changed_rejected > 0) {
+          statusPill = `<span class="pill bad">✕ ${live.changed_rejected} rejeté(s) (:${live.port})</span>`;
+        } else {
+          statusPill = `<span class="pill ok">🟢 QA actif (:${live.port})</span>`;
+        }
+      } else if (w.dirty_count > 0 || (w.staging && w.staging.length > 0)) {
+        statusPill = `<span class="pill warn">🟡 Travail en cours</span>`;
+      }
+
+      const chips = [];
+      chips.push(`<span class="pill blue">${escapeHtml(w.branch || "detached")}</span>`);
+      if (w.is_main) chips.push(`<span class="pill">Principal</span>`);
+      if (w.ahead_ai_highdef > 0) chips.push(`<span class="pill ok">+${w.ahead_ai_highdef} commit(s) vs ai-highdef</span>`);
+      if (w.dirty_count > 0) chips.push(`<span class="pill warn">${w.dirty_count} fichier(s) modifié(s)</span>`);
+
+      let reviewHtml = "";
+      if (live) {
+        const tot = live.changed_blocks || 0;
+        const ok = live.changed_approved || 0;
+        const bad = live.changed_rejected || 0;
+        const pend = live.changed_pending || 0;
+        const okPct = tot ? (100 * ok / tot) : 0;
+        const badPct = tot ? (100 * bad / tot) : 0;
+        const rr = live.changed_rereview || 0;
+        reviewHtml = `
+          <div class="chips">
+            <span class="pill">Modifiés : ${tot}</span>
+            <span class="pill ok">✓ ${ok}</span>
+            <span class="pill bad">✕ ${bad}</span>
+            <span class="pill ${pend > 0 ? "warn" : ""}">⏳ ${pend}</span>
+            ${rr > 0 ? `<span class="pill warn">🔄 ${rr} corrigé(s)</span>` : ""}
+          </div>
+          <div class="progress-bar">
+            <div class="progress-ok" style="width:${okPct}%"></div>
+            <div class="progress-bad" style="width:${badPct}%"></div>
+          </div>`;
+      }
+
+      const metaParts = [];
+      if (w.last_commit) {
+        metaParts.push(`<div>Dernier commit : <code>${escapeHtml(w.last_commit)}</code></div>`);
+      }
+      if (w.staging && w.staging.length > 0) {
+        const stText = w.staging.map((s) => {
+          const bits = [s.name];
+          if (s.raw_pngs > 0) bits.push(`${s.raw_pngs} PNG générés`);
+          if (s.has_handoff) bits.push("handoff Codex prêt");
+          return bits.join(" · ");
+        }).join(" | ");
+        metaParts.push(`<div>Staging IA : <code>${escapeHtml(stText)}</code></div>`);
+      }
+      if (!live && w.expected_port) {
+        metaParts.push(`<div>Port QA prévu : <code>:${w.expected_port}</code> (pas encore lancé)</div>`);
+      }
+
+      let actionHtml = "";
+      if (live) {
+        const url = makePortUrl(live.port, "/");
+        const todoCnt = (live.changed_pending || 0) + rrCnt;
+        const label = w.is_main
+          ? `Ouvrir la revue principale (:${live.port}) →`
+          : (rrCnt > 0 && (live.changed_pending || 0) === 0
+              ? `Revérifier ${rrCnt} correction(s) (:${live.port}) →`
+              : (hasPending ? `Reviewer ${todoCnt} bloc(s) (:${live.port}) →` : `Ouvrir la revue (:${live.port}) →`));
+        const cls = w.is_main ? "btn secondary" : ("btn primary" + (hasPending ? "" : " ready"));
+        actionHtml = `<a class="${cls}" href="${url}">${label}</a>`;
+      }
+
+      card.innerHTML = `
+        <div class="card-head">
+          <div>
+            <div class="wt-name">${escapeHtml(w.label || w.name)}</div>
+            <div class="wt-sub">${escapeHtml(w.path)}</div>
+          </div>
+          ${statusPill}
+        </div>
+        <div class="chips">${chips.join("")}</div>
+        ${reviewHtml}
+        ${metaParts.length ? `<div class="meta-lines">${metaParts.join("")}</div>` : ""}
+        ${actionHtml}
+      `;
+      wrap.appendChild(card);
+    }
+  }
+
+  async function refresh() {
+    try {
+      const r = await fetch("/api/hub", { cache: "no-store" });
+      const data = await r.json();
+      renderHub(data);
+    } catch (e) {
+      $("liveCountPill").textContent = "Erreur connexion Hub";
+      $("liveCountPill").className = "pill bad";
+    }
+  }
+
+  function resetTimer() {
+    if (timer) clearInterval(timer);
+    if (autoOn) timer = setInterval(refresh, 10000);
+  }
+
+  $("btnRefresh").onclick = refresh;
+  $("btnAuto").onclick = () => {
+    autoOn = !autoOn;
+    $("btnAuto").classList.toggle("active", autoOn);
+    $("btnAuto").textContent = autoOn ? "Auto 10s" : "Auto OFF";
+    resetTimer();
+  };
+
+  refresh();
+  resetTimer();
+})();
+</script>
+</body>
+</html>
