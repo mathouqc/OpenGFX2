@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import concurrent.futures
 import io
 import json
 import re
@@ -24,6 +25,7 @@ import socket
 import subprocess
 import sys
 import urllib.parse
+import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
 from http import HTTPStatus
@@ -38,6 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASESET_DIR = ROOT / "baseset"
 GRAPHICS_DIR = ROOT / "graphics"
 UI_HTML_PATH = Path(__file__).resolve().parent / "review_ui.html"
+HUB_HTML_PATH = Path(__file__).resolve().parent / "review_hub.html"
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -344,6 +347,24 @@ def get_changed_hd_blocks() -> tuple[set[tuple[str, str]], set[str]]:
                     if m:
                         blocks.add((cur_file, m.group(1)))
         return blocks, files
+
+    branch_res = subprocess.run(
+        git_base + ["rev-parse", "--abbrev-ref", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    cur_branch = branch_res.stdout.strip() if branch_res.returncode == 0 else ""
+
+    # In a feature worktree branched from ai-highdef, surface every block touched since ai-highdef
+    # (both committed on the worktree branch and uncommitted in working tree).
+    if cur_branch and cur_branch not in ("ai-highdef", "main", "HEAD"):
+        wt_since_hd_blocks, wt_since_hd_files = parse_diff(["diff", "-U0", "ai-highdef", "--", "baseset/nml"])
+        if wt_since_hd_blocks or wt_since_hd_files:
+            return wt_since_hd_blocks, wt_since_hd_files
 
     wt_blocks, wt_files = parse_diff(["diff", "-U0", "--", "baseset/nml"])
     if wt_blocks or wt_files:
@@ -730,7 +751,189 @@ class SpriteCatalog:
 # HTTP Request Handler
 # ---------------------------------------------------------------------------
 
-def make_handler(catalog: SpriteCatalog):
+def _git_run(cwd: Path, args: List[str]) -> Tuple[int, str]:
+    cmd = ["git", "-c", "filter.lfs.process=", "-c", "filter.lfs.clean=", "-c", "filter.lfs.smudge="] + args
+    try:
+        res = subprocess.run(
+            cmd,
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=3,
+            check=False,
+        )
+        return res.returncode, res.stdout.strip()
+    except Exception:
+        return 1, ""
+
+
+def _probe_review_port(port: int) -> Optional[dict]:
+    url = f"http://127.0.0.1:{port}/api/meta"
+    try:
+        with urllib.request.urlopen(url, timeout=0.35) as resp:
+            if resp.status == 200:
+                data = json.loads(resp.read().decode("utf-8"))
+                data["port"] = port
+                return data
+    except Exception:
+        return None
+    return None
+
+
+def _norm_path_key(p: str) -> str:
+    try:
+        return str(Path(p).resolve()).replace("\\", "/").lower()
+    except Exception:
+        return p.replace("\\", "/").lower()
+
+
+EXPECTED_PORT_HINTS = {
+    "OpenGFX2": 8765,
+    "OpenGFX2-wt-aircraft": 8766,
+    "OpenGFX2-wt-rail": 8767,
+    "OpenGFX2-wt-road-gen2": 8768,
+    "OpenGFX2-wt-toyland-veh": 8769,
+    "OpenGFX2-wt-signals": 8770,
+    "OpenGFX2-wt-effects": 8771,
+}
+
+LABEL_HINTS = {
+    "OpenGFX2": "Principal (ai-highdef)",
+    "OpenGFX2-wt-aircraft": "Lot A — Avions 100% (air_toyland + disasters)",
+    "OpenGFX2-wt-rail": "Lot B — Trains (Monorail / Maglev / Arctic & Tropic)",
+    "OpenGFX2-wt-road-gen2": "Lot C — Camions Gen 2 (road_lorries_secondgeneration)",
+}
+
+
+def build_hub_status(catalog: SpriteCatalog, own_port: int) -> dict:
+    # 1. Discover worktrees via `git worktree list --porcelain`
+    wt_paths: List[Tuple[Path, str]] = []
+    rc, out = _git_run(ROOT, ["worktree", "list", "--porcelain"])
+    if rc == 0 and out:
+        cur_path: Optional[Path] = None
+        cur_branch = ""
+        for line in out.splitlines() + [""]:
+            if line.startswith("worktree "):
+                cur_path = Path(line[9:].strip())
+                cur_branch = ""
+            elif line.startswith("branch refs/heads/"):
+                cur_branch = line[len("branch refs/heads/"):].strip()
+            elif line == "" and cur_path is not None:
+                if cur_path.is_dir():
+                    wt_paths.append((cur_path, cur_branch))
+                cur_path = None
+                cur_branch = ""
+    if not wt_paths:
+        wt_paths.append((ROOT, ""))
+
+    # 2. Probe local ports 8765..8780 concurrently for active review servers
+    live_by_root: Dict[str, dict] = {}
+    own_meta = build_server_meta(catalog, own_port)
+    live_by_root[_norm_path_key(own_meta["root"])] = own_meta
+
+    probe_ports = [p for p in range(8765, 8781) if p != own_port]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(probe_ports)) as ex:
+        for res in ex.map(_probe_review_port, probe_ports):
+            if res and res.get("root"):
+                live_by_root[_norm_path_key(res["root"])] = res
+
+    # 3. Collect status for each worktree
+    worktrees_out = []
+    for idx, (wt_path, branch) in enumerate(wt_paths):
+        is_main = (idx == 0)
+        if not branch:
+            _, branch = _git_run(wt_path, ["rev-parse", "--abbrev-ref", "HEAD"])
+        _, ahead_s = _git_run(wt_path, ["rev-list", "--count", "ai-highdef..HEAD"])
+        ahead = int(ahead_s) if ahead_s.isdigit() else 0
+        _, status_out = _git_run(wt_path, ["status", "--short"])
+        dirty_lines = [ln for ln in status_out.splitlines() if ln.strip()]
+        _, last_commit = _git_run(wt_path, ["log", "-1", "--format=%h %s"])
+
+        # Inspect ai_pipeline/tmp/* staging progress
+        staging = []
+        tmp_dir = wt_path / "ai_pipeline" / "tmp"
+        if tmp_dir.is_dir():
+            for sub in sorted(tmp_dir.iterdir()):
+                if not sub.is_dir():
+                    continue
+                raw_dir = sub / "raw_turnarounds"
+                raw_pngs = len(list(raw_dir.glob("*.png"))) if raw_dir.is_dir() else 0
+                has_handoff = (sub / "codex_handoff.md").is_file()
+                if raw_pngs > 0 or has_handoff or (sub / "manifest.json").is_file():
+                    staging.append({"name": sub.name, "raw_pngs": raw_pngs, "has_handoff": has_handoff})
+
+        live = live_by_root.get(_norm_path_key(str(wt_path)))
+        worktrees_out.append({
+            "name": wt_path.name,
+            "label": LABEL_HINTS.get(wt_path.name, wt_path.name),
+            "path": str(wt_path).replace("\\", "/"),
+            "branch": branch,
+            "is_main": is_main,
+            "ahead_ai_highdef": ahead,
+            "dirty_count": len(dirty_lines),
+            "last_commit": last_commit,
+            "staging": staging,
+            "expected_port": EXPECTED_PORT_HINTS.get(wt_path.name),
+            "live": live,
+        })
+
+    # 4. Read global completion metrics from docs/hd-inventory.json
+    inv_summary: dict = {}
+    inv_path = ROOT / "docs" / "hd-inventory.json"
+    if inv_path.is_file():
+        try:
+            inv = json.loads(inv_path.read_text(encoding="utf-8"))
+            s_core = inv.get("summary", {}).get("core_graphical", {})
+            s_all = inv.get("summary", {}).get("all_graphical_with_params", {})
+            if s_core:
+                inv_summary["core_pct"] = s_core.get("completion_pct", 0.0)
+                inv_summary["core_done"] = s_core.get("complete_4x_32bpp", 0)
+                inv_summary["core_total"] = s_core.get("total_sprites", 0)
+            if s_all:
+                inv_summary["full_pct"] = s_all.get("completion_pct", 0.0)
+        except Exception:
+            pass
+
+    return {
+        "inventory": inv_summary,
+        "worktrees": worktrees_out,
+    }
+
+
+def build_server_meta(catalog: SpriteCatalog, own_port: int) -> dict:
+    _, branch = _git_run(ROOT, ["rev-parse", "--abbrev-ref", "HEAD"])
+    changed_blocks = 0
+    changed_approved = 0
+    changed_rejected = 0
+    changed_pending = 0
+    for uid in catalog.ordered_uids:
+        it = catalog.items[uid]
+        if not it["changed_in_branch"]:
+            continue
+        changed_blocks += 1
+        st = (catalog.reviews.get(uid) or {}).get("status", "pending")
+        if st == "approved":
+            changed_approved += 1
+        elif st == "rejected":
+            changed_rejected += 1
+        else:
+            changed_pending += 1
+    return {
+        "root": str(ROOT).replace("\\", "/"),
+        "name": ROOT.name,
+        "branch": branch,
+        "port": own_port,
+        "total_blocks": len(catalog.ordered_uids),
+        "changed_blocks": changed_blocks,
+        "changed_approved": changed_approved,
+        "changed_rejected": changed_rejected,
+        "changed_pending": changed_pending,
+    }
+
+
+def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
     class ReviewHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args) -> None:
             # Concise server logs
@@ -761,6 +964,12 @@ def make_handler(catalog: SpriteCatalog):
             try:
                 if path == "/" or path == "/index.html":
                     self._send_html(UI_HTML_PATH.read_bytes())
+                elif path == "/hub" or path == "/hub/":
+                    self._send_html(HUB_HTML_PATH.read_bytes())
+                elif path == "/api/meta":
+                    self._send_json(build_server_meta(catalog, own_port))
+                elif path == "/api/hub":
+                    self._send_json(build_hub_status(catalog, own_port))
                 elif path == "/api/palette":
                     self._send_json(catalog.palette_meta)
                 elif path == "/api/catalog":
@@ -846,10 +1055,10 @@ def main() -> None:
         flush=True,
     )
 
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(catalog))
-    print(f"[review] Server listening on http://localhost:{args.port}", flush=True)
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(catalog, own_port=args.port))
+    print(f"[review] Server listening on http://localhost:{args.port} (Hub: http://localhost:{args.port}/hub)", flush=True)
     for ip in get_lan_ips():
-        print(f"[review] LAN URL: http://{ip}:{args.port}", flush=True)
+        print(f"[review] LAN URL: http://{ip}:{args.port} | Hub: http://{ip}:{args.port}/hub", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

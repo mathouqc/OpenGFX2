@@ -254,6 +254,7 @@
         <span id="counterPill" class="pill">0 / 0</span>
       </div>
       <div style="display:flex;gap:6px;">
+        <button id="btnHub" style="font-size:12px;padding:5px 8px;" title="Hub multi-worktrees">Hub</button>
         <button id="btnList" style="font-size:12px;padding:5px 8px;">Liste</button>
         <button id="btnReload" style="font-size:12px;padding:5px 8px;" title="Recharger depuis le disque">↻</button>
       </div>
@@ -1126,6 +1127,11 @@
       }
     };
 
+    $("btnHub").onclick = () => {
+      const proto = window.location.protocol || "http:";
+      const host = window.location.hostname || "localhost";
+      window.location.href = `${proto}//${host}:8765/hub`;
+    };
     $("btnList").onclick = openListDrawer;
     $("btnCloseList").onclick = () => $("listModal").classList.remove("open");
     $("searchInput").oninput = openListDrawer;
