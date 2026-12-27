@@ -23,6 +23,8 @@ base_graphics spr449(449, "../graphics/effects/64/airport_radar_8bpp.png") {
     template_animation_frame(40, 40, -20, -29, 10, 1)
     template_animation_frame(40, 40, -20, -29, 11, 1)
 }
+#ez alternative_sprites(spr449, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/airport_radar_8bpp.png") { template_animation_frame(40, 40, -20, -29, 0, 4) template_animation_frame(40, 40, -20, -29, 1, 4) template_animation_frame(40, 40, -20, -29, 2, 4) template_animation_frame(40, 40, -20, -29, 3, 4) template_animation_frame(40, 40, -20, -29, 4, 4) template_animation_frame(40, 40, -20, -29, 5, 4) template_animation_frame(40, 40, -20, -29, 6, 4) template_animation_frame(40, 40, -20, -29, 7, 4) template_animation_frame(40, 40, -20, -29, 8, 4) template_animation_frame(40, 40, -20, -29, 9, 4) template_animation_frame(40, 40, -20, -29, 10, 4) template_animation_frame(40, 40, -20, -29, 11, 4) }
+#32 #ez alternative_sprites(spr449, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/airport_radar_bt32bpp.png") { template_animation_frame(40, 40, -20, -29, 0, 4) template_animation_frame(40, 40, -20, -29, 1, 4) template_animation_frame(40, 40, -20, -29, 2, 4) template_animation_frame(40, 40, -20, -29, 3, 4) template_animation_frame(40, 40, -20, -29, 4, 4) template_animation_frame(40, 40, -20, -29, 5, 4) template_animation_frame(40, 40, -20, -29, 6, 4) template_animation_frame(40, 40, -20, -29, 7, 4) template_animation_frame(40, 40, -20, -29, 8, 4) template_animation_frame(40, 40, -20, -29, 9, 4) template_animation_frame(40, 40, -20, -29, 10, 4) template_animation_frame(40, 40, -20, -29, 11, 4) }
 
 //461-471 (remaining) old airport
 // TODO: Fix build of toyland-specific tiles
@@ -36,3 +38,5 @@ base_graphics spr472(472, "../graphics/effects/64/airport_windsock_8bpp.png") {
     template_animation_frame(32, 32, -5, -29, 2, 1)
     template_animation_frame(32, 32, -5, -29, 3, 1)
 }
+#ez alternative_sprites(spr472, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/airport_windsock_8bpp.png") { template_animation_frame(32, 32, -5, -29, 0, 4) template_animation_frame(32, 32, -5, -29, 1, 4) template_animation_frame(32, 32, -5, -29, 2, 4) template_animation_frame(32, 32, -5, -29, 3, 4) }
+#32 #ez alternative_sprites(spr472, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/airport_windsock_rm32bpp.png", "../graphics/effects/256/airport_windsock_8bpp.png") { template_animation_frame(32, 32, -5, -29, 0, 4) template_animation_frame(32, 32, -5, -29, 1, 4) template_animation_frame(32, 32, -5, -29, 2, 4) template_animation_frame(32, 32, -5, -29, 3, 4) }
