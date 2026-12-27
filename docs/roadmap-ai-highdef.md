@@ -120,8 +120,12 @@ Full reproducible inventory in [`docs/hd-inventory.md`](hd-inventory.md) and [`d
 - **Batch 2.2B — Futuristic Aircraft (`Vehicles - Aircraft`: `40.85% -> 71.49%`, 168 / 235 sprites) ✅ Completed**:
   - `graphics/vehicles/256/air_futuristic_32bpp.png` + `air_futuristic_palmask.png` (72 sprites: 9 futuristic aircraft `spr3821..spr3885`, mean IoU **0.891**, min `0.781`, max `0.957`, natural self-colored shaded edges generated directly from visual 4x references, 9/9 mobile QA approved).
   - Pipeline & QA upgrades: fixed enclosed `#00FF00` chroma-green hole keying in `ai_pipeline/ingest_turnaround.py` (biplane wings, arch cut-outs, twin tail fins), added `mtime`-based cache invalidation in `ai_pipeline/review_server.py`, and enabled auto-cycling playback (`750 ms`) with click-to-pause in `ai_pipeline/review_ui.html`.
-  - Current completion: **Core `64.74%` (`6,441 / 9,949`)**, **Core 2D world `68.70%` (`6,304 / 9,176`)**, **Full baseset `72.95%` (`12,224 / 16,757`)**.
-- **Next Phase 2 Batches**: Batch 2.2C `air_toyland` + `disaster_*` (67 sprites, completing Aircraft 100%) -> Gen-2/Gen-3 lorries -> remaining rail engines/wagons -> Toyland road & rail vehicles.
+- **Worktree A Merged — Aircraft 100%, Water 100%, Effects & Animations 100% (+166 sprites, 32/32 QA approved) ✅ Completed**:
+  - `air_toyland` (48) + `disaster_airship` (3) + `disaster_other` (16) -> **`Vehicles - Aircraft`: `100.00%` (`235 / 235`)**.
+  - `universal_bouy` (4) + `universal_bouyonly` (1) + `toyland_bouyonly` (1) -> **`Water, Coasts & Canals`: `100.00%` (`1,586 / 1,586`)**.
+  - `airport_radar` (24) + `airport_windsock` (8) + vehicle smoke/steam/sparks/breakdown (21) + industry bubbles/smoke/sparks/sugar (40) -> **`Effects & Animations`: `100.00%` (`121 / 121`)**.
+  - Current completion: **Core `66.41%` (`6,607 / 9,949`)**, **Core 2D world `70.51%` (`6,470 / 9,176`)**, **Full baseset `73.94%` (`12,390 / 16,757`)**.
+- **Active Parallel Worktrees**: Worktree B (`ai-wt-rail`, `:8767`, Rail 100%) · Worktree C (`ai-wt-road-gen2`, `:8768`, Road 100%) · Worktree D (`ai-wt-signals-trees`, `:8766`, Signals 100% + Trees 100%).
 
 ### Phases 3 to 5 — Remaining Production (180 Unique Sheets Needing New 4x Art)
 - **Phase 2 — Vehicles**: Buses, gen-2/gen-3 lorries, remaining rail engines/wagons, aircraft, ships, Toyland vehicles.

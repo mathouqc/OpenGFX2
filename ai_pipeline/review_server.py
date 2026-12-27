@@ -872,6 +872,14 @@ LABEL_HINTS = {
     "OpenGFX2-wt-road-gen2": "Lot C — Camions Gen 2 (road_lorries_secondgeneration)",
 }
 
+BRANCH_LABEL_HINTS = {
+    "ai-highdef": "Principal (ai-highdef)",
+    "ai-wt-aircraft": "Lot A — Avions 100%, Eau 100%, Effets 100%",
+    "ai-wt-rail": "Lot B — Trains 100% (Monorail / Maglev / Rail)",
+    "ai-wt-road-gen2": "Lot C — Camions & Road 100%",
+    "ai-wt-signals-trees": "Lot D — Signaux 100% & Arbres Toyland 100%",
+}
+
 
 def build_hub_status(catalog: SpriteCatalog, own_port: int) -> dict:
     # 1. Discover worktrees via `git worktree list --porcelain`
@@ -933,7 +941,7 @@ def build_hub_status(catalog: SpriteCatalog, own_port: int) -> dict:
         live = live_by_root.get(_norm_path_key(str(wt_path)))
         worktrees_out.append({
             "name": wt_path.name,
-            "label": LABEL_HINTS.get(wt_path.name, wt_path.name),
+            "label": BRANCH_LABEL_HINTS.get(branch) or LABEL_HINTS.get(wt_path.name, wt_path.name),
             "path": str(wt_path).replace("\\", "/"),
             "branch": branch,
             "is_main": is_main,

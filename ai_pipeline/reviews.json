@@ -1961,12 +1961,10 @@
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_alttoyland_in_toyland": {
     "status": "rejected",
-    "tags": [
-      "recolour"
-    ],
-    "note": "",
-    "sprite_idx": 59,
-    "updated_at": "2026-12-26T18:20:34.633302+00:00"
+    "tags": [],
+    "note": "Sorte de boite au sol ?",
+    "sprite_idx": 48,
+    "updated_at": "2026-12-27T02:09:00.071212+00:00"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:spr4626_temperate": {
     "status": "approved",
@@ -1976,13 +1974,11 @@
     "updated_at": "2026-12-26T18:20:39.080008+00:00"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:spr4626_arctic": {
-    "status": "rejected",
-    "tags": [
-      "recolour"
-    ],
+    "status": "approved",
+    "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:20:46.113930+00:00"
+    "updated_at": "2026-12-27T02:09:03.631510+00:00"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:spr4626_tropical": {
     "status": "approved",

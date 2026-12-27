@@ -23,23 +23,27 @@ Each worktree owns strictly disjoint `.pnml` files and `graphics/*/256/*` sprite
 
 ---
 
-## Worktree A — `OpenGFX2-wt-aircraft` (`ai-wt-aircraft`, Port `8766`)
+## Worktree A — `OpenGFX2-wt-aircraft` (`ai-wt-aircraft`, Port `8766`) ✅ COMPLETED & MERGED
 
-- **Path**: `E:\Projets\Autres\OpenGFX2-wt-aircraft`
-- **Scope**: Finish **Vehicles - Aircraft (100%)**, **Water (100%)**, and **Effects & Animations (100%)** (**166 sprites total**).
+All 166 sprites (**A1** `air_toyland`, **A2** `disaster_*`, **A3** `water` buoys, **A4a/b** `effects`) were validated (`32/32`) and merged into `ai-highdef`, bringing **Vehicles - Aircraft**, **Water, Coasts & Canals**, and **Effects & Animations** to **100.00%**. The directory `E:\Projets\Autres\OpenGFX2-wt-aircraft` is now reused for **Worktree D (`ai-wt-signals-trees`)**.
+
+---
+
+## Worktree D — `OpenGFX2-wt-aircraft` (`ai-wt-signals-trees`, Port `8766`)
+
+- **Path**: `E:\Projets\Autres\OpenGFX2-wt-aircraft` *(reused folder on branch `ai-wt-signals-trees`)*
+- **Scope**: Finish **Signals (100%)** and **Trees (100%)** (**239 core sprites total**, zero overlap with Worktree B Rail or Worktree C Road).
 - **Primary 4x style references**:
-  - Aircraft/Toyland: `graphics/vehicles/256/air_futuristic_32bpp.png`, `graphics/vehicles/256/air_real_32bpp.png`, `graphics/vehicles/256/water_toyland_32bpp.png`
-  - Water/Effects: `graphics/terrain/256/`, `graphics/effects/256/` (existing 4x explosions/effects)
+  - Signals: existing official 4x semaphore sheet `graphics/signals/256/base_semaphore_rightside_32bpp.png` and electric signals in `graphics/signals/256/` (match exact pole thickness, arm proportions, lamp glow, and dimetric alignment!).
+  - Trees: existing official 4x trees in `graphics/trees/256/` (e.g. `temperate_trees_32bpp.png`, `toyland` vibrant stylized miniature aesthetic matching `water_toyland_32bpp.png` and `air_toyland_32bpp.png`).
 
 | Batch | Sheets (`64/` -> `256/`) | Sprites | Blocks | Exclusive `.pnml` Files | Milestone |
 |---|---|---:|---:|---|---|
-| **A1** | `vehicles/64/air_toyland_32bpp.png` | 48 | 6 | `toyland/toyland-0341-aircraft.pnml` (`spr341..spr381`) | Toyland aircraft 100% |
-| **A2** | `vehicles/64/disaster_airship_32bpp.png` (3) + `disaster_other_32bpp.png` (16) | 19 | 7 | `base/base-3741-aircraft.pnml` (`spr3905..spr3922`) | **Vehicles - Aircraft = 100%** |
-| **A3** | `terrain/64/universal_bouy_32bpp.png` (4) + `universal_bouyonly` (1) + `toyland_bouyonly` (1) | 6 | 6 | `base-4061-water.pnml`, `arctic-0246-water.pnml`, `tropical-0234-water.pnml`, `toyland-0076-water.pnml`, `extra-plus-rivers.pnml` | **Water = 100%** |
-| **A4a** | `effects/64/airport_radar` (24) + `airport_windsock` (8) + `vehicle_running_{smoke,steam,sparks}` (17) + `vehicle_breakdownsmoke` (4) | 53 | 8 | `base-2633-airports.pnml` (radar/windsock only), `toyland-0417-airports.pnml` (radar/windsock only), `base-3073-effectvehicle.pnml`, `base-3701-smoke-explosion.pnml` | Airport & vehicle effects 100% |
-| **A4b** | `effects/64/industries_bubblegenerator_bubbles` (15) + `industries_powerstation_{smoke,sparks}` (14) + `industries_sugarmine_sugar` (6) + `industries_copperoremine_smoke` (5) | 40 | 5 | `base-4677-toyland-industries.pnml` (effects only), `base-3701-smoke-explosion.pnml`, `base-2011-industries.pnml` (effects only) | **Effects & Animations = 100%** |
+| **D1** | `signals/64/base_semaphore_leftside` (16) + `presignal_semaphore_{leftside,rightside}_{entry,exit,combo}` (96) | 112 | 7 | `extra/extra-signals.pnml` | Base & Presignal Semaphores 100% |
+| **D2** | `signals/64/pbs_semaphore_{leftside,rightside}_{oneway,twoway}` (64) | 64 | 4 | `extra/extra-signals.pnml` | **Signals = 100%** (`304 / 304`) |
+| **D3** | `trees/64/toyland_trees` (63 sprites: 9 Toyland tree species × 7 growth stages; check if any `extra-param-trees` variant shares it) | 63 | 1 | `base/base-1576-trees.pnml` (`spr1947`) | **Trees = 100%** (`434 / 434`) |
 
-*Aircraft note*: Use `--center-vertical` for `air_toyland`, `disaster_airship`, and `disaster_other`. Check `air_toyland` carefully for smiling faces/eyes (protect non-1CC eye pixels as in `water_toyland`).
+*Signals tip*: Because `base_semaphore_rightside_32bpp.png` already exists in `graphics/signals/256/`, inspect it first! All 11 missing semaphore sheets share the exact same 16-sprite layout (8 directions × red/green arm positions), differing only by left/right side placement and the small presignal/PBS sign plate or post stripe — keeping poles/arms consistent across all 11 sheets makes QA super fast and crisp!
 
 ---
 
