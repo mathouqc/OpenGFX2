@@ -254,6 +254,7 @@
         <span id="counterPill" class="pill">0 / 0</span>
       </div>
       <div style="display:flex;gap:6px;">
+        <button id="btnSubmitReview" class="ok" style="font-size:12px;padding:5px 8px;" title="Notifier l'agent que ta revue est terminée">📤 Envoyer</button>
         <button id="btnHub" style="font-size:12px;padding:5px 8px;" title="Hub multi-worktrees">Hub</button>
         <button id="btnList" style="font-size:12px;padding:5px 8px;">Liste</button>
         <button id="btnReload" style="font-size:12px;padding:5px 8px;" title="Recharger depuis le disque">↻</button>
@@ -1127,6 +1128,30 @@
       }
     };
 
+    $("btnSubmitReview").onclick = async () => {
+      const btn = $("btnSubmitReview");
+      const origText = btn.textContent;
+      btn.textContent = "⏳ Envoi…";
+      try {
+        const res = await fetch("/api/submit_review", { method: "POST" });
+        const out = await res.json();
+        if (out.ok && out.signal) {
+          const s = out.signal;
+          btn.textContent = s.rejected > 0 ? `✓ Envoyé (✕${s.rejected})` : `✓ Envoyé (✓${s.approved})`;
+          btn.classList.add("active");
+          setTimeout(() => {
+            btn.textContent = origText;
+            btn.classList.remove("active");
+          }, 3000);
+        } else {
+          btn.textContent = "Erreur";
+          setTimeout(() => { btn.textContent = origText; }, 2500);
+        }
+      } catch (e) {
+        btn.textContent = "Erreur";
+        setTimeout(() => { btn.textContent = origText; }, 2500);
+      }
+    };
     $("btnHub").onclick = () => {
       const proto = window.location.protocol || "http:";
       const host = window.location.hostname || "localhost";

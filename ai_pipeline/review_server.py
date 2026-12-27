@@ -991,6 +991,43 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
 
         def do_POST(self) -> None:
             parsed = urllib.parse.urlparse(self.path)
+            if parsed.path == "/api/submit_review":
+                try:
+                    _, branch = _git_run(ROOT, ["rev-parse", "--abbrev-ref", "HEAD"])
+                    blocks_payload = []
+                    for uid in catalog.ordered_uids:
+                        it = catalog.items[uid]
+                        if not it["changed_in_branch"]:
+                            continue
+                        rev = catalog.reviews.get(uid) or {}
+                        blocks_payload.append({
+                            "uid": uid,
+                            "block_id": it["block_id"],
+                            "source_file": it["source_file"],
+                            "category": it["category"],
+                            "status": rev.get("status", "pending"),
+                            "tags": rev.get("tags", []),
+                            "note": rev.get("note", ""),
+                            "sprite_idx": rev.get("sprite_idx"),
+                            "updated_at": rev.get("updated_at"),
+                        })
+                    sig_path = ROOT / "ai_pipeline" / "tmp" / "review_signal.json"
+                    sig_path.parent.mkdir(parents=True, exist_ok=True)
+                    payload = {
+                        "submitted_at": datetime.now(timezone.utc).isoformat(),
+                        "root": str(ROOT).replace("\\", "/"),
+                        "branch": branch,
+                        "port": own_port,
+                        "approved": sum(1 for b in blocks_payload if b["status"] == "approved"),
+                        "rejected": sum(1 for b in blocks_payload if b["status"] == "rejected"),
+                        "pending": sum(1 for b in blocks_payload if b["status"] not in ("approved", "rejected")),
+                        "blocks": blocks_payload,
+                    }
+                    sig_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+                    self._send_json({"ok": True, "signal": payload})
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, status=500)
+                return
             if parsed.path != "/api/review":
                 self._send_json({"error": "Not found"}, status=404)
                 return

@@ -8,15 +8,18 @@ This pipeline connects AI image generation (via the `image-generator` subagent) 
 
 ```mermaid
 flowchart LR
-    A["1x Source Sheet (*_32bpp.png)"] --> B["1. extract (sprite_pipeline.py)"]
-    B --> C["refs_4x + guides + manifest.json"]
-    C --> D["2. AI Generation (image-generator subagent)"]
-    D --> E["raw_ai/sprite_NNN.png"]
-    E --> F["3. ingest (keying, alignment, color match)"]
-    F --> G["4. compose (256/*_32bpp.png + palmask)"]
-    G --> H["5. validate (size, boxes, IoU, halos, preview)"]
-    H --> I["6. NML Wiring (#32 #ez) & High Def Build"]
+    A["1x Source Sheet (*_32bpp.png)"] --> B["1. extract & pose guides"]
+    B --> C["2. AI Generation (image-generator / Codex MCP)"]
+    C --> D["3. ingest, palmask & fast_dither"]
+    D --> E["4. NML wiring & High Def + Classic build"]
+    E --> F["5. First-pass QA Subagent (visual audit)"]
+    F -- "Defects found" --> C
+    F -- "Clean" --> G["6. Mobile QA Server + wait_for_review.py"]
+    G -- "User rejected (exit 2)" --> C
+    G -- "100% Approved (exit 0)" --> H["7. Commit batch & next batch"]
 ```
+
+For multi-worktree parallel execution queues, see [`docs/worktree-batch-plan.md`](worktree-batch-plan.md) and [`AGENTS.md`](../AGENTS.md#5b-autonomous-parallel-worktree-loop-low-intervention-protocol).
 
 ---
 

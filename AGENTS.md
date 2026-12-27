@@ -100,12 +100,39 @@ For every `base_graphics`, `replace`, `replacenew`, or `spriteset` block using a
 
 Always follow this full cycle (details in [docs/ai-pipeline.md](docs/ai-pipeline.md)):
 
-1. **Extraction (`extract`)**: slices the 1x spritesheet into individual cells, generates 4x nearest-neighbor references and visual guides, detects 1CC/2CC/animated indices, and writes `manifest.json` with ready-to-use prompts for the `image-generator` subagent.
-2. **AI Generation (`image-generator`)**: generates each view/sprite from the prompt + visual guide while respecting dimetric angle, lighting, and palette.
-3. **Ingestion & Cleanup (`ingest`)**: clean background keying (no halo), tight registration to the 4x reference bounding box / ground contact, gentle color harmony anchoring, and `palmask` transfer when needed.
-4. **Composition (`compose`)**: reassembles the `256/*_32bpp.png` (+ `*_palmask.png` if needed) spritesheet at exact `4x` dimensions with pure-white gutters.
-5. **Automated Validation (`validate`)**: checks dimensions, `find_sprites()` box count, silhouette overlap (IoU), absence of blue fringe halos, 1CC/2CC integrity, and generates a side-by-side comparison sheet (`preview_compare.png`).
-6. **NML Wiring & Build**: add `#32 #ez` lines to the `.pnml`, run `ai_pipeline/build.py --target highdef`, verify zero `nmlc` errors/warnings, run Classic non-regression if relevant, and refresh `ai_pipeline/inventory_hd.py`.
+1. **Extraction (`extract`)**: slices the 1x spritesheet into individual cells, generates 4x nearest-neighbor references and visual guides, detects 1CC/2CC/animated indices, and writes `manifest.json` with ready-to-use prompts.
+2. **AI Generation (`image-generator` or Codex)**:
+   - Use the built-in `image-generator` subagent whenever quota is available.
+   - When `image-generator` hits quota/rate limits (or when Codex MCP is configured), delegate generation to **Codex** (directly via Codex MCP tools if available in the session, or via `codex_handoff.md` in `ai_pipeline/tmp/<batch>/`).
+   - Always supply existing official/approved 4x sprites as direct visual style references alongside pose guides.
+3. **Ingestion & Cleanup (`ingest`)**: clean background keying (including enclosed `#00FF00` chroma-green holes, zero halo), tight registration to the 4x reference bounding box / ground contact (or `--center-vertical` for aircraft), foreground white clamped to `(254, 254, 254)`, and `palmask` generation when needed. **Never pass `--soften-dark-outline`** on newly generated batches.
+4. **Composition (`compose`)**: reassembles the `256/*_32bpp.png` (+ `*_palmask.png` if needed) spritesheet at exact `4x` dimensions with pure-white gutters, then dithers with `ai_pipeline/fast_dither.py` + `custom_dither.custom_dither_file()`.
+5. **First-Pass Automated QA Subagent (Mandatory before user review)**:
+   - Render diagnostic contact sheets (1x vs 4x on bright magenta `#FF00FF` background to expose opaque holes/halos + simulated 1CC crimson-red recolouring to expose 1CC leaks) and compute per-sprite IoU + `find_sprites()` box count.
+   - Invoke a read-only **QA Reviewer subagent** (`sprite-qa-reviewer`) to inspect every diagnostic sheet visually and check: natural self-colored edges (no black ink outlines), transparent enclosed holes matching 1x, zero 1CC/2CC color leaks onto neutral metal/white/windows/thrusters/eyes, view-to-view consistency (wheel rims, symmetry, details), and `IoU >= 0.78`.
+   - Fix all defects reported by the QA subagent (surgical pixel cleanup or targeted view regeneration) and re-verify BEFORE asking the user to review.
+6. **NML Wiring & Build**: add `#ez` and `#32 #ez` lines to the target `.pnml`, run `ai_pipeline/build.py --target all --skip-graphics` (verifying zero `nmlc` errors/warnings on both High Def and Classic).
+
+### 5B. Autonomous Parallel Worktree Loop (Low-Intervention Protocol)
+
+When working inside a parallel Git worktree (`ai-wt-*`, see [docs/worktree-batch-plan.md](docs/worktree-batch-plan.md)), run this continuous loop with minimal user intervention:
+
+1. **Pick the next unfinished batch** assigned to this worktree branch in [docs/worktree-batch-plan.md](docs/worktree-batch-plan.md).
+2. **Execute Steps 1–6** above (generation via `image-generator` / Codex MCP / handoff -> ingest -> dither -> NML -> High Def & Classic build -> **first-pass `sprite-qa-reviewer` subagent** -> auto-fix any subagent findings).
+3. **Launch/refresh the worktree's dedicated Mobile QA server** (outside sandbox, `IsDaemon: true`, using a worktree-local reviews file so `ai_pipeline/reviews.json` never causes Git merge conflicts):
+   ```powershell
+   .venv\Scripts\python.exe -X utf8 ai_pipeline/review_server.py --host 0.0.0.0 --port <WT_PORT> --reviews-file ai_pipeline/tmp/reviews_wt.json
+   ```
+   Remove any duplicate staging `composed_4x_32bpp.png` so the UI lists only the real NML blocks. The batch automatically appears in the central Mobile Hub (`http://<LAN_IP>:8765/hub`).
+4. **Wait passively for mobile review submission**: run the blocking watcher in the background (`WaitMsBeforeAsync: 5000`, `IsDaemon: false`):
+   ```powershell
+   .venv\Scripts\python.exe -X utf8 ai_pipeline/wait_for_review.py --blocks <sprXXX sprYYY ...>
+   ```
+   Tell the user concisely (with Hub/direct URL and batch summary) that the batch is ready for mobile review, then end the turn so the system wakes you automatically when the user taps **`📤 Envoyer`** on their phone.
+5. **Act automatically on wakeup**:
+   - **If `wait_for_review.py` exits with code `2`** (any `rejected` or `pending` blocks): read every note & `sprite_idx`, fix all reported issues, re-run the `sprite-qa-reviewer` subagent, re-dither & recompile (the review server auto-reloads modified PNGs via `mtime`), and **loop back to Step 4** (`wait_for_review.py`)!
+   - **If `wait_for_review.py` exits with code `0`** (100% `approved`): stage and commit ONLY this batch's PNGs and `.pnml` files on the worktree branch (`ai-wt-*`) — **never edit `docs/hd-inventory.*`, `docs/roadmap-ai-highdef.md`, or tracked `ai_pipeline/reviews.json` inside a worktree** (regenerated once on `ai-highdef` after merging) — then **immediately start Step 1 for the next batch in the worktree queue**!
+6. **Completion**: once all batches assigned to this worktree are committed and verified, report final summary so the main `ai-highdef` conversation can merge cleanly.
 
 ---
 
