@@ -16,3 +16,5 @@ base_graphics spr255(255, "../graphics/stations/general/64/pygen/shipdepots_regi
 
 //261 unused buoy
 base_graphics spr261(261, "../graphics/terrain/64/universal_bouy_8bpp.png") { template_flattile_single(0, 0, 1) }
+#ez alternative_sprites(spr261, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/terrain/256/universal_bouy_8bpp.png") { template_flattile_single(0, 0, 4) }
+#32 #ez alternative_sprites(spr261, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/terrain/256/universal_bouy_rm32bpp.png", "../graphics/terrain/256/universal_bouy_8bpp.png") { template_flattile_single(0, 0, 4) }
