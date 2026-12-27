@@ -27,6 +27,8 @@ template template_spr2676(z) {
 }
 base_graphics spr2676(2676, "../graphics/effects/64/airport_windsock_8bpp.png") { template_spr2676(1) }
 #32 alternative_sprites(spr2676, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/effects/64/airport_windsock_rm32bpp.png", "../graphics/effects/64/airport_windsock_8bpp.png") { template_spr2676(1) }
+#ez alternative_sprites(spr2676, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/airport_windsock_8bpp.png") { template_spr2676(4) }
+#32 #ez alternative_sprites(spr2676, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/airport_windsock_rm32bpp.png", "../graphics/effects/256/airport_windsock_8bpp.png") { template_spr2676(4) }
 
 //2680-2691 radar
 template template_spr2680(z) {
@@ -45,3 +47,5 @@ template template_spr2680(z) {
 }
 base_graphics spr2680(2680, "../graphics/effects/64/airport_radar_8bpp.png") { template_spr2680(1) }
 #32 alternative_sprites(spr2680, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/effects/64/airport_radar_bt32bpp.png") { template_spr2680(1) }
+#ez alternative_sprites(spr2680, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/airport_radar_8bpp.png") { template_spr2680(4) }
+#32 #ez alternative_sprites(spr2680, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/airport_radar_bt32bpp.png") { template_spr2680(4) }

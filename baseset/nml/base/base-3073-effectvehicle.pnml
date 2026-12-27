@@ -9,6 +9,8 @@ template template_spr3073(z) {
 	template_animation_frame(32, 32, -16, -16, 5, z)
 }
 base_graphics spr3073(3073, "../graphics/effects/64/vehicle_running_smoke_8bpp.png") { template_spr3073(1) }
+#ez alternative_sprites(spr3073, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/vehicle_running_smoke_8bpp.png") { template_spr3073(4) }
+#32 #ez alternative_sprites(spr3073, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/vehicle_running_smoke_bt32bpp.png") { template_spr3073(4) }
 
 //3079-3083 steam
 template template_spr3079(z) {
@@ -19,6 +21,8 @@ template template_spr3079(z) {
 	template_animation_frame(32, 32, -16, -16, 4, z)
 }
 base_graphics spr3079(3079, "../graphics/effects/64/vehicle_running_steam_8bpp.png") { template_spr3079(1) }
+#ez alternative_sprites(spr3079, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/vehicle_running_steam_8bpp.png") { template_spr3079(4) }
+#32 #ez alternative_sprites(spr3079, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/vehicle_running_steam_bt32bpp.png") { template_spr3079(4) }
 
 //3084-3089 electric sparks
 template template_spr3084(z) {
@@ -30,6 +34,8 @@ template template_spr3084(z) {
 	template_animation_frame(32, 32, -16, -16, 4, z)
 }
 base_graphics spr3084(3084, "../graphics/effects/64/vehicle_running_sparks_8bpp.png") { template_spr3084(1) }
+#ez alternative_sprites(spr3084, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/vehicle_running_sparks_8bpp.png") { template_spr3084(4) }
+#32 #ez alternative_sprites(spr3084, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/vehicle_running_sparks_bt32bpp.png") { template_spr3084(4) }
 
 //3090-3091 stop/go vehicle/depot gui
 template template_spr3090(z) {

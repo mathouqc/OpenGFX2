@@ -10,6 +10,8 @@ template spr3701_template(z) {
 	template_animation_frame(64, 64, -6, -64, 7, z)
 }
 base_graphics spr3701(3701, "../graphics/effects/64/industries_powerstation_smoke_8bpp.png") { spr3701_template(1) }
+#ez alternative_sprites(spr3701, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/industries_powerstation_smoke_8bpp.png") { spr3701_template(4) }
+#32 #ez alternative_sprites(spr3701, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/industries_powerstation_smoke_bt32bpp.png") { spr3701_template(4) }
 
 //3709-3724 large explosion
 template spr3709_template(z) {
@@ -61,3 +63,5 @@ template spr3737_template(z) {
 	template_animation_frame(36, 36, -1, -36, 3, z)
 }
 base_graphics spr3737(3737, "../graphics/effects/64/vehicle_breakdownsmoke_8bpp.png") { spr3737_template(1) }
+#ez alternative_sprites(spr3737, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/vehicle_breakdownsmoke_8bpp.png") { spr3737_template(4) }
+#32 #ez alternative_sprites(spr3737, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/vehicle_breakdownsmoke_bt32bpp.png") { spr3737_template(4) }
