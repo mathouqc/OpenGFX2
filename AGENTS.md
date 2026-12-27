@@ -100,11 +100,11 @@ For every `base_graphics`, `replace`, `replacenew`, or `spriteset` block using a
 
 Always follow this full cycle (details in [docs/ai-pipeline.md](docs/ai-pipeline.md)):
 
-1. **Extraction (`extract`)**: slices the 1x spritesheet into individual cells, generates 4x nearest-neighbor references and visual guides, detects 1CC/2CC/animated indices, and writes `manifest.json` with ready-to-use prompts.
+1. **Extraction (`extract`)**: slices the 1x spritesheet into individual cells, generates 4x nearest-neighbor references and visual guides, detects 1CC/2CC/animated indices, automatically extracts the exact PNML block descriptions (`ai_pipeline/pnml_descriptions.py`) into `manifest.json`, and writes ready-to-use prompts.
 2. **AI Generation (`image-generator` or Codex)**:
    - Use the built-in `image-generator` subagent whenever quota is available.
    - When `image-generator` hits quota/rate limits (or when Codex MCP is configured), delegate generation to **Codex** (directly via Codex MCP tools if available in the session, or via `codex_handoff.md` in `ai_pipeline/tmp/<batch>/`).
-   - Always supply existing official/approved 4x sprites as direct visual style references alongside pose guides.
+   - Always supply **both**: (a) existing official/approved 4x sprites as direct visual style references alongside pose guides, and (b) the exact **PNML sprite description** (`pnml_description`, e.g., `"coal unloaded — 2nd generation road vehicles"`, `"Lev3 Pegasus — maglev engines"`, `"Ploddyphut 100 — aircraft"`) so the generator knows unambiguously what real-world or Toyland subject/cargo state it is depicting.
 3. **Ingestion & Cleanup (`ingest`)**: clean background keying (including enclosed `#00FF00` chroma-green holes, zero halo), tight registration to the 4x reference bounding box / ground contact (or `--center-vertical` for aircraft), foreground white clamped to `(254, 254, 254)`, and `palmask` generation when needed. **Never pass `--soften-dark-outline`** on newly generated batches.
 4. **Composition (`compose`)**: reassembles the `256/*_32bpp.png` (+ `*_palmask.png` if needed) spritesheet at exact `4x` dimensions with pure-white gutters, then dithers with `ai_pipeline/fast_dither.py` + `custom_dither.custom_dither_file()`.
 5. **First-Pass Automated QA Subagent (Mandatory before user review)**:
