@@ -270,6 +270,7 @@
       <select id="selStatus">
         <option value="">Tous statuts</option>
         <option value="pending">À valider</option>
+        <option value="rereview">🔄 Corrigés à revérifier</option>
         <option value="approved">Validés</option>
         <option value="rejected">Rejetés</option>
       </select>
@@ -729,7 +730,11 @@
       if (scope === "core" && b.is_param_variant) return false;
       if (cat && b.category !== cat) return false;
       const revStatus = (b.review && b.review.status) || "pending";
-      if (st && revStatus !== st) return false;
+      if (st === "rereview") {
+        if (!b.needs_rereview) return false;
+      } else if (st && revStatus !== st) {
+        return false;
+      }
       return true;
     });
 
@@ -783,7 +788,7 @@
     mp.textContent = blk.mode === "rm32bpp" ? "rm32bpp + masque 8bpp" : "bt32bpp (sans masque)";
     mp.className = "pill " + (blk.mode === "rm32bpp" ? "rm" : "bt");
 
-    renderReviewState(blk.review);
+    renderReviewState(blk.review, blk.needs_rereview);
     updateProgress();
     await loadCurrentSprite();
     if (state.autoPlayFrames && blk.sprite_count > 1) {
@@ -793,11 +798,16 @@
     }
   }
 
-  function renderReviewState(rev) {
+  function renderReviewState(rev, needsRereview = false) {
     const st = (rev && rev.status) || "pending";
     const sp = $("statusPill");
-    sp.className = "pill " + (st === "approved" ? "ok" : st === "rejected" ? "bad" : "");
-    sp.textContent = st === "approved" ? "✓ Validé" : st === "rejected" ? "✕ Rejeté" : "À valider";
+    if (st === "rejected" && needsRereview) {
+      sp.className = "pill warn";
+      sp.textContent = "🔄 Corrigé · à revérifier";
+    } else {
+      sp.className = "pill " + (st === "approved" ? "ok" : st === "rejected" ? "bad" : "");
+      sp.textContent = st === "approved" ? "✓ Validé" : st === "rejected" ? "✕ Rejeté" : "À valider";
+    }
     $("btnApprove").classList.toggle("active", st === "approved");
     $("btnReject").classList.toggle("active", st === "rejected");
 
@@ -879,7 +889,8 @@
     const out = await res.json();
     if (out.ok) {
       blk.review = out.review;
-      renderReviewState(blk.review);
+      blk.needs_rereview = false;
+      renderReviewState(blk.review, false);
       updateProgress();
     }
   }
@@ -936,7 +947,9 @@
       const hay = `${b.block_id} ${b.description || ""} ${b.category} ${b.source_file} ${b.hd_png}`.toLowerCase();
       if (q && !hay.includes(q)) return;
       const st = (b.review && b.review.status) || "pending";
-      const badge = st === "approved" ? "✓" : st === "rejected" ? "✕" : "•";
+      const badge = b.needs_rereview ? "🔄" : (st === "approved" ? "✓" : st === "rejected" ? "✕" : "•");
+      const stLabel = b.needs_rereview ? "corrigé" : st;
+      const stCls = b.needs_rereview ? "warn" : (st === "approved" ? "ok" : st === "rejected" ? "bad" : "");
       const btn = document.createElement("button");
       btn.className = "drawer-item" + (idx === state.blockPos ? " current" : "");
       btn.innerHTML = `
@@ -945,7 +958,7 @@
           ${b.description ? `<div style="font-size:12px;color:#93c5fd;">${b.description}</div>` : ""}
           <div style="font-size:11px;color:var(--muted);">${b.category} · ${b.mode}</div>
         </div>
-        <span class="pill ${st === "approved" ? "ok" : st === "rejected" ? "bad" : ""}">${st}</span>`;
+        <span class="pill ${stCls}">${stLabel}</span>`;
       btn.onclick = () => {
         state.blockPos = idx;
         $("listModal").classList.remove("open");

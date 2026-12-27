@@ -181,7 +181,7 @@
     for (const w of wts) {
       if (w.live) {
         liveCnt++;
-        if (!w.is_main) totalPending += (w.live.changed_pending || 0);
+        if (!w.is_main) totalPending += (w.live.changed_pending || 0) + (w.live.changed_rereview || 0);
       }
     }
     $("liveCountPill").textContent = `${liveCnt} serveur(s) QA actif(s) · ${wts.length} worktree(s)`;
@@ -192,11 +192,11 @@
     const wrap = $("cards");
     wrap.innerHTML = "";
 
-    // Sort: non-main worktrees with active pending QA first, then live non-main, then dirty non-main, then main
+    // Sort: non-main worktrees with pending or fixed-to-rereview first, then live non-main, then main
     const sorted = [...wts].sort((a, b) => {
       if (a.is_main !== b.is_main) return a.is_main ? 1 : -1;
-      const ap = a.live ? (a.live.changed_pending || 0) : -1;
-      const bp = b.live ? (b.live.changed_pending || 0) : -1;
+      const ap = a.live ? ((a.live.changed_pending || 0) + (a.live.changed_rereview || 0)) : -1;
+      const bp = b.live ? ((b.live.changed_pending || 0) + (b.live.changed_rereview || 0)) : -1;
       if (bp !== ap) return bp - ap;
       if (Boolean(b.live) !== Boolean(a.live)) return b.live ? 1 : -1;
       return a.name.localeCompare(b.name);
@@ -204,14 +204,18 @@
 
     for (const w of sorted) {
       const card = document.createElement("div");
-      const hasPending = w.live && (w.live.changed_pending || 0) > 0 && !w.is_main;
-      card.className = "card" + (hasPending ? " attention" : (w.live ? " live" : ""));
-
       const live = w.live;
+      const rrCnt = live ? (live.changed_rereview || 0) : 0;
+      const hasPending = live && ((live.changed_pending || 0) > 0 || rrCnt > 0) && !w.is_main;
+      card.className = "card" + (hasPending ? " attention" : (live ? " live" : ""));
+
       let statusPill = `<span class="pill">⚪ Serveur QA arrêté</span>`;
       if (live) {
-        if (!w.is_main && live.changed_pending > 0) {
-          statusPill = `<span class="pill blue">🔵 ${live.changed_pending} bloc(s) à valider (: ${live.port})</span>`;
+        if (!w.is_main && rrCnt > 0 && (live.changed_pending || 0) === 0) {
+          statusPill = `<span class="pill warn">🔄 ${rrCnt} corrigé(s) à revérifier (:${live.port})</span>`;
+        } else if (!w.is_main && live.changed_pending > 0) {
+          const extra = rrCnt > 0 ? ` + 🔄 ${rrCnt}` : "";
+          statusPill = `<span class="pill blue">🔵 ${live.changed_pending} à valider${extra} (:${live.port})</span>`;
         } else if (!w.is_main && live.changed_rejected > 0) {
           statusPill = `<span class="pill bad">✕ ${live.changed_rejected} rejeté(s) (:${live.port})</span>`;
         } else {
@@ -235,12 +239,14 @@
         const pend = live.changed_pending || 0;
         const okPct = tot ? (100 * ok / tot) : 0;
         const badPct = tot ? (100 * bad / tot) : 0;
+        const rr = live.changed_rereview || 0;
         reviewHtml = `
           <div class="chips">
             <span class="pill">Modifiés : ${tot}</span>
             <span class="pill ok">✓ ${ok}</span>
             <span class="pill bad">✕ ${bad}</span>
             <span class="pill ${pend > 0 ? "warn" : ""}">⏳ ${pend}</span>
+            ${rr > 0 ? `<span class="pill warn">🔄 ${rr} corrigé(s)</span>` : ""}
           </div>
           <div class="progress-bar">
             <div class="progress-ok" style="width:${okPct}%"></div>
@@ -268,9 +274,12 @@
       let actionHtml = "";
       if (live) {
         const url = makePortUrl(live.port, "/");
+        const todoCnt = (live.changed_pending || 0) + rrCnt;
         const label = w.is_main
           ? `Ouvrir la revue principale (:${live.port}) →`
-          : (hasPending ? `Reviewer ${live.changed_pending} bloc(s) (:${live.port}) →` : `Ouvrir la revue (:${live.port}) →`);
+          : (rrCnt > 0 && (live.changed_pending || 0) === 0
+              ? `Revérifier ${rrCnt} correction(s) (:${live.port}) →`
+              : (hasPending ? `Reviewer ${todoCnt} bloc(s) (:${live.port}) →` : `Ouvrir la revue (:${live.port}) →`));
         const cls = w.is_main ? "btn secondary" : ("btn primary" + (hasPending ? "" : " ready"));
         actionHtml = `<a class="${cls}" href="${url}">${label}</a>`;
       }

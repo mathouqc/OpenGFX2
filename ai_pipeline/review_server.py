@@ -662,6 +662,10 @@ class SpriteCatalog:
             it = self.items[uid]
             rev = self.reviews.get(uid, {})
             cats.add(it["category"])
+            needs_rereview = False
+            if rev.get("status") == "rejected":
+                rev_ts = _parse_iso_ts(rev.get("updated_at"))
+                needs_rereview, _ = _files_newer_than(ROOT, [it["hd_png"], it["hd_mask_png"]], rev_ts)
             blocks_out.append(
                 {
                     "uid": uid,
@@ -677,6 +681,7 @@ class SpriteCatalog:
                     "sprite_count": it["sprite_count"],
                     "base_png": it["base_png"],
                     "hd_png": it["hd_png"],
+                    "needs_rereview": needs_rereview,
                     "review": rev,
                 }
             )
@@ -881,6 +886,83 @@ BRANCH_LABEL_HINTS = {
 }
 
 
+def _parse_iso_ts(ts_str: Optional[str]) -> float:
+    if not ts_str:
+        return 0.0
+    try:
+        return datetime.fromisoformat(ts_str.replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return 0.0
+
+
+def _files_newer_than(root_dir: Path, rel_paths: List[str], ref_ts: float, grace_sec: float = 2.0) -> Tuple[bool, float]:
+    if ref_ts <= 0.0:
+        return False, 0.0
+    max_m = 0.0
+    for rp in rel_paths:
+        if not rp:
+            continue
+        p = root_dir / rp
+        if p.is_file():
+            m = p.stat().st_mtime
+            if m > max_m:
+                max_m = m
+    return (max_m > ref_ts + grace_sec), max_m
+
+
+def _detect_worktree_rereviews_from_disk(wt_path: Path) -> Tuple[int, float, List[str]]:
+    """Fallback for worktrees running an older review_server: inspect reviews_wt.json vs PNG mtimes."""
+    rev_file = wt_path / "ai_pipeline" / "tmp" / "reviews_wt.json"
+    if not rev_file.is_file():
+        return 0, 0.0, []
+    try:
+        revs = json.loads(rev_file.read_text(encoding="utf-8"))
+    except Exception:
+        return 0, 0.0, []
+
+    pnml_cache: Dict[str, str] = {}
+    rereview_blocks: List[str] = []
+    max_mtime = 0.0
+    for uid, rev in revs.items():
+        if not isinstance(rev, dict) or rev.get("status") != "rejected":
+            continue
+        rev_ts = _parse_iso_ts(rev.get("updated_at"))
+        if rev_ts <= 0.0:
+            continue
+        parts = uid.split(":")
+        if len(parts) < 3:
+            continue
+        src_file = parts[1]
+        block_id = parts[2].split("#")[0]
+        if src_file not in pnml_cache:
+            p = wt_path / src_file
+            pnml_cache[src_file] = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
+        text = pnml_cache[src_file]
+        if not text:
+            continue
+        m = re.search(
+            rf"alternative_sprites\s*\(\s*{re.escape(block_id)}\s*,\s*ZOOM_LEVEL_IN_4X\s*,\s*BIT_DEPTH_32BPP\s*,\s*\"([^\"]+)\"(?:\s*,\s*\"([^\"]+)\")?",
+            text,
+        )
+        if not m:
+            continue
+        rel_pngs: List[str] = []
+        for raw_p in (m.group(1), m.group(2)):
+            if not raw_p:
+                continue
+            resolved = (wt_path / "baseset" / raw_p).resolve()
+            try:
+                rel_pngs.append(resolved.relative_to(wt_path.resolve()).as_posix())
+            except ValueError:
+                pass
+        newer, fm = _files_newer_than(wt_path, rel_pngs, rev_ts)
+        if newer:
+            rereview_blocks.append(block_id)
+            if fm > max_mtime:
+                max_mtime = fm
+    return len(rereview_blocks), max_mtime, rereview_blocks
+
+
 def build_hub_status(catalog: SpriteCatalog, own_port: int) -> dict:
     # 1. Discover worktrees via `git worktree list --porcelain`
     wt_paths: List[Tuple[Path, str]] = []
@@ -939,6 +1021,12 @@ def build_hub_status(catalog: SpriteCatalog, own_port: int) -> dict:
                     staging.append({"name": sub.name, "raw_pngs": raw_pngs, "has_handoff": has_handoff})
 
         live = live_by_root.get(_norm_path_key(str(wt_path)))
+        if live is not None and "changed_rereview" not in live:
+            rr_cnt, rr_mtime, rr_ids = _detect_worktree_rereviews_from_disk(wt_path)
+            live = dict(live)
+            live["changed_rereview"] = rr_cnt
+            live["rereview_mtime_max"] = rr_mtime
+            live["rereview_blocks"] = rr_ids
         worktrees_out.append({
             "name": wt_path.name,
             "label": BRANCH_LABEL_HINTS.get(branch) or LABEL_HINTS.get(wt_path.name, wt_path.name),
@@ -982,16 +1070,27 @@ def build_server_meta(catalog: SpriteCatalog, own_port: int) -> dict:
     changed_approved = 0
     changed_rejected = 0
     changed_pending = 0
+    changed_rereview = 0
+    rereview_mtime_max = 0.0
+    rereview_blocks: List[str] = []
     for uid in catalog.ordered_uids:
         it = catalog.items[uid]
         if not it["changed_in_branch"]:
             continue
         changed_blocks += 1
-        st = (catalog.reviews.get(uid) or {}).get("status", "pending")
+        rev = catalog.reviews.get(uid) or {}
+        st = rev.get("status", "pending")
         if st == "approved":
             changed_approved += 1
         elif st == "rejected":
             changed_rejected += 1
+            rev_ts = _parse_iso_ts(rev.get("updated_at"))
+            newer, fm = _files_newer_than(ROOT, [it["hd_png"], it["hd_mask_png"]], rev_ts)
+            if newer:
+                changed_rereview += 1
+                rereview_blocks.append(it["block_id"])
+                if fm > rereview_mtime_max:
+                    rereview_mtime_max = fm
         else:
             changed_pending += 1
     return {
@@ -1004,6 +1103,9 @@ def build_server_meta(catalog: SpriteCatalog, own_port: int) -> dict:
         "changed_approved": changed_approved,
         "changed_rejected": changed_rejected,
         "changed_pending": changed_pending,
+        "changed_rereview": changed_rereview,
+        "rereview_mtime_max": rereview_mtime_max,
+        "rereview_blocks": rereview_blocks,
     }
 
 
@@ -1215,6 +1317,8 @@ def start_hub_notifier_thread(catalog: SpriteCatalog, own_port: int, cfg: dict, 
         # Seed baseline state from current hub snapshot so restarting doesn't re-spam old batches
         prev_pending: Dict[str, int] = {}
         prev_blocks: Dict[str, int] = {}
+        prev_rereview: Dict[str, int] = {}
+        prev_rereview_mtime: Dict[str, float] = {}
         try:
             snap = build_hub_status(catalog, own_port)
             active_lines = []
@@ -1224,14 +1328,23 @@ def start_hub_notifier_thread(catalog: SpriteCatalog, own_port: int, cfg: dict, 
                 live = w.get("live")
                 pend = int(live.get("changed_pending", 0)) if live else 0
                 tot = int(live.get("changed_blocks", 0)) if live else 0
+                rr = int(live.get("changed_rereview", 0)) if live else 0
+                rr_m = float(live.get("rereview_mtime_max", 0.0)) if live else 0.0
                 prev_pending[w["name"]] = pend
                 prev_blocks[w["name"]] = tot
-                if live and pend > 0:
-                    active_lines.append(f"• **{w.get('label', w['name'])}** : **{pend}** bloc(s) à valider — {_format_links(live['port'])}")
+                prev_rereview[w["name"]] = rr
+                prev_rereview_mtime[w["name"]] = rr_m
+                if live and (pend > 0 or rr > 0):
+                    parts = []
+                    if pend > 0:
+                        parts.append(f"**{pend}** à valider")
+                    if rr > 0:
+                        parts.append(f"**{rr}** corrigé(s) à revérifier")
+                    active_lines.append(f"• **{w.get('label', w['name'])}** : {' · '.join(parts)} — {_format_links(live['port'])}")
             if send_test:
                 desc = (
                     "Le Hub surveille tes worktrees toutes les "
-                    f"{int(poll_sec)} s et te préviendra dès qu'un nouveau lot sera prêt.\n\n"
+                    f"{int(poll_sec)} s et te préviendra dès qu'un nouveau lot ou une correction sera prêt(e).\n\n"
                 )
                 if active_lines:
                     desc += "**En attente actuellement :**\n" + "\n".join(active_lines)
@@ -1258,36 +1371,58 @@ def start_hub_notifier_thread(catalog: SpriteCatalog, own_port: int, cfg: dict, 
                     live = w.get("live")
                     pend = int(live.get("changed_pending", 0)) if live else 0
                     tot = int(live.get("changed_blocks", 0)) if live else 0
+                    rr = int(live.get("changed_rereview", 0)) if live else 0
+                    rr_m = float(live.get("rereview_mtime_max", 0.0)) if live else 0.0
                     old_pend = prev_pending.get(name, 0)
                     old_tot = prev_blocks.get(name, 0)
+                    old_rr = prev_rereview.get(name, 0)
+                    old_rr_m = prev_rereview_mtime.get(name, 0.0)
 
-                    # Notify whenever new pending blocks appear (0 -> >0, or pending increases, or total blocks grew while pending > 0)
-                    should_notify = bool(live) and pend > 0 and (
+                    # 1) New pending blocks appeared
+                    notify_new = bool(live) and pend > 0 and (
                         (old_pend == 0)
                         or (pend > old_pend)
                         or (tot > old_tot)
                     )
-                    if should_notify and live:
+                    # 2) Rejected blocks were modified/rebuilt on disk since user rejected them
+                    notify_fix = bool(live) and rr > 0 and (
+                        (rr > old_rr)
+                        or (rr_m > old_rr_m + 1.0)
+                    )
+
+                    if live and (notify_new or notify_fix):
                         port = int(live["port"])
                         ok_cnt = int(live.get("changed_approved", 0))
                         bad_cnt = int(live.get("changed_rejected", 0))
                         commit_str = w.get("last_commit") or "—"
-                        desc = (
-                            f"**{pend} bloc(s) à valider** sur `{w.get('branch', '?')}` "
-                            f"(total modifiés : {tot} · ✓ {ok_cnt} · ✕ {bad_cnt})\n"
-                            f"{_format_links(port)}\n"
-                            f"Dernier commit : `{commit_str}`"
-                        )
-                        sent = send_discord_webhook(
-                            webhook,
-                            title=f"🎨 Lot prêt à vérifier — {w.get('label', name)}",
-                            description=desc,
-                            color=0x3B82F6,
-                        )
-                        print(f"[hub-notify] Notified Discord for {name} (pending={pend}, port={port}, ok={sent})", flush=True)
+                        if notify_fix and not notify_new:
+                            rr_ids = live.get("rereview_blocks") or []
+                            ids_str = f" (`{', '.join(rr_ids[:8])}`)" if rr_ids else ""
+                            title = f"🔄 Corrections prêtes à revérifier — {w.get('label', name)}"
+                            desc = (
+                                f"**{rr} bloc(s) rejeté(s) corrigé(s)**{ids_str} sur `{w.get('branch', '?')}` "
+                                f"(✓ {ok_cnt} · ✕ {bad_cnt} · ⏳ {pend})\n"
+                                f"{_format_links(port)}\n"
+                                f"Dernier commit : `{commit_str}`"
+                            )
+                            color = 0xF59E0B
+                        else:
+                            title = f"🎨 Lot prêt à vérifier — {w.get('label', name)}"
+                            extra_rr = f" · 🔄 {rr} corrigé(s)" if rr > 0 else ""
+                            desc = (
+                                f"**{pend} bloc(s) à valider**{extra_rr} sur `{w.get('branch', '?')}` "
+                                f"(total modifiés : {tot} · ✓ {ok_cnt} · ✕ {bad_cnt})\n"
+                                f"{_format_links(port)}\n"
+                                f"Dernier commit : `{commit_str}`"
+                            )
+                            color = 0x3B82F6
+                        sent = send_discord_webhook(webhook, title=title, description=desc, color=color)
+                        print(f"[hub-notify] Notified Discord for {name} (pending={pend}, rereview={rr}, port={port}, ok={sent})", flush=True)
 
                     prev_pending[name] = pend
                     prev_blocks[name] = tot
+                    prev_rereview[name] = rr
+                    prev_rereview_mtime[name] = rr_m
             except Exception as exc:
                 print(f"[hub-notify] Poll error: {exc}", flush=True)
 
