@@ -202,8 +202,19 @@ def cmd_extract(args: argparse.Namespace) -> None:
     cat = args.category or guess_category(sheet_path)
     style_prompt = CATEGORY_STYLE_GUIDANCE.get(cat, CATEGORY_STYLE_GUIDANCE["default"])
 
+    rel_sheet = sheet_path.relative_to(ROOT).as_posix() if sheet_path.is_relative_to(ROOT) else str(sheet_path)
+
+    # Automatically pull PNML sprite block descriptions (inline + section comments) for richer AI prompts
+    pnml_entries = []
+    try:
+        from ai_pipeline.pnml_descriptions import lookup_sheet_sprite_descriptions, match_box_to_pnml
+        pnml_entries = lookup_sheet_sprite_descriptions(rel_sheet)
+    except Exception:
+        match_box_to_pnml = None  # type: ignore
+
     sprites_meta = []
     any_rm = False
+    seen_blocks = {}
     for idx, (x0, y0, x1, y1) in enumerate(boxes):
         w, h = x1 - x0, y1 - y0
         cell_1x = sheet_img.crop((x0, y0, x1, y1))
@@ -232,16 +243,28 @@ def cmd_extract(args: argparse.Namespace) -> None:
         if flags["has_2cc"]:
             cc_note += " Keep secondary company-colored regions in green matching the reference."
 
+        pnml_hit = match_box_to_pnml((int(x0), int(y0), int(x1), int(y1)), pnml_entries) if pnml_entries and match_box_to_pnml else None
+        block_id = pnml_hit["block_id"] if pnml_hit else ""
+        pnml_desc = pnml_hit["description"] if pnml_hit else ""
+        view_idx = pnml_hit["view_idx"] if pnml_hit else None
+        if block_id and block_id not in seen_blocks:
+            seen_blocks[block_id] = pnml_desc
+
+        subj_note = f"Subject: {pnml_desc}. " if pnml_desc else ""
         prompt = (
             f"Redraw and upscale this OpenTTD OpenGFX2 sprite to crisp 4x high-definition 32-bit detail. "
-            f"{style_prompt}{cc_note} Preserve exact silhouette, viewing angle, proportions, and colors "
-            f"from the reference image."
+            f"{subj_note}{style_prompt}{cc_note} Use natural self-colored shaded edges matching official "
+            f"OpenGFX2 4x sprites (NO uniform black ink comic outlines). Preserve exact silhouette, "
+            f"viewing angle, proportions, and colors from the reference image."
         )
 
         sprites_meta.append(
             {
                 "index": idx,
                 "filename": cell_1x_name,
+                "block_id": block_id,
+                "pnml_description": pnml_desc,
+                "view_idx": view_idx,
                 "bbox_1x": [int(x0), int(y0), int(x1), int(y1)],
                 "size_1x": [int(w), int(h)],
                 "bbox_4x": [int(x0 * 4), int(y0 * 4), int(x1 * 4), int(y1 * 4)],
@@ -252,7 +275,6 @@ def cmd_extract(args: argparse.Namespace) -> None:
             }
         )
 
-    rel_sheet = sheet_path.relative_to(ROOT).as_posix() if sheet_path.is_relative_to(ROOT) else str(sheet_path)
     suggested_4x = rel_sheet.replace("/64/", "/256/").replace("/1/", "/4/")
     manifest = {
         "source_sheet_1x": rel_sheet,
@@ -260,13 +282,14 @@ def cmd_extract(args: argparse.Namespace) -> None:
         "has_source_palmask": palmask_img is not None,
         "recommended_sheet_mode": "rm32bpp" if any_rm else "bt32bpp",
         "category": cat,
+        "pnml_blocks": seen_blocks,
         "sheet_size_1x": list(sheet_img.size),
         "sheet_size_4x": [sheet_img.width * 4, sheet_img.height * 4],
         "sprite_count": len(sprites_meta),
         "sprites": sprites_meta,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[extract] Extracted {len(sprites_meta)} sprites from {rel_sheet}")
+    print(f"[extract] Extracted {len(sprites_meta)} sprites from {rel_sheet} ({len(seen_blocks)} PNML blocks described)")
     print(f"[extract] Sheet 1x={sheet_img.size} -> Target 4x={manifest['sheet_size_4x']} | Mode={manifest['recommended_sheet_mode']}")
     print(f"[extract] Manifest written to {out_dir / 'manifest.json'}")
     print(f"[extract] Place generated images in {raw_ai_dir} (matching sprite_NNN.png) then run `ingest`.")
