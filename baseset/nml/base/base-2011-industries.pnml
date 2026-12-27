@@ -57,6 +57,8 @@ template template_spr2040(z) {
 }
 base_graphics spr2040(2040, "../graphics/effects/64/industries_copperoremine_smoke_8bpp.png") { template_spr2040(1) }
 #32 alternative_sprites(spr2040, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/effects/64/industries_copperoremine_smoke_bt32bpp.png") { template_spr2040(1) }
+#ez alternative_sprites(spr2040, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/industries_copperoremine_smoke_8bpp.png") { template_spr2040(4) }
+#32 #ez alternative_sprites(spr2040, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/industries_copperoremine_smoke_bt32bpp.png") { template_spr2040(4) }
 
 //2045-2054 power plant
 template template_spr2045(z) {
@@ -84,6 +86,8 @@ template template_spr2055(z) {
 }
 base_graphics spr2055(2055, "../graphics/effects/64/industries_powerstation_sparks_8bpp.png") { template_spr2055(1) }
 #32 alternative_sprites(spr2055, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/effects/64/industries_powerstation_sparks_bt32bpp.png") { template_spr2055(1) }
+#ez alternative_sprites(spr2055, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/industries_powerstation_sparks_8bpp.png") { template_spr2055(4) }
+#32 #ez alternative_sprites(spr2055, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/industries_powerstation_sparks_bt32bpp.png") { template_spr2055(4) }
 
 //2061-2071 sawmill
 template template_spr2061(z) {
