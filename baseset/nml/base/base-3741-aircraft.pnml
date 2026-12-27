@@ -72,11 +72,15 @@ base_graphics spr3905(3905, "../graphics/vehicles/64/disaster_airship_8bpp.png")
 	template_sprite_matrix(80, 80, -40, -40, 1, 0, 1)
 	template_sprite_matrix(80, 80, -40, -40, 2, 0, 1)
 }
+#ez alternative_sprites(spr3905, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/disaster_airship_8bpp.png") { template_sprite_matrix(80, 80, -40, -40, 0, 0, 4) template_sprite_matrix(80, 80, -40, -40, 1, 0, 4) template_sprite_matrix(80, 80, -40, -40, 2, 0, 4) }
+#32 #ez alternative_sprites(spr3905, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/disaster_airship_bt32bpp.png") { template_sprite_matrix(80, 80, -40, -40, 0, 0, 4) template_sprite_matrix(80, 80, -40, -40, 1, 0, 4) template_sprite_matrix(80, 80, -40, -40, 2, 0, 4) }
 //3908-3909 small ufo
 base_graphics spr3908(3908, "../graphics/vehicles/64/disaster_other_8bpp.png") {
 	template_sprite_matrix(48, 48, -24, -24, 0, 0, 1)
 	template_sprite_matrix(48, 48, -24, -24, 1, 0, 1)
 }
+#ez alternative_sprites(spr3908, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/disaster_other_8bpp.png") { template_sprite_matrix(48, 48, -24, -24, 0, 0, 4) template_sprite_matrix(48, 48, -24, -24, 1, 0, 4) }
+#32 #ez alternative_sprites(spr3908, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/disaster_other_bt32bpp.png") { template_sprite_matrix(48, 48, -24, -24, 0, 0, 4) template_sprite_matrix(48, 48, -24, -24, 1, 0, 4) }
 //3910-3917 submarines
 base_graphics spr3910(3910, "../graphics/vehicles/64/disaster_other_8bpp.png") {
 	template_sprite_matrix(48, 48, -24, -24, 2, 0, 1)
@@ -88,21 +92,31 @@ base_graphics spr3910(3910, "../graphics/vehicles/64/disaster_other_8bpp.png") {
 	template_sprite_matrix(48, 48, -24, -24, 8, 0, 1)
 	template_sprite_matrix(48, 48, -24, -24, 9, 0, 1)
 }
+#ez alternative_sprites(spr3910, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/disaster_other_8bpp.png") { template_sprite_matrix(48, 48, -24, -24, 2, 0, 4) template_sprite_matrix(48, 48, -24, -24, 3, 0, 4) template_sprite_matrix(48, 48, -24, -24, 4, 0, 4) template_sprite_matrix(48, 48, -24, -24, 5, 0, 4) template_sprite_matrix(48, 48, -24, -24, 6, 0, 4) template_sprite_matrix(48, 48, -24, -24, 7, 0, 4) template_sprite_matrix(48, 48, -24, -24, 8, 0, 4) template_sprite_matrix(48, 48, -24, -24, 9, 0, 4) }
+#32 #ez alternative_sprites(spr3910, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/disaster_other_bt32bpp.png") { template_sprite_matrix(48, 48, -24, -24, 2, 0, 4) template_sprite_matrix(48, 48, -24, -24, 3, 0, 4) template_sprite_matrix(48, 48, -24, -24, 4, 0, 4) template_sprite_matrix(48, 48, -24, -24, 5, 0, 4) template_sprite_matrix(48, 48, -24, -24, 6, 0, 4) template_sprite_matrix(48, 48, -24, -24, 7, 0, 4) template_sprite_matrix(48, 48, -24, -24, 8, 0, 4) template_sprite_matrix(48, 48, -24, -24, 9, 0, 4) }
 //3918-3919 small fighter
 base_graphics spr3918(3918, "../graphics/vehicles/64/disaster_other_8bpp.png") {
 	template_sprite_matrix(48, 48, -24, -24, 10, 0, 1)
 	template_sprite_matrix(48, 48, -24, -24, 11, 0, 1)
 }
+#ez alternative_sprites(spr3918, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/disaster_other_8bpp.png") { template_sprite_matrix(48, 48, -24, -24, 10, 0, 4) template_sprite_matrix(48, 48, -24, -24, 11, 0, 4) }
+#32 #ez alternative_sprites(spr3918, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/disaster_other_bt32bpp.png") { template_sprite_matrix(48, 48, -24, -24, 10, 0, 4) template_sprite_matrix(48, 48, -24, -24, 11, 0, 4) }
 //3920 large ufo
 base_graphics spr3920(3920, "../graphics/vehicles/64/disaster_other_8bpp.png") {
 	template_sprite_matrix(48, 48, -24, -24, 12, 0, 1)
 }
+#ez alternative_sprites(spr3920, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/disaster_other_8bpp.png") { template_sprite_matrix(48, 48, -24, -24, 12, 0, 4) }
+#32 #ez alternative_sprites(spr3920, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/disaster_other_bt32bpp.png") { template_sprite_matrix(48, 48, -24, -24, 12, 0, 4) }
 //3921 large fighter
 base_graphics spr3921(3921, "../graphics/vehicles/64/disaster_other_8bpp.png") {
 template_sprite_matrix(48, 48, -24, -24, 13, 0, 1)
 }
+#ez alternative_sprites(spr3921, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/disaster_other_8bpp.png") { template_sprite_matrix(48, 48, -24, -24, 13, 0, 4) }
+#32 #ez alternative_sprites(spr3921, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/disaster_other_bt32bpp.png") { template_sprite_matrix(48, 48, -24, -24, 13, 0, 4) }
 //3922-3923 apache attack helicopter
 base_graphics spr3922(3922, "../graphics/vehicles/64/disaster_other_8bpp.png") {
 	template_sprite_matrix(48, 48, -24, -24, 14, 0, 1)
 	template_sprite_matrix(48, 48, -24, -24, 15, 0, 1)
 }
+#ez alternative_sprites(spr3922, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/disaster_other_8bpp.png") { template_sprite_matrix(48, 48, -24, -24, 14, 0, 4) template_sprite_matrix(48, 48, -24, -24, 15, 0, 4) }
+#32 #ez alternative_sprites(spr3922, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/disaster_other_bt32bpp.png") { template_sprite_matrix(48, 48, -24, -24, 14, 0, 4) template_sprite_matrix(48, 48, -24, -24, 15, 0, 4) }
