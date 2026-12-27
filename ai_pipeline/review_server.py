@@ -356,7 +356,7 @@ class SpriteCatalog:
         self.reviews_path = reviews_path
         self.items: Dict[str, dict] = {}
         self.ordered_uids: List[str] = []
-        self.img_cache: Dict[str, Image.Image] = {}
+        self.img_cache: Dict[str, Tuple[int, Image.Image]] = {}
         self.reviews: Dict[str, dict] = self._load_reviews()
         self.palette_meta = build_palette_and_recolours()
         self.index_all()
@@ -374,17 +374,20 @@ class SpriteCatalog:
         self.reviews_path.write_text(json.dumps(self.reviews, indent=2, ensure_ascii=False), encoding="utf-8")
 
     def _open_image_cached(self, rel_from_root: str) -> Optional[Image.Image]:
-        if rel_from_root in self.img_cache:
-            return self.img_cache[rel_from_root]
         p = ROOT / rel_from_root
         if not p.is_file():
+            self.img_cache.pop(rel_from_root, None)
             return None
+        mtime_ns = p.stat().st_mtime_ns
+        cached = self.img_cache.get(rel_from_root)
+        if cached is not None and cached[0] == mtime_ns:
+            return cached[1]
         im = Image.open(p)
         im.load()
         # Keep memory bounded (~120 sheets max in cache)
         if len(self.img_cache) > 120:
             self.img_cache.pop(next(iter(self.img_cache)))
-        self.img_cache[rel_from_root] = im
+        self.img_cache[rel_from_root] = (mtime_ns, im)
         return im
 
     def _resolve_png(self, png_from_baseset: str) -> str:

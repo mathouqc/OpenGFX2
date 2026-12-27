@@ -30,14 +30,32 @@ base_graphics spr3813(3813, "../graphics/vehicles/64/air_real_8bpp.png") { templ
 #ez alternative_sprites(spr3813, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_real_8bpp.png") { template_vehicle_air_8view(0, 9, 4) }
 #32 #ez alternative_sprites(spr3813, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_real_rm32bpp.png", "../graphics/vehicles/256/air_real_8bpp.png") { template_vehicle_air_8view(0, 9, 4) }
 base_graphics spr3821(3821, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 0, 1) } //FFP Hyperdart 2
+#ez alternative_sprites(spr3821, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 0, 4) }
+#32 #ez alternative_sprites(spr3821, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 0, 4) }
 base_graphics spr3829(3829, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 1, 1) } //Dinger 200
+#ez alternative_sprites(spr3829, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 1, 4) }
+#32 #ez alternative_sprites(spr3829, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 1, 4) }
 base_graphics spr3837(3837, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 2, 1) } //Dinger 1000
+#ez alternative_sprites(spr3837, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 2, 4) }
+#32 #ez alternative_sprites(spr3837, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 2, 4) }
 base_graphics spr3845(3845, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 3, 1) } //YateZ-Shuttle
+#ez alternative_sprites(spr3845, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 3, 4) }
+#32 #ez alternative_sprites(spr3845, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 3, 4) }
 base_graphics spr3853(3853, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 4, 1) } //Airtaxi A34-1000
+#ez alternative_sprites(spr3853, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 4, 4) }
+#32 #ez alternative_sprites(spr3853, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 4, 4) }
 base_graphics spr3861(3861, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 5, 1) } //Kelling K6
+#ez alternative_sprites(spr3861, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 5, 4) }
+#32 #ez alternative_sprites(spr3861, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 5, 4) }
 base_graphics spr3869(3869, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 6, 1) } //Kelling K7
+#ez alternative_sprites(spr3869, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 6, 4) }
+#32 #ez alternative_sprites(spr3869, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 6, 4) }
 base_graphics spr3877(3877, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 7, 1) } //Darwin 700
+#ez alternative_sprites(spr3877, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 7, 4) }
+#32 #ez alternative_sprites(spr3877, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 7, 4) }
 base_graphics spr3885(3885, "../graphics/vehicles/64/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 8, 1) } //Kelling K1
+#ez alternative_sprites(spr3885, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 8, 4) }
+#32 #ez alternative_sprites(spr3885, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_futuristic_rm32bpp.png", "../graphics/vehicles/256/air_futuristic_8bpp.png") { template_vehicle_air_8view(0, 8, 4) }
 base_graphics spr3893(3893, "../graphics/vehicles/64/air_real_8bpp.png") { template_vehicle_air_8view(0, 10, 1) } //Guru X2 helicopter
 #ez alternative_sprites(spr3893, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/air_real_8bpp.png") { template_vehicle_air_8view(0, 10, 4) }
 #32 #ez alternative_sprites(spr3893, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/air_real_rm32bpp.png", "../graphics/vehicles/256/air_real_8bpp.png") { template_vehicle_air_8view(0, 10, 4) }

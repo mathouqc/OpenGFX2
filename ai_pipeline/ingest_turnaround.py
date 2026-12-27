@@ -88,6 +88,15 @@ def chroma_key_green_and_despill(cell_rgb: np.ndarray, allow_green_subject: bool
 
     bg = ndimage.binary_propagation(border_seed, mask=is_green)
 
+    # Also key enclosed interior chroma-green holes (between twin tail fins, arch cut-outs, biplane wings, etc.)
+    # Without this, enclosed #00FF00 regions stay foreground and green-despill turns them solid black!
+    if not allow_green_subject:
+        bg = bg | is_green
+    else:
+        # Even for green subjects, pure neon chroma green (#00FF00) never occurs inside OpenGFX2 palettes
+        pure_neon_green = (g > 195.0) & (r < 65.0) & (b < 65.0) & (g_excess > 130.0)
+        bg = bg | pure_neon_green
+
     # Expand 1 px into bright-green JPEG transition fringe (never into dark charcoal blades/outlines)
     soft_green = (g > 130.0) & (g_excess > 40.0)
     bg_ring1 = ndimage.binary_dilation(bg, iterations=1) & soft_green

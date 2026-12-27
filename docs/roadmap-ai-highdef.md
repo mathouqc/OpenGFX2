@@ -117,8 +117,11 @@ Full reproducible inventory in [`docs/hd-inventory.md`](hd-inventory.md) and [`d
 - **Batch 2.2A — Real-World Aircraft & Helicopter Rotor (`Vehicles - Aircraft`: `0.00% -> 40.85%`, 96 / 235 sprites) ✅ Completed**:
   - `graphics/vehicles/256/air_real_32bpp.png` + `air_real_palmask.png` (88 sprites: 11 classic aircraft & helicopters `spr3741..spr3813`, `spr3893`, vertical-centered, foreground white clamped to `254`, softened self-colored outer edges).
   - `graphics/vehicles/256/vehicles_air_rotoreffect_32bpp.png` (4 procedural 2:1 dimetric spinning rotor frames wired to base `spr3901` & Toyland `spr389`).
-  - Current completion: **Core `64.02%` (`6,369 / 9,949`)**, **Core 2D world `67.92%` (`6,232 / 9,176`)**, **Full baseset `72.52%` (`12,152 / 16,757`)**.
-- **Next Phase 2 Batches**: Batch 2.2B `air_futuristic` (72 sprites) -> Batch 2.2C `air_toyland` + `disaster_*` (67 sprites, completing Aircraft 100%) -> Gen-2/Gen-3 lorries -> remaining rail engines/wagons -> Toyland road & rail vehicles.
+- **Batch 2.2B — Futuristic Aircraft (`Vehicles - Aircraft`: `40.85% -> 71.49%`, 168 / 235 sprites) ✅ Completed**:
+  - `graphics/vehicles/256/air_futuristic_32bpp.png` + `air_futuristic_palmask.png` (72 sprites: 9 futuristic aircraft `spr3821..spr3885`, mean IoU **0.891**, min `0.781`, max `0.957`, natural self-colored shaded edges generated directly from visual 4x references, 9/9 mobile QA approved).
+  - Pipeline & QA upgrades: fixed enclosed `#00FF00` chroma-green hole keying in `ai_pipeline/ingest_turnaround.py` (biplane wings, arch cut-outs, twin tail fins), added `mtime`-based cache invalidation in `ai_pipeline/review_server.py`, and enabled auto-cycling playback (`750 ms`) with click-to-pause in `ai_pipeline/review_ui.html`.
+  - Current completion: **Core `64.74%` (`6,441 / 9,949`)**, **Core 2D world `68.70%` (`6,304 / 9,176`)**, **Full baseset `72.95%` (`12,224 / 16,757`)**.
+- **Next Phase 2 Batches**: Batch 2.2C `air_toyland` + `disaster_*` (67 sprites, completing Aircraft 100%) -> Gen-2/Gen-3 lorries -> remaining rail engines/wagons -> Toyland road & rail vehicles.
 
 ### Phases 3 to 5 — Remaining Production (180 Unique Sheets Needing New 4x Art)
 - **Phase 2 — Vehicles**: Buses, gen-2/gen-3 lorries, remaining rail engines/wagons, aircraft, ships, Toyland vehicles.

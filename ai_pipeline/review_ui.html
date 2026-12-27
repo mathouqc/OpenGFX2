@@ -438,7 +438,9 @@
     hl2cc: false,
     hlAnim: false,
     hlStruct: false,
+    autoPlayFrames: true,
     frameTimer: null,
+    spriteReqSeq: 0,
     animStartMs: performance.now(),
     rejectSelectedTags: new Set(),
   };
@@ -753,12 +755,13 @@
   }
 
   async function loadCurrentBlock() {
-    stopFramePlayback();
+    clearFrameTimer();
     if (!state.filtered.length) {
       $("blockTitle").textContent = "Aucun bloc dans ce filtre";
       $("blockSub").textContent = "";
       $("stage").innerHTML = `<div style="padding:30px;color:var(--muted);">Change de filtre ci-dessus.</div>`;
       state.spriteData = null;
+      updatePlayButtonUI();
       return;
     }
     const blk = state.filtered[state.blockPos];
@@ -773,6 +776,11 @@
     renderReviewState(blk.review);
     updateProgress();
     await loadCurrentSprite();
+    if (state.autoPlayFrames && blk.sprite_count > 1) {
+      startFramePlayback();
+    } else {
+      updatePlayButtonUI();
+    }
   }
 
   function renderReviewState(rev) {
@@ -795,12 +803,16 @@
   async function loadCurrentSprite() {
     const blk = state.filtered[state.blockPos];
     if (!blk) return;
+    const reqSeq = ++state.spriteReqSeq;
+    const reqUid = blk.uid;
     $("sprSlider").max = Math.max(0, blk.sprite_count - 1);
     $("sprSlider").value = state.spriteIdx;
     $("sprLabel").textContent = `${state.spriteIdx + 1} / ${blk.sprite_count}`;
 
     const res = await fetch(`/api/sprite?uid=${encodeURIComponent(blk.uid)}&idx=${state.spriteIdx}`);
     const d = await res.json();
+    const curBlk = state.filtered[state.blockPos];
+    if (reqSeq !== state.spriteReqSeq || !curBlk || curBlk.uid !== reqUid) return;
     if (d.error) {
       $("warnBox").style.display = "block";
       $("warnBox").textContent = "Erreur chargement sprite : " + d.error;
@@ -862,28 +874,48 @@
     }
   }
 
-  function stopFramePlayback() {
+  function updatePlayButtonUI() {
+    const btn = $("btnPlayFrames");
+    const playing = Boolean(state.frameTimer);
+    btn.classList.toggle("active", playing);
+    btn.textContent = playing ? "⏸ Pause" : "▶ Défiler";
+  }
+
+  function clearFrameTimer() {
     if (state.frameTimer) {
       clearInterval(state.frameTimer);
       state.frameTimer = null;
-      $("btnPlayFrames").classList.remove("active");
-      $("btnPlayFrames").textContent = "▶ Défiler";
     }
+    updatePlayButtonUI();
+  }
+
+  function startFramePlayback() {
+    clearFrameTimer();
+    const blk = state.filtered[state.blockPos];
+    if (!blk || blk.sprite_count <= 1) {
+      updatePlayButtonUI();
+      return;
+    }
+    state.frameTimer = setInterval(() => {
+      const cur = state.filtered[state.blockPos];
+      if (!cur || cur.sprite_count <= 1) {
+        clearFrameTimer();
+        return;
+      }
+      state.spriteIdx = (state.spriteIdx + 1) % cur.sprite_count;
+      loadCurrentSprite();
+    }, 750);
+    updatePlayButtonUI();
   }
 
   function toggleFramePlayback() {
     if (state.frameTimer) {
-      stopFramePlayback();
+      state.autoPlayFrames = false;
+      clearFrameTimer();
       return;
     }
-    const blk = state.filtered[state.blockPos];
-    if (!blk || blk.sprite_count <= 1) return;
-    $("btnPlayFrames").classList.add("active");
-    $("btnPlayFrames").textContent = "⏸ Pause";
-    state.frameTimer = setInterval(() => {
-      state.spriteIdx = (state.spriteIdx + 1) % blk.sprite_count;
-      loadCurrentSprite();
-    }, 450);
+    state.autoPlayFrames = true;
+    startFramePlayback();
   }
 
   function openListDrawer() {
@@ -1038,16 +1070,19 @@
     $("btnSprPrev").onclick = () => {
       const blk = state.filtered[state.blockPos];
       if (!blk) return;
+      clearFrameTimer();
       state.spriteIdx = (state.spriteIdx - 1 + blk.sprite_count) % blk.sprite_count;
       loadCurrentSprite();
     };
     $("btnSprNext").onclick = () => {
       const blk = state.filtered[state.blockPos];
       if (!blk) return;
+      clearFrameTimer();
       state.spriteIdx = (state.spriteIdx + 1) % blk.sprite_count;
       loadCurrentSprite();
     };
     $("sprSlider").oninput = (e) => {
+      clearFrameTimer();
       state.spriteIdx = Number(e.target.value);
       loadCurrentSprite();
     };
@@ -1073,6 +1108,7 @@
     $("btnReject").onclick = () => {
       const blk = state.filtered[state.blockPos];
       if (!blk) return;
+      clearFrameTimer();
       state.rejectSelectedTags = new Set((blk.review && blk.review.tags) || []);
       $("rejectNote").value = (blk.review && blk.review.note) || "";
       $("rejectTags").querySelectorAll("button").forEach((b, i) => {

@@ -3,53 +3,53 @@
     "core_graphical": {
       "blocks": 1186,
       "total_sprites": 9949,
-      "complete_4x_32bpp": 6369,
-      "missing_4x_32bpp": 3580,
-      "complete_4x_any": 6492,
-      "missing_any_4x": 3457,
+      "complete_4x_32bpp": 6441,
+      "missing_4x_32bpp": 3508,
+      "complete_4x_any": 6564,
+      "missing_any_4x": 3385,
       "partial_4x_8bpp_only": 123,
       "partial_1x_32bpp_only": 1198,
       "partial_2x_only": 296,
-      "missing_1x_8bpp_only": 1963,
-      "completion_pct": 64.02,
-      "completion_any_4x_pct": 65.25
+      "missing_1x_8bpp_only": 1891,
+      "completion_pct": 64.74,
+      "completion_any_4x_pct": 65.98
     },
     "core_world_only": {
       "blocks": 1042,
       "total_sprites": 9176,
-      "complete_4x_32bpp": 6232,
-      "missing_4x_32bpp": 2944,
-      "complete_4x_any": 6354,
-      "missing_any_4x": 2822,
+      "complete_4x_32bpp": 6304,
+      "missing_4x_32bpp": 2872,
+      "complete_4x_any": 6426,
+      "missing_any_4x": 2750,
       "partial_4x_8bpp_only": 122,
       "partial_1x_32bpp_only": 1013,
       "partial_2x_only": 0,
-      "missing_1x_8bpp_only": 1809,
-      "completion_pct": 67.92,
-      "completion_any_4x_pct": 69.25
+      "missing_1x_8bpp_only": 1737,
+      "completion_pct": 68.7,
+      "completion_any_4x_pct": 70.03
     },
     "all_graphical_with_params": {
       "blocks": 1687,
       "total_sprites": 16757,
-      "complete_4x_32bpp": 12152,
-      "missing_4x_32bpp": 4605,
-      "complete_4x_any": 12275,
-      "missing_any_4x": 4482,
+      "complete_4x_32bpp": 12224,
+      "missing_4x_32bpp": 4533,
+      "complete_4x_any": 12347,
+      "missing_any_4x": 4410,
       "partial_4x_8bpp_only": 123,
       "partial_1x_32bpp_only": 1840,
       "partial_2x_only": 648,
-      "missing_1x_8bpp_only": 1994,
-      "completion_pct": 72.52,
-      "completion_any_4x_pct": 73.25
+      "missing_1x_8bpp_only": 1922,
+      "completion_pct": 72.95,
+      "completion_any_4x_pct": 73.68
     },
     "non_graphical_excluded": {
       "font_sprites": 3297,
       "recolour_sprites": 301,
       "empty_sprites": 141
     },
-    "unique_missing_sheets_core": 215,
-    "unique_missing_sheets_core_need_art": 180,
-    "unique_missing_sheets_all": 234
+    "unique_missing_sheets_core": 214,
+    "unique_missing_sheets_core_need_art": 179,
+    "unique_missing_sheets_all": 233
   },
   "by_category_core": {
     "Vehicles - Road": {
@@ -164,20 +164,6 @@
       "completion_pct": 42.11,
       "completion_any_4x_pct": 42.11
     },
-    "Vehicles - Aircraft": {
-      "blocks": 35,
-      "total_sprites": 235,
-      "complete_4x_32bpp": 96,
-      "missing_4x_32bpp": 139,
-      "complete_4x_any": 96,
-      "missing_any_4x": 139,
-      "partial_4x_8bpp_only": 0,
-      "partial_1x_32bpp_only": 0,
-      "partial_2x_only": 0,
-      "missing_1x_8bpp_only": 139,
-      "completion_pct": 40.85,
-      "completion_any_4x_pct": 40.85
-    },
     "Bridges & Aqueducts": {
       "blocks": 86,
       "total_sprites": 552,
@@ -233,6 +219,20 @@
       "missing_1x_8bpp_only": 29,
       "completion_pct": 1.08,
       "completion_any_4x_pct": 1.08
+    },
+    "Vehicles - Aircraft": {
+      "blocks": 35,
+      "total_sprites": 235,
+      "complete_4x_32bpp": 168,
+      "missing_4x_32bpp": 67,
+      "complete_4x_any": 168,
+      "missing_any_4x": 67,
+      "partial_4x_8bpp_only": 0,
+      "partial_1x_32bpp_only": 0,
+      "partial_2x_only": 0,
+      "missing_1x_8bpp_only": 67,
+      "completion_pct": 71.49,
+      "completion_any_4x_pct": 71.49
     },
     "Terrain & Ground": {
       "blocks": 34,
@@ -479,16 +479,16 @@
     "ogfx21_base": {
       "blocks": 615,
       "total_sprites": 4085,
-      "complete_4x_32bpp": 2191,
-      "missing_4x_32bpp": 1894,
-      "complete_4x_any": 2192,
-      "missing_any_4x": 1893,
+      "complete_4x_32bpp": 2263,
+      "missing_4x_32bpp": 1822,
+      "complete_4x_any": 2264,
+      "missing_any_4x": 1821,
       "partial_4x_8bpp_only": 1,
       "partial_1x_32bpp_only": 890,
       "partial_2x_only": 127,
-      "missing_1x_8bpp_only": 876,
-      "completion_pct": 53.64,
-      "completion_any_4x_pct": 53.66
+      "missing_1x_8bpp_only": 804,
+      "completion_pct": 55.4,
+      "completion_any_4x_pct": 55.42
     },
     "ogfx2c_arctic": {
       "blocks": 42,
@@ -680,19 +680,6 @@
       ],
       "source_files": [
         "baseset/nml/toyland/toyland-0761-rail-vehicles.pnml"
-      ],
-      "has_existing_4x_asset_hint": false
-    },
-    {
-      "base_png": "graphics/vehicles/64/air_futuristic_8bpp.png",
-      "category": "Vehicles - Aircraft",
-      "missing_sprites": 72,
-      "blocks": 9,
-      "statuses": [
-        "missing_1x_8bpp_only"
-      ],
-      "source_files": [
-        "baseset/nml/base/base-3741-aircraft.pnml"
       ],
       "has_existing_4x_asset_hint": false
     },
@@ -3619,19 +3606,6 @@
       ],
       "source_files": [
         "baseset/nml/toyland/toyland-0761-rail-vehicles.pnml"
-      ],
-      "has_existing_4x_asset_hint": false
-    },
-    {
-      "base_png": "graphics/vehicles/64/air_futuristic_8bpp.png",
-      "category": "Vehicles - Aircraft",
-      "missing_sprites": 72,
-      "blocks": 9,
-      "statuses": [
-        "missing_1x_8bpp_only"
-      ],
-      "source_files": [
-        "baseset/nml/base/base-3741-aircraft.pnml"
       ],
       "has_existing_4x_asset_hint": false
     },
@@ -8781,105 +8755,6 @@
       "sprite_count": 4,
       "status": "missing_1x_8bpp_only",
       "base_png": "../graphics/effects/64/vehicle_breakdownsmoke_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3821",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3829",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3837",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3845",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3853",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3861",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3869",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3877",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
-    },
-    {
-      "grf": "ogfx21_base",
-      "source_file": "baseset/nml/base/base-3741-aircraft.pnml",
-      "kind": "base_graphics",
-      "block_id": "spr3885",
-      "category": "Vehicles - Aircraft",
-      "is_param_variant": false,
-      "sprite_count": 8,
-      "status": "missing_1x_8bpp_only",
-      "base_png": "../graphics/vehicles/64/air_futuristic_8bpp.png"
     },
     {
       "grf": "ogfx21_base",
