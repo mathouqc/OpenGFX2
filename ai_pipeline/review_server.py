@@ -442,17 +442,76 @@ class SpriteCatalog:
             for line in full_text.split("\n"):
                 line_starts.append(line_starts[-1] + len(line) + 1)
 
-            def source_at(char_idx: int) -> str:
+            def line_index_at(char_idx: int) -> int:
                 lo, hi = 0, len(sources_by_line) - 1
                 while lo <= hi:
                     mid = (lo + hi) // 2
                     if line_starts[mid] <= char_idx < line_starts[mid + 1]:
-                        return sources_by_line[mid]
+                        return mid
                     elif char_idx < line_starts[mid]:
                         hi = mid - 1
                     else:
                         lo = mid + 1
-                return sources_by_line[-1]
+                return len(sources_by_line) - 1
+
+            def clean_comment(raw: str) -> str:
+                s = raw.lstrip("/").strip()
+                # Strip leading sprite ID or range like "3092-3283 " or "3920 "
+                s = re.sub(r"^\d+(?:\s*[-–]\s*\d+)?\s*[:\-]?\s*", "", s).strip()
+                return s
+
+            def extract_description(line_idx: int, src_file: str, base_png: str) -> str:
+                raw_line = lines_only[line_idx] if 0 <= line_idx < len(lines_only) else ""
+                inline = ""
+                if "//" in raw_line:
+                    # Ignore commented-out NML lines or URLs
+                    after = raw_line.split("//", 1)[1].strip()
+                    if after and not after.startswith(("#", "alternative_sprites", "base_graphics", "template_")):
+                        inline = clean_comment(after)
+
+                # Look immediately above for a direct block comment
+                direct_prev = ""
+                j = line_idx - 1
+                while j >= 0 and sources_by_line[j] == src_file:
+                    s = lines_only[j].strip()
+                    if not s:
+                        break
+                    if s.startswith("//"):
+                        cand = clean_comment(s)
+                        if cand and not cand.startswith(("#", "alternative_sprites", "base_graphics", "template_")):
+                            direct_prev = cand
+                        break
+                    if s.startswith("#"):
+                        j -= 1
+                        continue
+                    break
+
+                # Look further up in the same file for a section header comment (top of file or after blank line)
+                section = ""
+                k = line_idx - 1
+                while k >= 0 and sources_by_line[k] == src_file and (line_idx - k) <= 80:
+                    s = lines_only[k].strip()
+                    if s.startswith("//"):
+                        is_header = (k == 0 or sources_by_line[k - 1] != src_file or not lines_only[k - 1].strip())
+                        if is_header:
+                            cand = clean_comment(s)
+                            if cand and not cand.startswith(("#", "alternative_sprites", "base_graphics", "template_")):
+                                section = cand
+                                break
+                    k -= 1
+
+                primary = inline or direct_prev
+                if primary and section and section.lower() not in primary.lower() and primary.lower() not in section.lower():
+                    return f"{primary} — {section}"
+                if primary:
+                    return primary
+                if section:
+                    return section
+                if base_png:
+                    stem = Path(base_png).stem
+                    stem = re.sub(r"_(8bpp|32bpp|bt32bpp|rm32bpp)$", "", stem)
+                    return stem.replace("_", " ")
+                return ""
 
             # Collect templates with parameter lists
             templates: Dict[str, Tuple[List[str], str]] = {}
@@ -470,7 +529,8 @@ class SpriteCatalog:
                 explicit_name = m.group(2)
                 args_str = m.group(3)
                 body, _ = extract_balanced_block(full_text, m.end() - 1)
-                src_file = source_at(m.start())
+                blk_line_idx = line_index_at(m.start())
+                src_file = sources_by_line[blk_line_idx]
                 quoted = re.findall(r'"([^"]*)"', args_str)
                 args_parts = [p.strip() for p in args_str.split(",")]
 
@@ -505,6 +565,7 @@ class SpriteCatalog:
                     "grf": grf_name,
                     "source_file": src_file,
                     "block_id": block_id,
+                    "description": extract_description(blk_line_idx, src_file, base_png),
                     "category": category,
                     "is_param_variant": is_param,
                     "changed_in_branch": ((src_file, block_id) in changed_blocks) if changed_blocks else (src_file in changed_files),
@@ -532,6 +593,7 @@ class SpriteCatalog:
                     "grf": blk["grf"],
                     "source_file": blk["source_file"],
                     "block_id": blk["block_id"],
+                    "description": blk.get("description", ""),
                     "category": blk["category"],
                     "is_param_variant": blk["is_param_variant"],
                     "changed_in_branch": blk["changed_in_branch"],
@@ -603,6 +665,7 @@ class SpriteCatalog:
                     "grf": it["grf"],
                     "source_file": it["source_file"],
                     "block_id": it["block_id"],
+                    "description": it.get("description", ""),
                     "category": it["category"],
                     "is_param_variant": it["is_param_variant"],
                     "changed_in_branch": it["changed_in_branch"],

@@ -288,6 +288,7 @@
         <span id="statusPill" class="pill">À valider</span>
       </div>
     </div>
+    <div id="blockDesc" style="font-size:13px;font-weight:600;color:#93c5fd;display:none;"></div>
     <div id="blockSub" class="block-sub"></div>
     <div id="diagPills" class="chips" style="margin-top:2px;"></div>
     <div id="warnBox" class="warn-banner" style="display:none;"></div>
@@ -760,6 +761,7 @@
     clearFrameTimer();
     if (!state.filtered.length) {
       $("blockTitle").textContent = "Aucun bloc dans ce filtre";
+      $("blockDesc").style.display = "none";
       $("blockSub").textContent = "";
       $("stage").innerHTML = `<div style="padding:30px;color:var(--muted);">Change de filtre ci-dessus.</div>`;
       state.spriteData = null;
@@ -769,6 +771,12 @@
     const blk = state.filtered[state.blockPos];
     state.spriteIdx = 0;
     $("blockTitle").textContent = `${blk.block_id} · ${blk.category}`;
+    if (blk.description) {
+      $("blockDesc").textContent = `🎯 ${blk.description}`;
+      $("blockDesc").style.display = "block";
+    } else {
+      $("blockDesc").style.display = "none";
+    }
     $("blockSub").textContent = `${blk.source_file} (${blk.sprite_count} sprites) → ${blk.hd_png}`;
 
     const mp = $("modePill");
@@ -925,7 +933,7 @@
     const listEl = $("drawerList");
     listEl.innerHTML = "";
     state.filtered.forEach((b, idx) => {
-      const hay = `${b.block_id} ${b.category} ${b.source_file} ${b.hd_png}`.toLowerCase();
+      const hay = `${b.block_id} ${b.description || ""} ${b.category} ${b.source_file} ${b.hd_png}`.toLowerCase();
       if (q && !hay.includes(q)) return;
       const st = (b.review && b.review.status) || "pending";
       const badge = st === "approved" ? "✓" : st === "rejected" ? "✕" : "•";
@@ -934,6 +942,7 @@
       btn.innerHTML = `
         <div>
           <div style="font-weight:700;font-size:13px;">${badge} ${b.block_id} <span style="font-weight:400;color:var(--muted);">(${b.sprite_count})</span></div>
+          ${b.description ? `<div style="font-size:12px;color:#93c5fd;">${b.description}</div>` : ""}
           <div style="font-size:11px;color:var(--muted);">${b.category} · ${b.mode}</div>
         </div>
         <span class="pill ${st === "approved" ? "ok" : st === "rejected" ? "bad" : ""}">${st}</span>`;
