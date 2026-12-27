@@ -20,10 +20,13 @@ import base64
 import concurrent.futures
 import io
 import json
+import os
 import re
 import socket
 import subprocess
 import sys
+import threading
+import time
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -1134,6 +1137,158 @@ def get_lan_ips() -> List[str]:
     return ips
 
 
+def send_discord_webhook(webhook_url: str, title: str, description: str, color: int = 0x3B82F6, fields: Optional[List[dict]] = None) -> bool:
+    """Send a rich embed notification to a Discord webhook (custom User-Agent required by Cloudflare)."""
+    embed: Dict[str, Any] = {
+        "title": title,
+        "description": description,
+        "color": color,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+    if fields:
+        embed["fields"] = fields
+    payload = json.dumps({"username": "OpenGFX2 HD Hub", "embeds": [embed]}).encode("utf-8")
+    req = urllib.request.Request(
+        webhook_url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "OpenGFX2-HD-Hub/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            return 200 <= resp.status < 300
+    except Exception as exc:
+        print(f"[hub-notify] Discord webhook error: {exc}", flush=True)
+        return False
+
+
+def load_hub_notify_config(cli_webhook: str = "") -> dict:
+    cfg: dict = {
+        "discord_webhook": "",
+        "poll_seconds": 15.0,
+        "lan_host": "192.168.100.103",
+        "tailscale_host": "100.108.211.103",
+    }
+    cfg_path = ROOT / "ai_pipeline" / "tmp" / "hub_notify.json"
+    if cfg_path.is_file():
+        try:
+            loaded = json.loads(cfg_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                cfg.update(loaded)
+        except Exception:
+            pass
+    env_url = os.environ.get("OPENGFX2_DISCORD_WEBHOOK", "").strip()
+    if env_url:
+        cfg["discord_webhook"] = env_url
+    if cli_webhook:
+        cfg["discord_webhook"] = cli_webhook.strip()
+    return cfg
+
+
+def start_hub_notifier_thread(catalog: SpriteCatalog, own_port: int, cfg: dict, send_test: bool = False) -> Optional[threading.Thread]:
+    webhook = (cfg.get("discord_webhook") or "").strip()
+    if not webhook:
+        return None
+    poll_sec = max(5.0, float(cfg.get("poll_seconds", 15.0)))
+    lan_host = cfg.get("lan_host") or "192.168.100.103"
+    ts_host = cfg.get("tailscale_host") or "100.108.211.103"
+
+    def _format_links(port: int) -> str:
+        return (
+            f"[LAN :{port}](http://{lan_host}:{port}/) · "
+            f"[Tailscale :{port}](http://{ts_host}:{port}/) · "
+            f"[Hub](http://{lan_host}:{own_port}/hub)"
+        )
+
+    def _worker() -> None:
+        # Seed baseline state from current hub snapshot so restarting doesn't re-spam old batches
+        prev_pending: Dict[str, int] = {}
+        prev_blocks: Dict[str, int] = {}
+        try:
+            snap = build_hub_status(catalog, own_port)
+            active_lines = []
+            for w in snap.get("worktrees", []):
+                if w.get("is_main"):
+                    continue
+                live = w.get("live")
+                pend = int(live.get("changed_pending", 0)) if live else 0
+                tot = int(live.get("changed_blocks", 0)) if live else 0
+                prev_pending[w["name"]] = pend
+                prev_blocks[w["name"]] = tot
+                if live and pend > 0:
+                    active_lines.append(f"• **{w.get('label', w['name'])}** : **{pend}** bloc(s) à valider — {_format_links(live['port'])}")
+            if send_test:
+                desc = (
+                    "Le Hub surveille tes worktrees toutes les "
+                    f"{int(poll_sec)} s et te préviendra dès qu'un nouveau lot sera prêt.\n\n"
+                )
+                if active_lines:
+                    desc += "**En attente actuellement :**\n" + "\n".join(active_lines)
+                else:
+                    desc += "Aucun lot en attente pour le moment."
+                ok = send_discord_webhook(
+                    webhook,
+                    title="🟢 OpenGFX2 HD Hub — Notifications Discord activées",
+                    description=desc,
+                    color=0x22C55E,
+                )
+                print(f"[hub-notify] Startup test notification sent: ok={ok}", flush=True)
+        except Exception as exc:
+            print(f"[hub-notify] Baseline init warning: {exc}", flush=True)
+
+        while True:
+            time.sleep(poll_sec)
+            try:
+                snap = build_hub_status(catalog, own_port)
+                for w in snap.get("worktrees", []):
+                    if w.get("is_main"):
+                        continue
+                    name = w["name"]
+                    live = w.get("live")
+                    pend = int(live.get("changed_pending", 0)) if live else 0
+                    tot = int(live.get("changed_blocks", 0)) if live else 0
+                    old_pend = prev_pending.get(name, 0)
+                    old_tot = prev_blocks.get(name, 0)
+
+                    # Notify whenever new pending blocks appear (0 -> >0, or pending increases, or total blocks grew while pending > 0)
+                    should_notify = bool(live) and pend > 0 and (
+                        (old_pend == 0)
+                        or (pend > old_pend)
+                        or (tot > old_tot)
+                    )
+                    if should_notify and live:
+                        port = int(live["port"])
+                        ok_cnt = int(live.get("changed_approved", 0))
+                        bad_cnt = int(live.get("changed_rejected", 0))
+                        commit_str = w.get("last_commit") or "—"
+                        desc = (
+                            f"**{pend} bloc(s) à valider** sur `{w.get('branch', '?')}` "
+                            f"(total modifiés : {tot} · ✓ {ok_cnt} · ✕ {bad_cnt})\n"
+                            f"{_format_links(port)}\n"
+                            f"Dernier commit : `{commit_str}`"
+                        )
+                        sent = send_discord_webhook(
+                            webhook,
+                            title=f"🎨 Lot prêt à vérifier — {w.get('label', name)}",
+                            description=desc,
+                            color=0x3B82F6,
+                        )
+                        print(f"[hub-notify] Notified Discord for {name} (pending={pend}, port={port}, ok={sent})", flush=True)
+
+                    prev_pending[name] = pend
+                    prev_blocks[name] = tot
+            except Exception as exc:
+                print(f"[hub-notify] Poll error: {exc}", flush=True)
+
+    t = threading.Thread(target=_worker, name="hub-discord-notifier", daemon=True)
+    t.start()
+    print(f"[hub-notify] Discord watcher active (every {int(poll_sec)}s)", flush=True)
+    return t
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="OpenGFX2 Mobile HD Sprite Review Server")
     parser.add_argument("--host", default="0.0.0.0", help="Bind address (default: 0.0.0.0)")
@@ -1142,6 +1297,16 @@ def main() -> None:
         "--reviews-file",
         default="ai_pipeline/reviews.json",
         help="Path to persistent review JSON (default: ai_pipeline/reviews.json)",
+    )
+    parser.add_argument(
+        "--discord-webhook",
+        default="",
+        help="Optional Discord webhook URL for Hub pending-batch notifications (or set ai_pipeline/tmp/hub_notify.json)",
+    )
+    parser.add_argument(
+        "--notify-test",
+        action="store_true",
+        help="Send a startup summary notification to Discord on launch",
     )
     args = parser.parse_args()
 
@@ -1154,6 +1319,10 @@ def main() -> None:
         f"({changed_cnt} in modified branch files). Reviews: {reviews_path}",
         flush=True,
     )
+
+    if args.port == 8765 or args.discord_webhook or args.notify_test:
+        notify_cfg = load_hub_notify_config(args.discord_webhook)
+        start_hub_notifier_thread(catalog, args.port, notify_cfg, send_test=args.notify_test)
 
     server = ThreadingHTTPServer((args.host, args.port), make_handler(catalog, own_port=args.port))
     print(f"[review] Server listening on http://localhost:{args.port} (Hub: http://localhost:{args.port}/hub)", flush=True)
