@@ -68,9 +68,23 @@ replace tropical_spr2901(2901, "../graphics/vehicles/64/monolev_wagons_tropical_
 
 // rail engines
 replace tropical_spr3017(3017, "../graphics/vehicles/64/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 0, 1) } // CS 2400 (Diesel)
+#ez alternative_sprites(tropical_spr3017, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 0, 4) }
+#32 #ez alternative_sprites(tropical_spr3017, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_tropical_rm32bpp.png", "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 0, 4) }
 replace tropical_spr3025(3025, "../graphics/vehicles/64/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 1, 1) } // Centennial (Diesel)
+#ez alternative_sprites(tropical_spr3025, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 1, 4) }
+#32 #ez alternative_sprites(tropical_spr3025, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_tropical_rm32bpp.png", "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 1, 4) }
 replace tropical_spr3033(3033, "../graphics/vehicles/64/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 2, 1) } // CS 4000 (Diesel)
+#ez alternative_sprites(tropical_spr3033, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 2, 4) }
+#32 #ez alternative_sprites(tropical_spr3033, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_tropical_rm32bpp.png", "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 2, 4) }
 replace tropical_spr3049(3049, "../graphics/vehicles/64/rail_engines_tropical_8bpp.png") { template_vehicle_rail_4view(0, 4, 1) } // Kelling 3100 (Diesel)
+#ez alternative_sprites(tropical_spr3049, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_4view(0, 4, 4) }
+#32 #ez alternative_sprites(tropical_spr3049, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_tropical_rm32bpp.png", "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_4view(0, 4, 4) }
 replace tropical_spr3053(3053, "../graphics/vehicles/64/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 5, 1) } // Turner Turbo (Diesel)
+#ez alternative_sprites(tropical_spr3053, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 5, 4) }
+#32 #ez alternative_sprites(tropical_spr3053, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_tropical_rm32bpp.png", "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 5, 4) }
 replace tropical_spr3061(3061, "../graphics/vehicles/64/rail_engines_tropical_8bpp.png") { template_vehicle_rail_4view(0, 6, 1) } // MJS 1000 (Diesel)
+#ez alternative_sprites(tropical_spr3061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_4view(0, 6, 4) }
+#32 #ez alternative_sprites(tropical_spr3061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_tropical_rm32bpp.png", "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_4view(0, 6, 4) }
 replace tropical_spr3065(3065, "../graphics/vehicles/64/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 7, 1) } // MJS 250 (Diesel)
+#ez alternative_sprites(tropical_spr3065, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 7, 4) }
+#32 #ez alternative_sprites(tropical_spr3065, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_tropical_rm32bpp.png", "../graphics/vehicles/256/rail_engines_tropical_8bpp.png") { template_vehicle_rail_8view(0, 7, 4) }
