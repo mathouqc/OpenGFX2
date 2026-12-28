@@ -22,8 +22,20 @@ base_graphics spr837(837, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png"
 
 //841-884 rail, monorail and maglev engines
 base_graphics spr841(841, "../graphics/vehicles/64/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 1, 1) } // Ploddyphut Cho cho
+#ez alternative_sprites(spr841, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 1, 4) }
+#32 #ez alternative_sprites(spr841, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 1, 4) }
 base_graphics spr849(849, "../graphics/vehicles/64/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 2, 1) } // Mightymover Cho Cho
+#ez alternative_sprites(spr849, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 2, 4) }
+#32 #ez alternative_sprites(spr849, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 2, 4) }
 base_graphics spr857(857, "../graphics/vehicles/64/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 3, 1) } // Ploddyphut Diesel
+#ez alternative_sprites(spr857, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 3, 4) }
+#32 #ez alternative_sprites(spr857, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 3, 4) }
 base_graphics spr865(865, "../graphics/vehicles/64/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 4, 1) } // Powernaut Diesel
+#ez alternative_sprites(spr865, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 4, 4) }
+#32 #ez alternative_sprites(spr865, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 4, 4) }
 base_graphics spr873(873, "../graphics/vehicles/64/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 5, 1) } // Monorail Wizzowow Z99
+#ez alternative_sprites(spr873, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 5, 4) }
+#32 #ez alternative_sprites(spr873, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 5, 4) }
 base_graphics spr881(881, "../graphics/vehicles/64/rail_engines_toyland_8bpp.png") { template_vehicle_rail_4view(0, 6, 1) } // Maglev Wizzowow Rocketeer
+#ez alternative_sprites(spr881, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_4view(0, 6, 4) }
+#32 #ez alternative_sprites(spr881, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_engines_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_engines_toyland_8bpp.png") { template_vehicle_rail_4view(0, 6, 4) }
