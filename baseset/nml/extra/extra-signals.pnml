@@ -18,9 +18,17 @@ replacenew presignal_32(PRE_SIGNAL, "../graphics/signals/64/pre_light_base_8bpp.
 // template_signals_base_empty and/or commented out appear unused
 // British-style for default (and TRAFFIC_SIDE_LEFT)
 replacenew presignalsemaphorepbs_48(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/base_semaphore_leftside_8bpp.png", 48) { template_signals_base(1, 0) } //base/block
+#ez alternative_sprites(presignalsemaphorepbs_48, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/base_semaphore_leftside_8bpp.png") { template_signals_base(4, 0) }
+#32 #ez alternative_sprites(presignalsemaphorepbs_48, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/base_semaphore_leftside_bt32bpp.png") { template_signals_base(4, 0) }
 replacenew presignalsemaphorepbs_64(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/presignal_semaphore_leftside_entry_8bpp.png", 64) { template_signals_base(1, 0) } //pre-signal, entry
+#ez alternative_sprites(presignalsemaphorepbs_64, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/presignal_semaphore_leftside_entry_8bpp.png") { template_signals_base(4, 0) }
+#32 #ez alternative_sprites(presignalsemaphorepbs_64, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/presignal_semaphore_leftside_entry_bt32bpp.png") { template_signals_base(4, 0) }
 replacenew presignalsemaphorepbs_80(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/presignal_semaphore_leftside_exit_8bpp.png", 80) { template_signals_base(1, 0) } //pre-signal, exit
+#ez alternative_sprites(presignalsemaphorepbs_80, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/presignal_semaphore_leftside_exit_8bpp.png") { template_signals_base(4, 0) }
+#32 #ez alternative_sprites(presignalsemaphorepbs_80, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/presignal_semaphore_leftside_exit_bt32bpp.png") { template_signals_base(4, 0) }
 replacenew presignalsemaphorepbs_96(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/presignal_semaphore_leftside_combo_8bpp.png", 96) { template_signals_base(1, 0) } //pre-signal, combo
+#ez alternative_sprites(presignalsemaphorepbs_96, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/presignal_semaphore_leftside_combo_8bpp.png") { template_signals_base(4, 0) }
+#32 #ez alternative_sprites(presignalsemaphorepbs_96, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/presignal_semaphore_leftside_combo_bt32bpp.png") { template_signals_base(4, 0) }
 
 replacenew presignalsemaphorepbs_112(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/path_light_base_8bpp.png", 112) { template_signals_base(1, 0) } // PBS (two way)
 #32 alternative_sprites(presignalsemaphorepbs_112, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/signals/64/path_light_base_bt32bpp.png") { template_signals_base(1, 0) }
@@ -34,7 +42,11 @@ replacenew presignalsemaphorepbs_144(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/sign
 replacenew presignalsemaphorepbs_160(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/path_light_base_8bpp.png", 160) { template_signals_base_empty() } //unused
 
 replacenew presignalsemaphorepbs_176(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/pbs_semaphore_leftside_twoway_8bpp.png", 176) { template_signals_base(1, 0) } //PBS semaphore (two way)
+#ez alternative_sprites(presignalsemaphorepbs_176, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/pbs_semaphore_leftside_twoway_8bpp.png") { template_signals_base(4, 0) }
+#32 #ez alternative_sprites(presignalsemaphorepbs_176, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/pbs_semaphore_leftside_twoway_bt32bpp.png") { template_signals_base(4, 0) }
 replacenew presignalsemaphorepbs_192(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/pbs_semaphore_leftside_oneway_8bpp.png", 192) { template_signals_base(1, 0) } //PBS semaphore (one way)
+#ez alternative_sprites(presignalsemaphorepbs_192, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/pbs_semaphore_leftside_oneway_8bpp.png") { template_signals_base(4, 0) }
+#32 #ez alternative_sprites(presignalsemaphorepbs_192, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/pbs_semaphore_leftside_oneway_bt32bpp.png") { template_signals_base(4, 0) }
 replacenew presignalsemaphorepbs_208(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/pbs_semaphore_leftside_unused_8bpp.png", 208) { template_signals_base_empty() } //unused
 replacenew presignalsemaphorepbs_224(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/pbs_semaphore_leftside_unusedalt_8bpp.png", 224) { template_signals_base_empty() } //unused
 
@@ -44,11 +56,21 @@ if ((traffic_side == TRAFFIC_SIDE_RIGHT)) {
 	#ez alternative_sprites(presignalsemaphorepbs_48_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/base_semaphore_rightside_8bpp.png") { template_signals_base(4, 0) }
 	#32 #ez alternative_sprites(presignalsemaphorepbs_48_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/base_semaphore_rightside_bt32bpp.png") { template_signals_base(4, 0) }
 	replacenew presignalsemaphorepbs_64_rightside(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/presignal_semaphore_rightside_entry_8bpp.png", 64) { template_signals_base(1, 0) } //pre-signal, entry
+	#ez alternative_sprites(presignalsemaphorepbs_64_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/presignal_semaphore_rightside_entry_8bpp.png") { template_signals_base(4, 0) }
+	#32 #ez alternative_sprites(presignalsemaphorepbs_64_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/presignal_semaphore_rightside_entry_bt32bpp.png") { template_signals_base(4, 0) }
 	replacenew presignalsemaphorepbs_80_rightside(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/presignal_semaphore_rightside_exit_8bpp.png", 80) { template_signals_base(1, 0) } //pre-signal, exit
+	#ez alternative_sprites(presignalsemaphorepbs_80_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/presignal_semaphore_rightside_exit_8bpp.png") { template_signals_base(4, 0) }
+	#32 #ez alternative_sprites(presignalsemaphorepbs_80_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/presignal_semaphore_rightside_exit_bt32bpp.png") { template_signals_base(4, 0) }
 	replacenew presignalsemaphorepbs_96_rightside(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/presignal_semaphore_rightside_combo_8bpp.png", 96) { template_signals_base(1, 0) } //pre-signal, combo
+	#ez alternative_sprites(presignalsemaphorepbs_96_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/presignal_semaphore_rightside_combo_8bpp.png") { template_signals_base(4, 0) }
+	#32 #ez alternative_sprites(presignalsemaphorepbs_96_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/presignal_semaphore_rightside_combo_bt32bpp.png") { template_signals_base(4, 0) }
 
 	replacenew presignalsemaphorepbs_176_rightside(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/pbs_semaphore_rightside_twoway_8bpp.png", 176) { template_signals_base(1, 0) } //PBS semaphore (two way)
+	#ez alternative_sprites(presignalsemaphorepbs_176_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/pbs_semaphore_rightside_twoway_8bpp.png") { template_signals_base(4, 0) }
+	#32 #ez alternative_sprites(presignalsemaphorepbs_176_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/pbs_semaphore_rightside_twoway_bt32bpp.png") { template_signals_base(4, 0) }
 	replacenew presignalsemaphorepbs_192_rightside(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/pbs_semaphore_rightside_oneway_8bpp.png", 192) { template_signals_base(1, 0) } //PBS semaphore (oneway)
+	#ez alternative_sprites(presignalsemaphorepbs_192_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/pbs_semaphore_rightside_oneway_8bpp.png") { template_signals_base(4, 0) }
+	#32 #ez alternative_sprites(presignalsemaphorepbs_192_rightside, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/pbs_semaphore_rightside_oneway_bt32bpp.png") { template_signals_base(4, 0) }
 	//replacenew presignalsemaphorepbs_208_rightside(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/pbs_semaphore_rightside_unused_8bpp.png", 208) { template_signals_base_empty() } //unused
 	//replacenew presignalsemaphorepbs_224_rightside(PRE_SIGNAL_SEMAPHORE_PBS, "../graphics/signals/64/pbs_semaphore_rightside_unusedalt_8bpp.png", 224) { template_signals_base_empty() } //unused
 }
