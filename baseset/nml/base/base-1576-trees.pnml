@@ -109,6 +109,8 @@ template template_spr1947(z) {
 }
 base_graphics spr1947(1947, "../graphics/trees/64/toyland_trees_8bpp.png") { template_spr1947(1) }
 #32 alternative_sprites(spr1947, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/trees/64/toyland_trees_rm32bpp.png", "../graphics/trees/64/toyland_trees_8bpp.png") { template_spr1947(1) }
+#ez alternative_sprites(spr1947, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/trees/256/toyland_trees_8bpp.png") { template_spr1947(4) }
+#32 #ez alternative_sprites(spr1947, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/trees/256/toyland_trees_rm32bpp.png", "../graphics/trees/256/toyland_trees_8bpp.png") { template_spr1947(4) }
 
 //2010 tree cursor
 base_graphics spr2010( 2010, "../graphics/cursors/1/pygen/default_8bpp.png") {
