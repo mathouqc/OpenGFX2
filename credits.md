@@ -70,3 +70,12 @@ OpenGFX was created by the following people (in reverse alphabetical order):
 | AndersI           | Anders Isaksson       |
 | Ammler            | Marcel Gmür           |
 | 2006TTD           | Anthony Lam           |
+
+The following 4x sprites come from [SLOPenGFX 2 High Res](https://github.com/Siupahc/slopengfx2-high-res) by Siupahc
+(GPL v2 or later). They were made by an AI, Claude (Anthropic), directed and reviewed by Siupahc:
+
+| Sprites                                    | Changes made here                             |
+| ------------------------------------------ | --------------------------------------------- |
+| Left-side block and pre-signal semaphores  | None                                          |
+| Path (PBS) semaphores, both sides          | One-way sign plates centred, some widened     |
+| Toyland trees                              | Small colour changes to isolated pixels       |
