@@ -125,7 +125,12 @@ Full reproducible inventory in [`docs/hd-inventory.md`](hd-inventory.md) and [`d
   - `universal_bouy` (4) + `universal_bouyonly` (1) + `toyland_bouyonly` (1) -> **`Water, Coasts & Canals`: `100.00%` (`1,586 / 1,586`)**.
   - `airport_radar` (24) + `airport_windsock` (8) + vehicle smoke/steam/sparks/breakdown (21) + industry bubbles/smoke/sparks/sugar (40) -> **`Effects & Animations`: `100.00%` (`121 / 121`)**.
   - Current completion: **Core `66.41%` (`6,607 / 9,949`)**, **Core 2D world `70.51%` (`6,470 / 9,176`)**, **Full baseset `73.94%` (`12,390 / 16,757`)**.
-- **Active Parallel Worktrees**: Worktree B (`ai-wt-rail`, `:8767`, Rail 100%) · Worktree C (`ai-wt-road-gen2`, `:8768`, Road 100%) · Worktree D (`ai-wt-signals-trees`, `:8766`, Signals 100% + Trees 100%).
+- **Worktrees B, C and D Merged (+855 sprites) ✅ Completed (2026-12-27)**:
+  - Worktree D: signals (176) + Toyland trees (63) -> **Signals `100.00%`**, **Trees `100.00%`**. Left semaphores, PBS semaphores and Toyland trees are adapted from slopengfx2 (see `credits.md`).
+  - Worktree B: rail engines for all climates (B1-B5a, 256). Remaining: B5b (80 Toyland wagons).
+  - Worktree C: Gen 2 lorries for all climates + first Gen 3 batch (C1-C3a, 360). Remaining: C3b-C5b (392).
+  - Current completion: **Core `75.00%` (`7,462 / 9,949`)**, **Core 2D world `79.83%` (`7,325 / 9,176`)**, **Full baseset `81.64%` (`13,680 / 16,757`)**.
+- **Worktrees paused**: all committed work is on `ai-highdef`. The remaining batches are listed in [`worktree-batch-plan.md`](worktree-batch-plan.md).
 
 ### Phases 3 to 5 — Remaining Production (180 Unique Sheets Needing New 4x Art)
 - **Phase 2 — Vehicles**: Buses, gen-2/gen-3 lorries, remaining rail engines/wagons, aircraft, ships, Toyland vehicles.

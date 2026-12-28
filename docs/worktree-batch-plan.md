@@ -5,6 +5,16 @@ Each worktree owns strictly disjoint `.pnml` files and `graphics/*/256/*` sprite
 
 > **Combined target (A + B + C)**: **+1,254 core 32bpp 4x sprites** — completing **100% of all Vehicles** (Ships, Aircraft, Rail, Road), **100% of Water**, and **100% of Effects & Animations**, lifting Core HD completion from **64.74% -> 77.34%** (`7,695 / 9,949`) and Core 2D World from **68.70% -> 82.37%**.
 
+> **Status (2026-12-27)**: worktrees paused; everything committed is merged into `ai-highdef` (Core `75.00%`).
+>
+> | Worktree | Merged | Remaining |
+> |---|---|---|
+> | B (rail) | B1-B5a | B5b (80 sprites); wave 1 started, drafts in that worktree's `ai_pipeline/tmp/rail_lot_b/` |
+> | C (road) | C1-C3a | C3b, C3c, C4a-b, C5a-b (392 sprites); C3b drafts in that worktree's `ai_pipeline/tmp/road_lorries_gen3/` |
+> | D (signals, trees) | D1-D3 | None |
+>
+> The drafts are git-ignored: do not delete the worktree folders before recovering them.
+
 ---
 
 ## Global Worktree Isolation Rules
