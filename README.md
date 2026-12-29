@@ -8,7 +8,7 @@ This is an unofficial fork of [OpenGFX2](https://github.com/OpenTTD/OpenGFX2). I
 **It is not meant to replace the original project.** The official 4x sprites are excellent, but many are still missing, and the 1x sprites shown in their place clash with them when you zoom in. This fork only fills those gaps until the official sprites are made. Please keep supporting the artists and contributors of [OpenGFX2](https://github.com/OpenTTD/OpenGFX2): the real work is theirs.
 
 - **What is different:** about 75% of the core sprites now have a 32-bit 4x version, including most vehicles. See the [inventory](docs/hd-inventory.md) and the [roadmap](docs/roadmap-ai-highdef.md).
-- **How the sprites are made:** AI tools generate them from the original 1x sprites, then a person reviews them. That review is still in progress. The [pipeline](docs/ai-pipeline.md) is documented.
+- **How the sprites are made:** AI tools generate them from the original 1x sprites, then a person reviews them one block at a time. The [pipeline](docs/ai-pipeline.md) is documented.
 - **Other sources:** some sprites and tools come from [SLOPenGFX 2 High Res](https://github.com/Siupahc/slopengfx2-high-res), a project with the same goal. See the [credits](credits.md).
 - **Download:** there is no release of this fork yet, so you need to [build it yourself](docs/building-opengfx2.md).
 - **Bugs:** please do not report problems with the AI sprites to the OpenGFX2 team. Report them [on this fork](https://github.com/mathouqc/OpenGFX2/issues).
