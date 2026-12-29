@@ -1,6 +1,22 @@
 # OpenGFX2
 # ![opengfx2_titletext](https://github.com/OpenTTD/OpenGFX2/assets/2762690/1adabdf4-baf8-48b2-ae35-279c3d808d0e)
 
+## About this fork
+
+This is an unofficial fork of [OpenGFX2](https://github.com/OpenTTD/OpenGFX2). Its goal is to complete the missing 4x zoom sprites of the High Def set using AI.
+
+**It is not meant to replace the original project.** The official 4x sprites are excellent, but many are still missing, and the 1x sprites shown in their place clash with them when you zoom in. This fork only fills those gaps until the official sprites are made. Please keep supporting the artists and contributors of [OpenGFX2](https://github.com/OpenTTD/OpenGFX2): the real work is theirs.
+
+- **What is different:** about 75% of the core sprites now have a 32-bit 4x version, including most vehicles. See the [inventory](docs/hd-inventory.md) and the [roadmap](docs/roadmap-ai-highdef.md).
+- **How the sprites are made:** AI tools generate them from the original 1x sprites, then a person reviews them. That review is still in progress. The [pipeline](docs/ai-pipeline.md) is documented.
+- **Other sources:** some sprites and tools come from [SLOPenGFX 2 High Res](https://github.com/Siupahc/slopengfx2-high-res), a project with the same goal. See the [credits](credits.md).
+- **Download:** there is no release of this fork yet, so you need to [build it yourself](docs/building-opengfx2.md).
+- **Bugs:** please do not report problems with the AI sprites to the OpenGFX2 team. Report them [on this fork](https://github.com/mathouqc/OpenGFX2/issues).
+
+The rest of this page is the original OpenGFX2 README.
+
+## About OpenGFX2
+
 "OpenGFX2" graphics base set for [OpenTTD](https://github.com/OpenTTD/OpenTTD). It is drawn in a classic 8-bit pixel art style and tries to capture the feel of the original Transport Tycoon graphics by using similar colour schemes, building and object designs, etc. There are two variants:
 * `OpenGFX2 Classic`: An original graphics-style base set, 8-bit at 1x zoom (64 px wide tiles).
 * `OpenGFX2 High Def`: An enhanced base set, using 32-bit images for smoother shading at 4x zoom (256 px wide tiles) for more detail when zooming in.
