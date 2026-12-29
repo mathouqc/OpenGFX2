@@ -91,7 +91,31 @@ Checks:
    ```powershell
    .venv\Scripts\python.exe -X utf8 ai_pipeline/check_frames.py
    ```
-4. Inspect the resulting `baseset/OpenGFX2_HighDef-*.tar` directly inside OpenTTD at 1x, 2x, and 4x zoom.
+4. Look at the sprites in a real game (next section).
+
+### 7. In-Game Screenshots (`ingame/shots.py`)
+Offsets, seams between vehicle parts and wrong company colours only show in the game. The script builds a scene, plays a few
+months without a screen and takes 4x pictures in a hidden window. A person still has to look at them.
+
+```powershell
+.venv\Scripts\python.exe -X utf8 ai_pipeline/ingame/shots.py --list
+.venv\Scripts\python.exe -X utf8 ai_pipeline/ingame/shots.py buses lorries-second --colour 4
+.venv\Scripts\python.exe -X utf8 ai_pipeline/ingame/shots.py trains --reference baseset/OLDER_BUILD.tar   # both, one above the other
+```
+
+Pictures go to `ai_pipeline/tmp/ingame/<time>/`.
+
+The script needs its own OpenTTD, compiled once in the git-ignored
+`ai_pipeline/tmp/openttd/` (Visual Studio with C++, CMake and vcpkg; about 15 minutes):
+
+```powershell
+cd ai_pipeline/tmp; mkdir openttd; cd openttd
+git clone --depth 1 --branch 16.0 https://github.com/OpenTTD/OpenTTD.git source
+cmake -S source -B build -G "Visual Studio 18 2026" -A x64 -DVCPKG_TARGET_TRIPLET=x64-windows-static `
+  -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake
+cmake --build build --config RelWithDebInfo --target openttd --parallel 12
+cmake --install build --config RelWithDebInfo --prefix install
+```
 
 ---
 
