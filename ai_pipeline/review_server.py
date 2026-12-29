@@ -321,7 +321,7 @@ def build_palette_and_recolours() -> dict:
 # ---------------------------------------------------------------------------
 
 def get_changed_hd_blocks() -> tuple[set[tuple[str, str]], set[str]]:
-    """Return (changed_block_keys, changed_files) from working tree diff (or main...HEAD if clean).
+    """Return (changed_block_keys, changed_files) from working tree diff (or since the official version if clean).
 
     changed_block_keys contains (rel_pnml, block_id) pairs for every newly added or modified
     `#32 #ez alternative_sprites(<block_id>, ...)` line so Phase 0 / PR review only surfaces
@@ -378,7 +378,12 @@ def get_changed_hd_blocks() -> tuple[set[tuple[str, str]], set[str]]:
     wt_blocks, wt_files = parse_diff(["diff", "-U0", "--", "baseset/nml"])
     if wt_blocks or wt_files:
         return wt_blocks, wt_files
-    return parse_diff(["diff", "-U0", "main...HEAD", "--", "baseset/nml"])
+    # `main` of the fork holds our sprites too, so compare with the official repository (remote `upstream`).
+    for official in ("upstream/main", "main"):
+        blocks, files = parse_diff(["diff", "-U0", f"{official}...HEAD", "--", "baseset/nml"])
+        if blocks or files:
+            break
+    return blocks, files
 
 
 def measure_colour_gap(old_rgb: np.ndarray, old_opaque: np.ndarray, new_rgb: np.ndarray, new_opaque: np.ndarray) -> dict:
