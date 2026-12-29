@@ -87,7 +87,11 @@ Checks:
    .venv\Scripts\python.exe -X utf8 ai_pipeline/build.py --target highdef
    .venv\Scripts\python.exe -X utf8 ai_pipeline/inventory_hd.py
    ```
-3. Inspect the resulting `baseset/OpenGFX2_HighDef-*.tar` directly inside OpenTTD at 1x, 2x, and 4x zoom.
+3. Check that no sprite cell takes in the white frame of its sheet (white lines in the game); exits with 1 if one does:
+   ```powershell
+   .venv\Scripts\python.exe -X utf8 ai_pipeline/check_frames.py
+   ```
+4. Inspect the resulting `baseset/OpenGFX2_HighDef-*.tar` directly inside OpenTTD at 1x, 2x, and 4x zoom.
 
 ---
 

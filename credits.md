@@ -79,3 +79,5 @@ The following 4x sprites come from [SLOPenGFX 2 High Res](https://github.com/Siu
 | Left-side block and pre-signal semaphores  | None                                          |
 | Path (PBS) semaphores, both sides          | One-way sign plates centred, some widened     |
 | Toyland trees                              | Small colour changes to isolated pixels       |
+
+`ai_pipeline/check_frames.py` is adapted from the same project.
