@@ -387,6 +387,15 @@ def get_changed_hd_blocks() -> tuple[set[tuple[str, str]], set[str]]:
     return blocks, files
 
 
+def write_json(path: Path, data: Any) -> None:
+    """Replace a file in one step: if anything fails, the old one stays whole."""
+    content = json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    draft = path.with_name(path.name + ".new")
+    draft.write_bytes(content)
+    os.replace(draft, path)
+
+
 def measure_colour_gap(old_rgb: np.ndarray, old_opaque: np.ndarray, new_rgb: np.ndarray, new_opaque: np.ndarray) -> dict:
     """Shrink a 4x sprite to 1x and compare its colours with the 1x sprite, on the pixels that both have.
 
@@ -418,6 +427,7 @@ class SpriteCatalog:
         self.measures: Dict[str, dict] = {}
         self.measures_done = False
         self.measuring = threading.Lock()
+        self.saving = threading.Lock()
         self.index_all()
 
     def _load_reviews(self) -> Dict[str, dict]:
@@ -428,9 +438,16 @@ class SpriteCatalog:
                 return {}
         return {}
 
-    def save_reviews(self) -> None:
-        self.reviews_path.parent.mkdir(parents=True, exist_ok=True)
-        self.reviews_path.write_text(json.dumps(self.reviews, indent=2, ensure_ascii=False), encoding="utf-8")
+    def set_review(self, uid: str, review: Optional[dict]) -> None:
+        """Store or remove the review of a block; memory changes only once the file is written."""
+        with self.saving:
+            reviews = dict(self.reviews)
+            if review is None:
+                reviews.pop(uid, None)
+            else:
+                reviews[uid] = review
+            write_json(self.reviews_path, reviews)
+            self.reviews = reviews
 
     def _open_image_cached(self, rel_from_root: str) -> Optional[Image.Image]:
         p = ROOT / rel_from_root
@@ -1275,6 +1292,7 @@ def checked_review(body: Any, catalog: SpriteCatalog) -> Tuple[str, dict]:
         raise ValueError("Unknown tag")
     if not isinstance(note, str) or len(note) > MAX_NOTE_LENGTH:
         raise ValueError(f"The note must be a text of at most {MAX_NOTE_LENGTH} characters")
+    note.encode("utf-8")  # half of a surrogate pair cannot be saved: UnicodeEncodeError is a ValueError
     if sprite_index is not None and type(sprite_index) is not int:
         raise ValueError("The sprite must be a number")
     return body["uid"], {"status": status, "tags": tags, "note": note, "sprite_idx": sprite_index}
@@ -1411,7 +1429,6 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                             "updated_at": rev.get("updated_at"),
                         })
                     sig_path = ROOT / "ai_pipeline" / "tmp" / "review_signal.json"
-                    sig_path.parent.mkdir(parents=True, exist_ok=True)
                     payload = {
                         "submitted_at": datetime.now(timezone.utc).isoformat(),
                         "root": str(ROOT).replace("\\", "/"),
@@ -1422,7 +1439,7 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                         "pending": sum(1 for b in blocks_payload if b["status"] not in ("approved", "rejected")),
                         "blocks": blocks_payload,
                     }
-                    sig_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+                    write_json(sig_path, payload)
                     self._send_json({"ok": True, "signal": payload})
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, status=500)
@@ -1436,10 +1453,9 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                     raise ValueError("Empty or too large request")
                 uid, review = checked_review(json.loads(self.rfile.read(length).decode("utf-8")), catalog)
                 if review["status"] == "pending" and not review["note"] and not review["tags"]:
-                    catalog.reviews.pop(uid, None)
+                    catalog.set_review(uid, None)
                 else:
-                    catalog.reviews[uid] = {**review, "updated_at": datetime.now(timezone.utc).isoformat()}
-                catalog.save_reviews()
+                    catalog.set_review(uid, {**review, "updated_at": datetime.now(timezone.utc).isoformat()})
                 self._send_json({"ok": True, "review": catalog.reviews.get(uid, {})})
             except Exception as exc:
                 self._send_json({"error": str(exc)}, status=400)
