@@ -1,5 +1,7 @@
 # Parallel Worktree Batch Plan — OpenGFX2 High Def (`ai-highdef`)
 
+> The worktrees named below were removed on 2026-12-29; their finished batches are in `ai-highdef`. See `AGENTS.md`, section 5B.
+
 Zero-overlap production queues for the **3 parallel Git worktrees** cut from `ai-highdef`.
 Each worktree owns strictly disjoint `.pnml` files and `graphics/*/256/*` spritesheets so all three can run simultaneously and merge cleanly into `ai-highdef` with **zero Git conflicts**.
 
