@@ -1,1204 +1,699 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-<title>OpenGFX2 HD Sprite Review</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite review</title>
+<link rel="stylesheet" href="/review.css">
 <style>
-  :root {
-    --bg: #0f1419;
-    --panel: #18202a;
-    --panel2: #202a37;
-    --border: #2c394b;
-    --text: #e8eef5;
-    --muted: #8ea0b5;
-    --accent: #3b9eff;
-    --ok: #22c55e;
-    --bad: #ef4444;
-    --warn: #f59e0b;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 14px;
-    overscroll-behavior: none;
-  }
-  button, select, input, textarea {
-    font: inherit; color: inherit;
-    background: var(--panel2); border: 1px solid var(--border);
-    border-radius: 8px; padding: 7px 10px;
-  }
-  button { cursor: pointer; font-weight: 600; transition: transform .05s, background .15s; }
-  button:active { transform: scale(0.97); }
-  button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  button.ok { background: #14532d; border-color: var(--ok); color: #dcfce7; }
-  button.ok.active { background: var(--ok); color: #052e16; }
-  button.bad { background: #450a0a; border-color: var(--bad); color: #fee2e2; }
-  button.bad.active { background: var(--bad); color: #fff; }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 288px minmax(0, 1fr) 272px; }
 
-  .app {
-    display: flex; flex-direction: column;
-    min-height: 100dvh; max-width: 960px; margin: 0 auto;
-    padding-bottom: 78px;
-  }
+  #blockPanel { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+  .filters .wide { grid-column: 1 / -1; }
+  #blockList { flex: 1; overflow-y: auto; padding-bottom: 12px; }
+  #blockList h2 { position: sticky; top: 0; z-index: 1; padding: 12px 16px 4px; background: var(--page); color: var(--muted); font-weight: 400; }
+  .block { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 5px 16px; border: 0; border-radius: 0; text-align: left; background: none; }
+  .block span { overflow: hidden; text-overflow: ellipsis; }
+  .block[aria-current=true] { background: var(--soft); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--muted); }
+  .dot.approved { background: var(--approved); border-color: var(--approved); }
+  .dot.rejected { background: var(--rejected); border-color: var(--rejected); }
+  .dot.fixed { background: var(--fixed); border-color: var(--fixed); }
 
-  /* Header */
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(15,20,25,.95); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    padding: 8px 10px;
-  }
-  .top-row {
-    display: flex; align-items: center; gap: 6px; justify-content: space-between;
-  }
-  .title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
-  .pill {
-    font-size: 11px; padding: 2px 7px; border-radius: 999px;
-    background: var(--panel2); border: 1px solid var(--border); color: var(--muted);
-    white-space: nowrap;
-  }
-  .pill.rm { border-color: #38bdf8; color: #7dd3fc; }
-  .pill.bt { border-color: #a78bfa; color: #ddd6fe; }
-  .pill.ok { border-color: var(--ok); color: #86efac; }
-  .pill.bad { border-color: var(--bad); color: #fca5a5; }
-  .pill.warn { border-color: var(--warn); color: #fde68a; }
+  #work { display: flex; flex-direction: column; min-height: 0; }
+  .heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+  .heading button { flex: none; }
+  .heading h1::first-letter { text-transform: uppercase; }
+  .tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 0 16px 12px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+  .swatch { width: 22px; height: 22px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid light-dark(#0003, #fff3); }
+  .swatch[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
+  #stage { flex: 1; min-height: 200px; display: flex; overflow: hidden; background: var(--ground, #4a7828); user-select: none; -webkit-user-select: none; }
+  #stage figure { flex: 1; margin: 0; position: relative; display: flex; overflow: auto; }
+  #stage figure + figure { border-left: 1px solid #0004; }
+  #stage canvas { display: block; flex: none; margin: auto; image-rendering: pixelated; }
+  #stage figcaption { position: absolute; left: 0; top: 0; padding: 3px 9px; background: #000a; color: #fff; font-size: 13px; z-index: 2; }
+  .curtain { position: relative; margin: auto; flex: none; touch-action: none; cursor: ew-resize; }
+  .curtain canvas { position: absolute; inset: 0; }
+  .curtain i { position: absolute; top: -12px; bottom: -12px; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px #0006; }
+  .stepper { display: flex; align-items: center; gap: 8px; padding: 10px 16px; }
+  .stepper input { flex: 1; }
+  #spriteLabel { min-width: 58px; text-align: right; }
+  .actions { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); }
+  .actions .verdict { margin-left: auto; min-width: 128px; }
+  .actions .verdict + .verdict { margin-left: 0; }
 
-  .filter-row {
-    display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap;
-  }
-  .filter-row select { flex: 1; min-width: 110px; font-size: 12px; padding: 5px 7px; }
-  .progress-bar {
-    height: 4px; background: var(--panel2); border-radius: 2px; overflow: hidden; margin-top: 6px;
-    display: flex;
-  }
-  .progress-ok { background: var(--ok); height: 100%; }
-  .progress-bad { background: var(--bad); height: 100%; }
+  #inspector { border-left: 1px solid var(--line); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 22px; }
+  #inspector section { display: grid; gap: 10px; }
+  #inspector label:not(.check) { display: grid; gap: 4px; color: var(--muted); }
+  #inspector select { color: var(--ink); }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+  dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 14px; }
+  dt { color: var(--muted); }
+  dd { text-align: right; overflow-wrap: anywhere; }
+  .path { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 
-  /* Block Info Bar */
-  .meta-bar {
-    padding: 8px 10px; background: var(--panel); border-bottom: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 4px;
-  }
-  .meta-main { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-  .block-name { font-weight: 700; font-size: 14px; word-break: break-all; }
-  .block-sub { font-size: 11px; color: var(--muted); word-break: break-all; }
-  .warn-banner {
-    background: rgba(245,158,11,.15); border: 1px solid var(--warn); color: #fde68a;
-    border-radius: 8px; padding: 6px 8px; font-size: 12px; margin-top: 4px;
-  }
+  dialog { width: min(480px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); color: var(--ink); }
+  dialog::backdrop { background: #0007; }
+  dialog form { display: grid; gap: 16px; }
+  .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .dialogActions { display: flex; justify-content: flex-end; gap: 8px; }
+  .onlySmall { display: none; }
 
-  /* Viewport */
-  .stage-wrap {
-    padding: 10px;
-    display: flex; flex-direction: column; gap: 8px;
+  @media (max-width: 1099px) and (min-width: 900px) { main { grid-template-columns: 240px minmax(0, 1fr) 232px; } }
+  @media (max-width: 899px) {
+    html, body { height: auto; }
+    body { display: block; overflow: auto; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    main { display: block; }
+    .onlySmall { display: inline-flex; align-items: center; }
+    #blockPanel { display: none; position: fixed; inset: 0; z-index: 10; background: var(--page); border: 0; }
+    #blockPanel.open { display: flex; }
+    .block { min-height: 44px; }
+    #stage { height: 44dvh; flex: none; }
+    .tools .segmented { flex: 1 0 100%; }
+    .tools .segmented button { flex: 1; padding: 0 6px; }
+    .swatch { width: 28px; height: 28px; }
+    #inspector { border: 0; border-top: 1px solid var(--line); }
+    .check { min-height: 40px; }
+    .actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--page); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .actions .verdict { flex: 1; min-width: 0; margin: 0; }
+    .actions .step { width: 46px; padding: 0; }
+    #counts { display: none; }
+    #statusRow { display: block; padding: 10px 16px 0; }
   }
-  .mode-tabs {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-  }
-  .mode-tabs button { padding: 6px; font-size: 12px; }
-
-  .stage {
-    position: relative;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    min-height: 250px;
-    display: flex; align-items: center; justify-content: center;
-    touch-action: pan-y;
-    user-select: none;
-  }
-  .bg-grass { background: #4a7828; }
-  .bg-snow { background: #d8e4ec; }
-  .bg-desert { background: #c9a76a; }
-  .bg-water { background: #265080; }
-  .bg-dark { background: #141920; }
-  .bg-blue { background: #0000ff; }
-  .bg-checker {
-    background-image:
-      linear-gradient(45deg, #2a3340 25%, transparent 25%),
-      linear-gradient(-45deg, #2a3340 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #2a3340 75%),
-      linear-gradient(-45deg, transparent 75%, #2a3340 75%);
-    background-size: 16px 16px;
-    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-    background-color: #1c242e;
-  }
-
-  .sbs-grid {
-    display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 2px;
-    background: rgba(0,0,0,.3);
-  }
-  .sbs-cell {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 26px 6px 10px; position: relative; min-height: 240px;
-  }
-  .cell-label {
-    position: absolute; top: 6px; left: 6px;
-    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
-    background: rgba(0,0,0,.62); color: #fff;
-  }
-  canvas.sprite-cv {
-    image-rendering: pixelated;
-    max-width: 100%;
-    display: block;
-  }
-
-  /* Swipe slider */
-  .swipe-box {
-    position: relative;
-    display: inline-block;
-    margin: 24px 8px 12px;
-    touch-action: none;
-  }
-  .swipe-top {
-    position: absolute; top: 0; left: 0; bottom: 0; overflow: hidden;
-    border-right: 2px solid #fff;
-    box-shadow: 2px 0 8px rgba(0,0,0,.5);
-  }
-  .swipe-handle {
-    position: absolute; top: 50%; transform: translate(-50%, -50%);
-    width: 30px; height: 30px; border-radius: 50%;
-    background: #fff; color: #111; font-weight: 900; font-size: 13px;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,.6); pointer-events: none;
-  }
-  .swipe-hint {
-    position: absolute; bottom: 6px; right: 8px;
-    font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 2px 7px; border-radius: 6px;
-  }
-
-  /* Sprite index / animation stepper */
-  .stepper {
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    background: var(--panel); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
-  }
-  .stepper input[type="range"] { flex: 1; padding: 0; min-width: 90px; }
-
-  /* Controls Accordion / Cards */
-  .card {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px; margin: 0 10px 8px;
-  }
-  .card-title {
-    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
-    color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
-  }
-  .ctrl-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-  }
-  .ctrl-field { display: flex; flex-direction: column; gap: 4px; }
-  .ctrl-field label { font-size: 11px; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    font-size: 12px; padding: 5px 9px; border-radius: 999px;
-    background: var(--panel2); border: 1px solid var(--border);
-  }
-  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .chip.bad.active { background: var(--bad); border-color: var(--bad); color: #fff; }
-
-  .swatch-row { display: flex; gap: 5px; flex-wrap: wrap; }
-  .swatch {
-    width: 24px; height: 24px; border-radius: 6px; border: 2px solid transparent; padding: 0;
-  }
-  .swatch.active { border-color: #fff; transform: scale(1.1); }
-
-  /* Sticky Bottom Action Bar (Thumb zone!) */
-  .bottom-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-    background: rgba(15,20,25,.97); backdrop-filter: blur(8px);
-    border-top: 1px solid var(--border);
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-  }
-  .bottom-inner {
-    max-width: 960px; margin: 0 auto;
-    display: grid; grid-template-columns: 46px 1fr 1fr 46px; gap: 8px;
-  }
-  .bottom-inner button { padding: 11px 6px; font-size: 14px; }
-
-  /* Reject Sheet Modal */
-  .modal-backdrop {
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(0,0,0,.7); display: none; align-items: flex-end; justify-content: center;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--panel); border-top: 1px solid var(--border);
-    border-radius: 16px 16px 0 0; width: 100%; max-width: 640px;
-    padding: 14px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .modal textarea { width: 100%; min-height: 70px; resize: vertical; }
-  .modal-actions { display: flex; gap: 8px; }
-  .modal-actions button { flex: 1; padding: 10px; }
-
-  /* Block Picker Drawer */
-  .drawer-list {
-    max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;
-  }
-  .drawer-item {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 8px 10px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--border);
-    text-align: left;
-  }
-  .drawer-item.current { border-color: var(--accent); }
 </style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="top-row">
-      <div class="title">
-        <span>OpenGFX2 HD QA</span>
-        <span id="counterPill" class="pill">0 / 0</span>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button id="btnSubmitReview" class="ok" style="font-size:12px;padding:5px 8px;" title="Notifier l'agent que ta revue est terminée">📤 Envoyer</button>
-        <button id="btnHub" style="font-size:12px;padding:5px 8px;" title="Hub multi-worktrees">Hub</button>
-        <button id="btnList" style="font-size:12px;padding:5px 8px;">Liste</button>
-        <button id="btnReload" style="font-size:12px;padding:5px 8px;" title="Recharger depuis le disque">↻</button>
-      </div>
-    </div>
-    <div class="filter-row">
-      <select id="selScope">
-        <option value="changed">Modifiés (branche / Phase 0)</option>
-        <option value="core">Tous HD cœur</option>
-        <option value="all">Tous HD (+ variantes param)</option>
-      </select>
-      <select id="selCat"><option value="">Toutes catégories</option></select>
-      <select id="selStatus">
-        <option value="">Tous statuts</option>
-        <option value="pending">À valider</option>
-        <option value="rereview">🔄 Corrigés à revérifier</option>
-        <option value="approved">Validés</option>
-        <option value="rejected">Rejetés</option>
-      </select>
-    </div>
-    <div class="progress-bar">
-      <div id="progOk" class="progress-ok" style="width:0%"></div>
-      <div id="progBad" class="progress-bad" style="width:0%"></div>
-    </div>
-  </header>
-
-  <div class="meta-bar">
-    <div class="meta-main">
-      <span id="blockTitle" class="block-name">Chargement…</span>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        <span id="modePill" class="pill">—</span>
-        <span id="statusPill" class="pill">À valider</span>
-      </div>
-    </div>
-    <div id="blockDesc" style="font-size:13px;font-weight:600;color:#93c5fd;display:none;"></div>
-    <div id="blockSub" class="block-sub"></div>
-    <div id="diagPills" class="chips" style="margin-top:2px;"></div>
-    <div id="warnBox" class="warn-banner" style="display:none;"></div>
+<header class="topbar">
+  <nav>
+    <a href="/" aria-current="page">Sprites</a>
+    <a href="/ingame">In game</a>
+    <a class="hubLink" href="/hub">Worktrees</a>
+  </nav>
+  <div class="right">
+    <span id="counts" class="muted"></span>
+    <button id="submitReview" title="Tell the agent that the review is finished">Submit</button>
   </div>
+</header>
 
-  <div class="stage-wrap">
-    <div class="mode-tabs">
-      <button id="tabSbs" class="active">Côte à côte</button>
-      <button id="tabSwipe">Rideau ⇔</button>
-      <button id="tabBlink">Bascule 1x/4x</button>
+<main>
+  <aside id="blockPanel" aria-label="Blocks">
+    <div class="filters">
+      <input id="search" class="wide" type="search" placeholder="Search" aria-label="Search blocks">
+      <select id="scope" class="wide" aria-label="Scope">
+        <option value="changed">Changed in this branch</option>
+        <option value="core">All HD blocks</option>
+        <option value="all">All, with variants</option>
+      </select>
+      <select id="category" aria-label="Category"><option value="">Categories</option></select>
+      <select id="status" aria-label="Status">
+        <option value="">All statuses</option>
+        <option value="pending">To review</option>
+        <option value="rereview">Fixed, to recheck</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+      </select>
+      <select id="order" class="wide" aria-label="Order">
+        <option value="">Catalogue order</option>
+        <option value="colour">Largest colour gap</option>
+        <option value="silhouette">Least faithful silhouette</option>
+      </select>
+      <button id="closeList" class="wide onlySmall" style="justify-content:center">Close list</button>
     </div>
+    <div id="blockList"></div>
+  </aside>
 
-    <div id="stage" class="stage bg-grass"></div>
-
+  <section id="work">
+    <div id="statusRow" class="onlySmall"></div>
+    <div class="heading">
+      <div>
+        <h1 id="title">Loading</h1>
+        <p id="subtitle" class="muted"></p>
+      </div>
+      <button id="openList" class="onlySmall">List</button>
+    </div>
+    <div class="tools">
+      <div class="segmented" id="modes">
+        <button data-mode="side" aria-pressed="true">Side by side</button>
+        <button data-mode="curtain" aria-pressed="false">Curtain</button>
+        <button data-mode="toggle" aria-pressed="false">Toggle</button>
+      </div>
+      <div id="grounds" class="swatches" role="group" aria-label="Background"></div>
+    </div>
+    <div id="stage"></div>
     <div class="stepper">
-      <button id="btnSprPrev" style="padding:5px 10px;">◀</button>
-      <input id="sprSlider" type="range" min="0" max="0" value="0" />
-      <button id="btnSprNext" style="padding:5px 10px;">▶</button>
-      <span id="sprLabel" class="pill">1 / 1</span>
-      <button id="btnPlayFrames" style="font-size:12px;padding:5px 9px;">▶ Défiler</button>
+      <button id="play" style="width:86px">Play</button>
+      <input id="spriteSlider" type="range" min="0" max="0" value="0" aria-label="Sprite">
+      <span id="spriteLabel" class="muted"></span>
     </div>
-  </div>
+    <div class="actions">
+      <button id="previousBlock" class="step" title="Previous block (↑)" aria-label="Previous block">←</button>
+      <button id="nextBlock" class="step" title="Next block (↓)" aria-label="Next block">→</button>
+      <button id="reject" class="verdict" title="R">Reject</button>
+      <button id="approve" class="verdict primary" title="A">Approve</button>
+    </div>
+  </section>
 
-  <!-- Recolouring & Animation Controls -->
-  <div class="card">
-    <div class="card-title">
-      <span>Recoloration &amp; Animation OpenTTD</span>
-      <button id="btnResetRecol" style="font-size:11px;padding:3px 7px;">Reset</button>
-    </div>
-    <div class="ctrl-grid">
-      <div class="ctrl-field">
-        <label>1CC (Couleur compagnie 1)</label>
-        <select id="sel1cc"></select>
-      </div>
-      <div class="ctrl-field">
-        <label>2CC (Couleur compagnie 2)</label>
-        <select id="sel2cc"></select>
-      </div>
-      <div class="ctrl-field">
-        <label>Structure / Pont / Sélecteur</label>
-        <select id="selStruct"></select>
-      </div>
-      <div class="ctrl-field">
-        <label>Zoom affichage</label>
-        <select id="selZoom">
-          <option value="auto" selected>Auto (écran)</option>
-          <option value="1">1× (natif 4x)</option>
-          <option value="2">2×</option>
-          <option value="3">3×</option>
-          <option value="4">4×</option>
+  <aside id="inspector" aria-label="Details and settings">
+    <section id="warnings" class="fixed" hidden></section>
+    <section id="noteSection" hidden><h2>Last note</h2><p id="note"></p></section>
+    <section>
+      <dl id="facts"></dl>
+      <p id="paths" class="path"></p>
+    </section>
+    <section>
+      <h2>Company colour</h2>
+      <div id="firstColour" class="swatches" role="group" aria-label="First colour"></div>
+      <label>Second colour <select id="secondColour"></select></label>
+      <label>Structures <select id="structure"></select></label>
+    </section>
+    <section>
+      <h2>Display</h2>
+      <label>Zoom
+        <select id="zoom">
+          <option value="auto">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
         </select>
-      </div>
+      </label>
+      <label class="check"><input id="animatePalette" type="checkbox" checked> Animate palette</label>
+    </section>
+    <section id="highlights">
+      <h2>Highlight</h2>
+      <label class="check"><input type="checkbox" value="first"> First colour</label>
+      <label class="check"><input type="checkbox" value="second"> Second colour</label>
+      <label class="check"><input type="checkbox" value="animated"> Animated pixels</label>
+      <label class="check"><input type="checkbox" value="structure"> Structures</label>
+    </section>
+    <button id="reload">Reload files</button>
+  </aside>
+</main>
+
+<dialog id="rejectDialog">
+  <form method="dialog">
+    <h1>Reject this block</h1>
+    <div id="reasons" class="reasons"></div>
+    <textarea id="rejectNote" rows="4" placeholder="What is wrong (optional)" aria-label="Note"></textarea>
+    <div class="dialogActions">
+      <button value="cancel">Cancel</button>
+      <button id="confirmReject" type="button" class="primary">Reject</button>
     </div>
-
-    <div class="chips" style="margin-top:10px;">
-      <button id="btnPalAnim" class="chip active">✨ Animation palette ON</button>
-      <button id="btnHL1cc" class="chip">Masque 1CC</button>
-      <button id="btnHL2cc" class="chip">Masque 2CC</button>
-      <button id="btnHLAnim" class="chip">Masque Anim</button>
-      <button id="btnHLStruct" class="chip">Masque STRUCT</button>
-    </div>
-
-    <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span style="font-size:11px;color:var(--muted);">Fond :</span>
-      <div id="bgSwatches" class="swatch-row"></div>
-    </div>
-  </div>
-
-  <!-- Review Note Display if any -->
-  <div id="reviewNoteCard" class="card" style="display:none;">
-    <div class="card-title"><span>Note de révision enregistrée</span></div>
-    <div id="reviewNoteBody" style="font-size:13px;"></div>
-  </div>
-</div>
-
-<!-- Thumb-friendly bottom bar -->
-<div class="bottom-bar">
-  <div class="bottom-inner">
-    <button id="btnPrevBlock" title="Bloc précédent">◀</button>
-    <button id="btnReject" class="bad">✕ Rejeter</button>
-    <button id="btnApprove" class="ok">✓ Valider</button>
-    <button id="btnNextBlock" title="Bloc suivant">▶</button>
-  </div>
-</div>
-
-<!-- Reject modal -->
-<div id="rejectModal" class="modal-backdrop">
-  <div class="modal">
-    <div style="font-weight:700;font-size:15px;">Signaler un problème sur ce bloc</div>
-    <div id="rejectTags" class="chips"></div>
-    <textarea id="rejectNote" placeholder="Commentaire optionnel (ex. pont mal recoloré, halo bleu, décalage d'offset…)"></textarea>
-    <div class="modal-actions">
-      <button id="btnCancelReject">Annuler</button>
-      <button id="btnConfirmReject" class="bad active">Enregistrer le rejet</button>
-    </div>
-  </div>
-</div>
-
-<!-- Block List Modal -->
-<div id="listModal" class="modal-backdrop">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span style="font-weight:700;font-size:15px;">Blocs filtrés</span>
-      <button id="btnCloseList" style="padding:4px 10px;">Fermer</button>
-    </div>
-    <input id="searchInput" type="search" placeholder="Filtrer par nom de bloc, fichier, catégorie…" />
-    <div id="drawerList" class="drawer-list"></div>
-  </div>
-</div>
+  </form>
+</dialog>
 
 <script>
-(() => {
-  const ISSUE_TAGS = [
-    ["recolour", "Recoloration cassée"],
-    ["animation", "Animation cassée"],
-    ["alignment", "Alignement / Offset"],
-    ["halo", "Halo / Détourage"],
-    ["style", "Direction artistique"],
-    ["placeholder", "Placeholder / Basse déf"],
-  ];
+{
+  const REASONS = { recolour: "Recolouring", animation: "Animation", alignment: "Alignment", halo: "Halo or cutout", style: "Style", placeholder: "Low resolution" };
+  const GROUNDS = [["#4a7828", "Grass"], ["#d8e4ec", "Snow"], ["#c9a76a", "Desert"], ["#265080", "Water"], ["#8c8c8c", "Grey"], ["#141414", "Black"], ["#0000ff", "Magic blue"]];
+  const DEFAULT_FIRST = "Dark Blue (Default)";
+  const DEFAULT_SECOND = "Green (Default 2CC)";
+  const FRAME_DURATION = 750;
+  const USUAL_COLOUR_GAP = 36; // 90 % of the official blocks are below
+  const LIGHTNESS_STEP = 8;    // smaller differences of lightness are not worth a word
 
-  const BACKGROUNDS = [
-    ["bg-grass", "#4a7828", "Herbe"],
-    ["bg-snow", "#d8e4ec", "Neige"],
-    ["bg-desert", "#c9a76a", "Désert"],
-    ["bg-water", "#265080", "Eau"],
-    ["bg-checker", "#2a3340", "Damier"],
-    ["bg-dark", "#141920", "Sombre"],
-    ["bg-blue", "#0000ff", "Bleu magique"],
-  ];
-
-  const state = {
-    palette: null,
-    catalog: null,
-    filtered: [],
-    blockPos: 0,
-    spriteIdx: 0,
-    spriteData: null,
-    hdRgbaImg: null,
-    viewMode: "sbs", // sbs | swipe | blink
-    blinkShowHd: true,
-    swipeRatio: 0.5,
-    bgClass: "bg-grass",
-    zoom: "auto",
-    cc1: "Dark Blue (Default)",
-    cc2: "Green",
-    structMap: "None",
-    palAnimOn: true,
-    hl1cc: false,
-    hl2cc: false,
-    hlAnim: false,
-    hlStruct: false,
-    autoPlayFrames: true,
-    frameTimer: null,
-    spriteReqSeq: 0,
-    animStartMs: performance.now(),
-    rejectSelectedTags: new Set(),
+  const byId = (id) => document.getElementById(id);
+  const make = (tag, properties = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), properties);
+    node.append(...children);
+    return node;
   };
 
-  const $ = (id) => document.getElementById(id);
+  let palette, catalog;
+  let measures = {};     // colour gap and silhouette of each block, measured by the server
+  let blocks = [];       // blocks that pass the filters
+  let rows = [];         // their rows in the list
+  let candidates = [];   // blocks that pass every filter but the status
+  let position = 0;
+  let spriteIndex = 0;
+  let sprite = null;
+  let sprites = new Map(); // sprites of this block already received
+  let fittedScale = Infinity;
+  let request = 0;
+  let playing = true;
+  let playTimer = null;
+  let mode = "side";
+  let showNew = true;
+  let curtainRatio = 0.5;
+  let firstColour = DEFAULT_FIRST;
+  let oldCanvas, newCanvas;
+  const highlighted = new Set();
 
-  function b64ToBytes(b64) {
-    const bin = atob(b64);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
+  // ---- Colours -------------------------------------------------------------
+  const decode = (text) => Uint8Array.from(atob(text), (character) => character.charCodeAt(0));
 
-  function buildActiveLut(nowMs) {
-    const pal = state.palette.dos_palette;
-    const lut = new Uint8Array(256 * 3);
-    // Start with identity index map
-    const mapIdx = new Uint8Array(256);
-    for (let i = 0; i < 256; i++) mapIdx[i] = i;
-
-    // 1CC (198..205 -> 0xC6..0xCD)
-    const r1 = state.palette.cc_ramps[state.cc1];
-    if (r1) {
-      for (let k = 0; k < 8; k++) mapIdx[198 + k] = r1[k];
-    }
-    // 2CC (80..87 -> 0x50..0x57)
-    const r2 = state.palette.cc_ramps[state.cc2];
-    if (r2 && state.cc2 !== "Green (Default 2CC)") {
-      for (let k = 0; k < 8; k++) mapIdx[80 + k] = r2[k];
-    }
-    // STRUCT / Bridge / Selector / Crash map
-    const sm = state.palette.struct_maps[state.structMap];
-    if (sm) {
-      for (const [src, dst] of Object.entries(sm)) {
-        mapIdx[Number(src)] = dst;
+  function currentColours(now) {
+    const source = palette.dos_palette;
+    const mapping = Array.from({ length: 256 }, (_, index) => index);
+    const secondColour = byId("secondColour").value;
+    (palette.cc_ramps[firstColour] || []).forEach((index, step) => { mapping[198 + step] = index; });
+    if (secondColour !== DEFAULT_SECOND) (palette.cc_ramps[secondColour] || []).forEach((index, step) => { mapping[80 + step] = index; });
+    for (const [from, to] of Object.entries(palette.struct_maps[byId("structure").value] || {})) mapping[Number(from)] = to;
+    const colours = mapping.map((index) => source[index]);
+    if (byId("animatePalette").checked) {
+      for (const cycle of palette.anim_cycles) {
+        const step = Math.floor(now / cycle.period_ms) % cycle.indices.length;
+        cycle.indices.forEach((index, place) => { colours[index] = source[cycle.indices[(place + step) % cycle.indices.length]]; });
       }
     }
-
-    // Populate RGB from mapped index
-    for (let i = 0; i < 256; i++) {
-      const m = mapIdx[i];
-      lut[i * 3] = pal[m][0];
-      lut[i * 3 + 1] = pal[m][1];
-      lut[i * 3 + 2] = pal[m][2];
-    }
-
-    // Apply OpenTTD DOS palette animation cycles
-    if (state.palAnimOn) {
-      for (const cyc of state.palette.anim_cycles) {
-        const arr = cyc.indices;
-        const len = arr.length;
-        const step = Math.floor(nowMs / cyc.period_ms) % len;
-        for (let k = 0; k < len; k++) {
-          const dstIdx = arr[k];
-          const srcIdx = arr[(k + step) % len];
-          lut[dstIdx * 3] = pal[srcIdx][0];
-          lut[dstIdx * 3 + 1] = pal[srcIdx][1];
-          lut[dstIdx * 3 + 2] = pal[srcIdx][2];
-        }
-      }
-    }
-    return lut;
+    const pulse = Math.floor(now / 350) % 2 === 0;
+    const paint = (first, last, colour) => { for (let index = first; index <= last; index++) colours[index] = colour; };
+    if (highlighted.has("first")) paint(198, 205, [0, 255, 255]);
+    if (highlighted.has("second")) paint(80, 87, [50, 255, 50]);
+    if (highlighted.has("animated")) paint(227, 254, pulse ? [255, 0, 255] : [255, 255, 0]);
+    if (highlighted.has("structure")) { paint(0x46, 0x4f, [255, 140, 0]); paint(0x90, 0x99, [255, 140, 0]); }
+    return colours;
   }
 
-  function applyHighlight(idx, r, g, b, pulse) {
-    if (state.hl1cc && idx >= 198 && idx <= 205) return [0, 255, 255];
-    if (state.hl2cc && idx >= 80 && idx <= 87) return [50, 255, 50];
-    if (state.hlAnim && idx >= 227 && idx <= 254) return pulse ? [255, 0, 255] : [255, 255, 0];
-    if (state.hlStruct && ((idx >= 0x46 && idx <= 0x4F) || (idx >= 0x90 && idx <= 0x99))) return [255, 140, 0];
-    return [r, g, b];
+  const isHighlighted = (index) =>
+    (highlighted.has("first") && index >= 198 && index <= 205) || (highlighted.has("second") && index >= 80 && index <= 87) ||
+    (highlighted.has("animated") && index >= 227 && index <= 254) ||
+    (highlighted.has("structure") && ((index >= 0x46 && index <= 0x4f) || (index >= 0x90 && index <= 0x99)));
+
+  function drawIndexed(canvas, width, height, indices, colours, brightness, alpha) {
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    const image = context.createImageData(width, height);
+    for (let pixel = 0; pixel < indices.length; pixel++) {
+      const index = indices[pixel];
+      if (index === 0 || (alpha && alpha[pixel] === 0)) continue;
+      const colour = colours[index];
+      let scale = 1, added = 0;
+      if (brightness && !isHighlighted(index)) {
+        // Undoes make_32bpp_remainder of custom_dither: brightness = max(32bpp) - max(8bpp) + 128
+        const difference = brightness[pixel] - 128;
+        const strongest = Math.max(...colour);
+        if (strongest > 0) scale = Math.max(0, Math.min(255, strongest + difference)) / strongest;
+        else added = Math.max(0, difference);
+      }
+      for (let channel = 0; channel < 3; channel++) image.data[pixel * 4 + channel] = Math.round(colour[channel] * scale + added);
+      image.data[pixel * 4 + 3] = 255;
+    }
+    context.putImageData(image, 0, 0);
   }
 
-  function renderIndexedToCanvas(canvas, w, h, idxBytes, lut, rmValBytes, rmAlphaBytes, pulse) {
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-    const ctx = canvas.getContext("2d");
-    const imgData = ctx.createImageData(w, h);
-    const dst = imgData.data;
-    const n = w * h;
-    const useRm = rmValBytes && rmAlphaBytes;
-
-    for (let i = 0; i < n; i++) {
-      const pIdx = idxBytes[i];
-      const o = i * 4;
-      if (pIdx === 0 || (useRm && rmAlphaBytes[i] === 0)) {
-        dst[o + 3] = 0;
-        continue;
-      }
-      let r = lut[pIdx * 3];
-      let g = lut[pIdx * 3 + 1];
-      let b = lut[pIdx * 3 + 2];
-
-      if (useRm) {
-        // OpenGFX2 custom_dither make_32bpp_remainder inverse:
-        // rm_v = max(src32) - max(src8) + 128 => deltaV = rm_v - 128
-        const dv = rmValBytes[i] - 128;
-        const maxC = Math.max(r, g, b);
-        if (maxC > 0) {
-          const targetMax = Math.max(0, Math.min(255, maxC + dv));
-          const scale = targetMax / maxC;
-          r = Math.min(255, Math.round(r * scale));
-          g = Math.min(255, Math.round(g * scale));
-          b = Math.min(255, Math.round(b * scale));
-        } else {
-          const v = Math.max(0, Math.min(255, dv));
-          r = g = b = v;
-        }
-      }
-
-      if (state.hl1cc || state.hl2cc || state.hlAnim || state.hlStruct) {
-        const hl = applyHighlight(pIdx, r, g, b, pulse);
-        r = hl[0]; g = hl[1]; b = hl[2];
-      }
-
-      dst[o] = r;
-      dst[o + 1] = g;
-      dst[o + 2] = b;
-      dst[o + 3] = 255;
-    }
-    ctx.putImageData(imgData, 0, 0);
-  }
-
-  function computeDisplaySize(hdW, hdH, isSbs) {
-    const stageW = $("stage").clientWidth || 340;
-    const availW = isSbs ? Math.floor((stageW - 28) / 2) : Math.floor(stageW - 24);
-    const maxH = 380;
-    if (state.zoom === "auto") {
-      const scale = Math.min(availW / Math.max(1, hdW), maxH / Math.max(1, hdH), 3.0);
-      return [Math.max(48, Math.round(hdW * scale)), Math.max(48, Math.round(hdH * scale))];
-    }
-    const z = Number(state.zoom);
-    return [Math.round(hdW * z), Math.round(hdH * z)];
-  }
-
-  let cvOrig = null;
-  let cvHd = null;
-
-  function rebuildStageDOM() {
-    const stage = $("stage");
-    stage.className = "stage " + state.bgClass;
-    stage.innerHTML = "";
-    if (!state.spriteData) return;
-
-    const d = state.spriteData;
-    const [dw, dh] = computeDisplaySize(d.hd_w, d.hd_h, state.viewMode === "sbs");
-
-    cvOrig = document.createElement("canvas");
-    cvOrig.className = "sprite-cv";
-    cvOrig.style.width = dw + "px";
-    cvOrig.style.height = dh + "px";
-
-    cvHd = document.createElement("canvas");
-    cvHd.className = "sprite-cv";
-    cvHd.style.width = dw + "px";
-    cvHd.style.height = dh + "px";
-
-    if (state.viewMode === "sbs") {
-      const grid = document.createElement("div");
-      grid.className = "sbs-grid";
-      const c1 = document.createElement("div");
-      c1.className = "sbs-cell " + state.bgClass;
-      c1.innerHTML = `<span class="cell-label">1x Original (${d.orig_w}×${d.orig_h})</span>`;
-      c1.appendChild(cvOrig);
-
-      const c2 = document.createElement("div");
-      c2.className = "sbs-cell " + state.bgClass;
-      c2.innerHTML = `<span class="cell-label">4x HD ${d.mode} (${d.hd_w}×${d.hd_h})</span>`;
-      c2.appendChild(cvHd);
-
-      grid.appendChild(c1);
-      grid.appendChild(c2);
-      stage.appendChild(grid);
-    } else if (state.viewMode === "swipe") {
-      const box = document.createElement("div");
-      box.className = "swipe-box";
-      box.style.width = dw + "px";
-      box.style.height = dh + "px";
-
-      cvHd.style.position = "absolute";
-      cvHd.style.left = "0"; cvHd.style.top = "0";
-      box.appendChild(cvHd);
-
-      const topWrap = document.createElement("div");
-      topWrap.className = "swipe-top";
-      topWrap.style.width = Math.round(dw * state.swipeRatio) + "px";
-      topWrap.appendChild(cvOrig);
-      box.appendChild(topWrap);
-
-      const handle = document.createElement("div");
-      handle.className = "swipe-handle";
-      handle.style.left = Math.round(dw * state.swipeRatio) + "px";
-      handle.textContent = "⇔";
-      box.appendChild(handle);
-
-      const lblL = document.createElement("span");
-      lblL.className = "cell-label";
-      lblL.textContent = "← 1x Original | 4x HD →";
-      stage.appendChild(lblL);
-
-      const hint = document.createElement("span");
-      hint.className = "swipe-hint";
-      hint.textContent = "Glisser le doigt";
-      stage.appendChild(hint);
-
-      const updateSwipe = (clientX) => {
-        const rect = box.getBoundingClientRect();
-        const r = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        state.swipeRatio = r;
-        const px = Math.round(dw * r);
-        topWrap.style.width = px + "px";
-        handle.style.left = px + "px";
-      };
-      let dragging = false;
-      box.addEventListener("pointerdown", (e) => { dragging = true; box.setPointerCapture(e.pointerId); updateSwipe(e.clientX); });
-      box.addEventListener("pointermove", (e) => { if (dragging) updateSwipe(e.clientX); });
-      box.addEventListener("pointerup", () => { dragging = false; });
-
-      stage.appendChild(box);
+  function draw(now = performance.now()) {
+    if (!sprite || !oldCanvas) return;
+    const colours = currentColours(now);
+    drawIndexed(oldCanvas, sprite.orig_w, sprite.orig_h, sprite.oldIndices, colours);
+    if (sprite.newIndices) {
+      drawIndexed(newCanvas, sprite.hd_w, sprite.hd_h, sprite.newIndices, colours, sprite.brightness, sprite.alpha);
     } else {
-      // Blink / tap toggle
-      const cell = document.createElement("div");
-      cell.className = "sbs-cell";
-      cell.style.width = "100%";
-      cell.style.cursor = "pointer";
-      const lbl = document.createElement("span");
-      lbl.className = "cell-label";
-      const updateBlink = () => {
-        lbl.textContent = state.blinkShowHd
-          ? `4x HD (${d.mode}) — toucher pour voir 1x`
-          : `1x Original — toucher pour voir 4x HD`;
-        cvHd.style.display = state.blinkShowHd ? "block" : "none";
-        cvOrig.style.display = state.blinkShowHd ? "none" : "block";
+      newCanvas.width = sprite.hd_w;
+      newCanvas.height = sprite.hd_h;
+      newCanvas.getContext("2d").drawImage(sprite.picture, 0, 0);
+    }
+  }
+
+  let lastDrawing = 0;
+  function animate(now) {
+    const animated = sprite && (sprite.diagnostics.orig_has_anim || sprite.diagnostics.hd_has_anim);
+    if (animated && now - lastDrawing > 60 && (byId("animatePalette").checked || highlighted.has("animated"))) {
+      lastDrawing = now;
+      draw(now);
+    }
+    requestAnimationFrame(animate);
+  }
+
+  // ---- Stage ---------------------------------------------------------------
+  function displayScale() {
+    const zoom = byId("zoom").value;
+    if (zoom !== "auto") return Number(zoom);
+    const stage = byId("stage");
+    const width = stage.clientWidth / (mode === "side" ? 2 : 1) - 32;
+    // One scale for the whole block, so that a vehicle does not change size while it turns.
+    fittedScale = Math.min(fittedScale, 6, width / sprite.hd_w, (stage.clientHeight - 64) / sprite.hd_h);
+    return Math.max(0.05, fittedScale);
+  }
+
+  function buildStage() {
+    const stage = byId("stage");
+    stage.replaceChildren();
+    if (!sprite) return;
+    const scale = displayScale();
+    const width = Math.round(sprite.hd_w * scale), height = Math.round(sprite.hd_h * scale);
+    const canvas = () => { const node = make("canvas"); node.style.cssText = `width:${width}px;height:${height}px`; return node; };
+    oldCanvas = canvas();
+    newCanvas = canvas();
+    const oldCaption = make("figcaption", { textContent: "1x" }), newCaption = make("figcaption", { textContent: "4x" });
+    if (mode === "side") {
+      stage.append(make("figure", {}, oldCaption, oldCanvas), make("figure", {}, newCaption, newCanvas));
+    } else if (mode === "toggle") {
+      const figure = make("figure", { title: "Click to switch" }, showNew ? newCaption : oldCaption, showNew ? newCanvas : oldCanvas);
+      figure.style.cursor = "pointer";
+      figure.onclick = () => { showNew = !showNew; buildStage(); };
+      stage.append(figure);
+    } else {
+      const line = make("i");
+      const curtain = make("div", { className: "curtain" }, newCanvas, oldCanvas, line);
+      curtain.style.width = width + "px";
+      curtain.style.height = height + "px";
+      const move = (ratio) => {
+        curtainRatio = Math.max(0, Math.min(1, ratio));
+        oldCanvas.style.clipPath = `inset(0 ${100 - curtainRatio * 100}% 0 0)`;
+        line.style.left = curtainRatio * 100 + "%";
       };
-      cell.addEventListener("click", () => { state.blinkShowHd = !state.blinkShowHd; updateBlink(); });
-      cell.appendChild(lbl);
-      cell.appendChild(cvOrig);
-      cell.appendChild(cvHd);
-      updateBlink();
-      stage.appendChild(cell);
+      const follow = (event) => { const box = curtain.getBoundingClientRect(); move((event.clientX - box.left) / box.width); };
+      curtain.onpointerdown = (event) => { curtain.setPointerCapture(event.pointerId); follow(event); };
+      curtain.onpointermove = (event) => { if (curtain.hasPointerCapture(event.pointerId)) follow(event); };
+      move(curtainRatio);
+      oldCaption.textContent = "1x left, 4x right";
+      stage.append(make("figure", {}, oldCaption, curtain));
     }
-
-    drawFrame(performance.now());
+    draw();
   }
 
-  function drawFrame(nowMs) {
-    if (!state.spriteData || !cvOrig || !cvHd) return;
-    const d = state.spriteData;
-    const lut = buildActiveLut(nowMs);
-    const pulse = Math.floor(nowMs / 350) % 2 === 0;
+  function refit() { fittedScale = Infinity; buildStage(); }
 
-    renderIndexedToCanvas(cvOrig, d.orig_w, d.orig_h, d._origIdx, lut, null, null, pulse);
+  // ---- Blocks --------------------------------------------------------------
+  const statusOf = (block) => (block.review && block.review.status) || "pending";
+  const markOf = (block) => (block.needs_rereview ? "fixed" : statusOf(block));
+  const STATUS_LABELS = { pending: "To review", approved: "Approved", rejected: "Rejected", fixed: "Fixed, to recheck" };
+  const titleOf = (block) => block.description || block.block_id;
 
-    if (d.mode === "rm32bpp" && d._hdMaskIdx) {
-      renderIndexedToCanvas(cvHd, d.hd_w, d.hd_h, d._hdMaskIdx, lut, d._hdRmVal, d._hdRmAlpha, pulse);
-    } else if (state.hdRgbaImg) {
-      if (cvHd.width !== d.hd_w || cvHd.height !== d.hd_h) {
-        cvHd.width = d.hd_w;
-        cvHd.height = d.hd_h;
-      }
-      const ctx = cvHd.getContext("2d");
-      ctx.clearRect(0, 0, d.hd_w, d.hd_h);
-      ctx.drawImage(state.hdRgbaImg, 0, 0);
+  function applyFilters(wanted) {
+    const scope = byId("scope").value, category = byId("category").value, status = byId("status").value;
+    const search = byId("search").value.trim().toLowerCase();
+    candidates = catalog.blocks.filter((block) =>
+      !(scope === "changed" && !block.changed_in_branch) && !(scope === "core" && block.is_param_variant) &&
+      (!category || block.category === category) &&
+      (!search || `${block.block_id} ${block.description} ${block.category} ${block.source_file} ${block.hd_png}`.toLowerCase().includes(search)));
+    blocks = candidates.filter((block) => !status || (status === "rereview" ? block.needs_rereview : statusOf(block) === status));
+    const order = byId("order").value;
+    if (order) {
+      const value = (block) => { const found = measures[block.uid]; return found ? (order === "colour" ? found.colour_gap : found.iou === null ? null : -found.iou) : null; };
+      blocks.sort((one, other) => (value(other) ?? -Infinity) - (value(one) ?? -Infinity) || 0);
+    }
+    position = Math.max(0, blocks.findIndex((block) => block.uid === wanted));
+    buildList();
+    showBlock();
+  }
+
+  function buildList() {
+    const list = byId("blockList");
+    list.replaceChildren();
+    let category = null;
+    const order = byId("order").value;
+    const sideValue = (block) => {
+      const found = measures[block.uid] || {};
+      if (order === "colour") return found.colour_gap == null ? "–" : Math.round(found.colour_gap);
+      if (order === "silhouette") return found.iou == null ? "–" : found.iou.toFixed(2);
+      return block.sprite_count;
+    };
+    rows = blocks.map((block, index) => {
+      if (!order && block.category !== category) list.append(make("h2", { textContent: (category = block.category) }));
+      const row = make("button", { className: "block", title: `${block.block_id}, ${block.source_file}` },
+        make("i", { className: "dot " + markOf(block) }), make("span", { textContent: titleOf(block) }),
+        make("span", { className: "muted", textContent: sideValue(block) }));
+      row.onclick = () => { goTo(index); byId("blockPanel").classList.remove("open"); };
+      list.append(row);
+      return row;
+    });
+    if (!blocks.length) list.append(make("p", { className: "muted", textContent: "No block matches the filters.", style: "padding:16px" }));
+  }
+
+  // On a phone the list and its filters are behind a button; the status is needed all the time, so it moves out.
+  function placeStatus(small) {
+    if (small) byId("statusRow").append(byId("status"));
+    else byId("category").after(byId("status"));
+    byId("status").style.gridColumn = "";
+  }
+
+  function showStatusCounts(candidates) {
+    const counts = { "": candidates.length, rereview: 0, pending: 0, approved: 0, rejected: 0 };
+    for (const block of candidates) {
+      counts[statusOf(block)]++;
+      if (block.needs_rereview) counts.rereview++;
+    }
+    for (const option of byId("status").options) option.textContent = `${option.dataset.label} (${counts[option.value]})`;
+  }
+
+  function showCounts() {
+    showStatusCounts(candidates);
+    const count = (status) => blocks.filter((block) => statusOf(block) === status).length;
+    byId("counts").textContent = `${count("approved")} approved, ${count("rejected")} rejected, ${count("pending")} to review`;
+  }
+
+  function goTo(index) {
+    if (!blocks.length) return;
+    position = (index + blocks.length) % blocks.length;
+    showBlock();
+  }
+
+  function showVerdict() {
+    const block = blocks[position];
+    const mark = markOf(block), review = block.review || {};
+    rows[position].firstChild.className = "dot " + mark;
+    byId("subtitle").replaceChildren(make("span", { className: mark, textContent: STATUS_LABELS[mark] }),
+      `, ${position + 1} of ${blocks.length}, ${block.block_id}`);
+    byId("approve").textContent = mark === "approved" ? "Approved" : "Approve";
+    byId("reject").textContent = mark === "rejected" ? "Edit rejection" : "Reject";
+    const reasons = (review.tags || []).map((tag) => REASONS[tag] || tag).join(", ");
+    byId("noteSection").hidden = !reasons && !review.note;
+    byId("note").textContent = [reasons, review.note].filter(Boolean).join(". ");
+    showCounts();
+  }
+
+  function showBlock() {
+    stopTimer();
+    request++;
+    sprite = null;
+    sprites = new Map();
+    fittedScale = Infinity;
+    spriteIndex = 0;
+    const block = blocks[position];
+    for (const id of ["approve", "reject", "previousBlock", "nextBlock", "play", "spriteSlider"]) byId(id).disabled = !block;
+    for (const row of rows) row.removeAttribute("aria-current");
+    if (!block) {
+      byId("title").textContent = "No blocks";
+      byId("subtitle").textContent = "Change the filters to see some.";
+      for (const id of ["facts", "paths", "spriteLabel"]) byId(id).textContent = "";
+      byId("warnings").hidden = byId("noteSection").hidden = true;
+      buildStage();
+      showCounts();
+      return;
+    }
+    rows[position].setAttribute("aria-current", "true");
+    rows[position].scrollIntoView({ block: "nearest" });
+    history.replaceState(null, "", "#" + encodeURIComponent(block.uid));
+    byId("title").textContent = titleOf(block);
+    byId("paths").textContent = `${block.source_file} → ${block.hd_png}`;
+    byId("spriteSlider").max = block.sprite_count - 1;
+    byId("play").disabled = block.sprite_count < 2;
+    showVerdict();
+    showSprite(0);
+    if (playing) startTimer();
+  }
+
+  // ---- Sprites -------------------------------------------------------------
+  async function loadSprite(block, index) {
+    const data = await (await fetch(`/api/sprite?uid=${encodeURIComponent(block.uid)}&idx=${index}`)).json();
+    if (data.error) throw new Error(data.error);
+    data.oldIndices = decode(data.orig_idx_b64);
+    if (data.hd_mask_idx_b64) {
+      data.newIndices = decode(data.hd_mask_idx_b64);
+      data.brightness = decode(data.hd_rm_val_b64);
+      data.alpha = decode(data.hd_rm_alpha_b64);
+    } else {
+      data.picture = new Image();
+      data.picture.src = "data:image/png;base64," + data.hd_rgba_png_b64;
+      await data.picture.decode();
+    }
+    return data;
+  }
+
+  async function showSprite(index) {
+    const block = blocks[position];
+    if (!block) return;
+    spriteIndex = (index + block.sprite_count) % block.sprite_count;
+    byId("spriteSlider").value = spriteIndex;
+    byId("spriteLabel").textContent = `${spriteIndex + 1} / ${block.sprite_count}`;
+    const own = ++request;
+    try {
+      const loaded = sprites.get(spriteIndex) || await loadSprite(block, spriteIndex);
+      if (own !== request) return;
+      sprites.set(spriteIndex, loaded);
+      sprite = loaded;
+      buildStage();
+      showFacts(block);
+    } catch (error) {
+      if (own !== request) return;
+      showWarning("This sprite could not be loaded: " + error.message);
     }
   }
 
-  function animLoop(nowMs) {
-    if (state.spriteData && (state.palAnimOn || state.hlAnim)) {
-      drawFrame(nowMs);
-    }
-    requestAnimationFrame(animLoop);
+  function showWarning(text) {
+    byId("warnings").hidden = !text;
+    byId("warnings").textContent = text;
   }
 
-  function applyFilters(keepUid = null) {
-    const scope = $("selScope").value;
-    const cat = $("selCat").value;
-    const st = $("selStatus").value;
-    const blocks = state.catalog.blocks;
+  function showFacts(block) {
+    const found = sprite.diagnostics;
+    const facts = [["1x size", `${sprite.orig_w} × ${sprite.orig_h}`], ["4x size", `${sprite.hd_w} × ${sprite.hd_h}`]];
+    if (typeof found.iou === "number") {
+      facts.push(["Silhouette (IoU)", found.iou.toFixed(3), found.iou >= 0.78 ? "" : found.iou >= 0.6 ? "fixed" : "rejected"]);
+    }
+    if (typeof found.colour_gap === "number") {
+      const tone = found.lightness_gap >= LIGHTNESS_STEP ? ", lighter" : found.lightness_gap <= -LIGHTNESS_STEP ? ", darker" : "";
+      facts.push(["Colour gap", Math.round(found.colour_gap) + tone, found.colour_gap > USUAL_COLOUR_GAP ? "fixed" : ""]);
+    }
+    const measured = measures[block.uid];
+    if (measured && measured.colour_gap !== null && block.sprite_count > 1) {
+      facts.push(["Block gap", `${Math.round(measured.colour_gap)}, worst ${Math.round(measured.worst_colour_gap)} (sprite ${measured.worst_colour_gap_sprite + 1})`]);
+    }
+    const compare = (label, before, after) => {
+      if (before || after) facts.push([label, before && after ? "1x and 4x" : before ? "1x only" : "4x only", before && !after ? "fixed" : ""]);
+    };
+    compare("First colour", found.orig_has_1cc, found.hd_has_1cc);
+    compare("Second colour", found.orig_has_2cc, found.hd_has_2cc);
+    compare("Animated pixels", found.orig_has_anim, found.hd_has_anim);
+    if (found.orig_has_struct || found.orig_has_toyland_struct) facts.push(["Structures", "recolourable"]);
+    facts.push(["8bpp mask", block.mode === "rm32bpp" ? "yes" : "no"]);
+    byId("facts").replaceChildren(...facts.flatMap(([label, value, className = ""]) => [make("dt", { textContent: label }), make("dd", { textContent: value, className })]));
+    const warnings = [];
+    if (block.mode !== "rm32bpp" && found.orig_has_anim) warnings.push("The 1x has animated pixels, but the 4x has no animation mask.");
+    if (block.mode !== "rm32bpp" && found.warnings.some((warning) => warning.includes("1CC"))) warnings.push("The 1x takes the company colour, but the 4x does not.");
+    showWarning(warnings.join(" "));
+  }
 
-    state.filtered = blocks.filter((b) => {
-      if (scope === "changed" && !b.changed_in_branch) return false;
-      if (scope === "core" && b.is_param_variant) return false;
-      if (cat && b.category !== cat) return false;
-      const revStatus = (b.review && b.review.status) || "pending";
-      if (st === "rereview") {
-        if (!b.needs_rereview) return false;
-      } else if (st && revStatus !== st) {
-        return false;
-      }
+  function stopTimer() { clearInterval(playTimer); playTimer = null; showPlaying(); }
+  function startTimer() {
+    stopTimer();
+    if (blocks[position] && blocks[position].sprite_count > 1) playTimer = setInterval(() => showSprite(spriteIndex + 1), FRAME_DURATION);
+    showPlaying();
+  }
+  function showPlaying() { byId("play").textContent = playTimer ? "Pause" : "Play"; }
+  function togglePlaying() { playing = !playTimer; if (playing) startTimer(); else stopTimer(); }
+  function step(change) { stopTimer(); showSprite(spriteIndex + change); }
+
+  // ---- Reviews -------------------------------------------------------------
+  async function saveReview(status, tags, note) {
+    const block = blocks[position];
+    try {
+      const response = await fetch("/api/review", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid: block.uid, status, tags, note, sprite_idx: spriteIndex }),
+      });
+      const answer = await response.json();
+      if (!answer.ok) throw new Error(answer.error);
+      block.review = answer.review;
+      block.needs_rereview = false;
+      if (blocks[position] === block) showVerdict();
+      if (position < blocks.length - 1) goTo(position + 1);
       return true;
-    });
-
-    if (keepUid) {
-      const idx = state.filtered.findIndex((b) => b.uid === keepUid);
-      state.blockPos = idx >= 0 ? idx : 0;
-    } else {
-      state.blockPos = 0;
-    }
-    updateProgress();
-    loadCurrentBlock();
-  }
-
-  function updateProgress() {
-    const list = state.filtered;
-    const total = list.length;
-    let ok = 0, bad = 0;
-    for (const b of list) {
-      const s = (b.review && b.review.status) || "pending";
-      if (s === "approved") ok++;
-      else if (s === "rejected") bad++;
-    }
-    $("progOk").style.width = total ? (100 * ok / total) + "%" : "0%";
-    $("progBad").style.width = total ? (100 * bad / total) + "%" : "0%";
-    $("counterPill").textContent = total ? `${state.blockPos + 1} / ${total} (✓${ok} ✕${bad})` : "0 / 0";
-  }
-
-  async function loadCurrentBlock() {
-    clearFrameTimer();
-    if (!state.filtered.length) {
-      $("blockTitle").textContent = "Aucun bloc dans ce filtre";
-      $("blockDesc").style.display = "none";
-      $("blockSub").textContent = "";
-      $("stage").innerHTML = `<div style="padding:30px;color:var(--muted);">Change de filtre ci-dessus.</div>`;
-      state.spriteData = null;
-      updatePlayButtonUI();
-      return;
-    }
-    const blk = state.filtered[state.blockPos];
-    state.spriteIdx = 0;
-    $("blockTitle").textContent = `${blk.block_id} · ${blk.category}`;
-    if (blk.description) {
-      $("blockDesc").textContent = `🎯 ${blk.description}`;
-      $("blockDesc").style.display = "block";
-    } else {
-      $("blockDesc").style.display = "none";
-    }
-    $("blockSub").textContent = `${blk.source_file} (${blk.sprite_count} sprites) → ${blk.hd_png}`;
-
-    const mp = $("modePill");
-    mp.textContent = blk.mode === "rm32bpp" ? "rm32bpp + masque 8bpp" : "bt32bpp (sans masque)";
-    mp.className = "pill " + (blk.mode === "rm32bpp" ? "rm" : "bt");
-
-    renderReviewState(blk.review, blk.needs_rereview);
-    updateProgress();
-    await loadCurrentSprite();
-    if (state.autoPlayFrames && blk.sprite_count > 1) {
-      startFramePlayback();
-    } else {
-      updatePlayButtonUI();
+    } catch (error) {
+      showWarning("The review was not saved: " + error.message);
+      return false;
     }
   }
 
-  function renderReviewState(rev, needsRereview = false) {
-    const st = (rev && rev.status) || "pending";
-    const sp = $("statusPill");
-    if (st === "rejected" && needsRereview) {
-      sp.className = "pill warn";
-      sp.textContent = "🔄 Corrigé · à revérifier";
-    } else {
-      sp.className = "pill " + (st === "approved" ? "ok" : st === "rejected" ? "bad" : "");
-      sp.textContent = st === "approved" ? "✓ Validé" : st === "rejected" ? "✕ Rejeté" : "À valider";
-    }
-    $("btnApprove").classList.toggle("active", st === "approved");
-    $("btnReject").classList.toggle("active", st === "rejected");
+  function openReject() {
+    const block = blocks[position];
+    if (!block) return;
+    stopTimer();
+    const tags = (block.review && block.review.tags) || [];
+    byId("rejectNote").value = (block.review && block.review.note) || "";
+    for (const input of byId("reasons").querySelectorAll("input")) input.checked = tags.includes(input.value);
+    byId("rejectDialog").showModal();
+  }
 
-    if (rev && (rev.note || (rev.tags && rev.tags.length))) {
-      $("reviewNoteCard").style.display = "block";
-      const t = (rev.tags || []).map((x) => `<span class="pill bad">${x}</span>`).join(" ");
-      $("reviewNoteBody").innerHTML = `${t} ${rev.note ? `<div style="margin-top:6px;">${rev.note}</div>` : ""}`;
-    } else {
-      $("reviewNoteCard").style.display = "none";
+  async function submitReview() {
+    const button = byId("submitReview");
+    button.disabled = true;
+    button.textContent = "Submitting…";
+    try {
+      const answer = await (await fetch("/api/submit_review", { method: "POST" })).json();
+      button.textContent = answer.ok ? `Submitted, ${answer.signal.rejected} rejected` : "Not submitted";
+    } catch {
+      button.textContent = "Not submitted";
+    }
+    setTimeout(() => { button.textContent = "Submit"; button.disabled = false; }, 3000);
+  }
+
+  async function loadMeasures() {
+    const answer = await (await fetch("/api/measures")).json();
+    measures = answer.blocks;
+    if (!answer.done) setTimeout(loadMeasures, 3000);
+    // While the server still measures, the order would jump under the reader: sort again only at the end.
+    else if (byId("order").value) applyFilters(blocks[position] && blocks[position].uid);
+    byId("order").title = answer.done ? "" : "Still measuring, the order will be complete in a minute or two";
+  }
+
+  // ---- Start ---------------------------------------------------------------
+  function press(group, chosen) { for (const button of group.children) button.setAttribute("aria-pressed", button === chosen); }
+
+  function addSwatches(group, colours, selected, choose) {
+    for (const [colour, label] of colours) {
+      const swatch = make("button", { className: "swatch", title: label, ariaLabel: label, ariaPressed: label === selected });
+      swatch.style.background = colour;
+      swatch.onclick = () => { press(group, swatch); choose(colour, label); };
+      group.append(swatch);
     }
   }
 
-  async function loadCurrentSprite() {
-    const blk = state.filtered[state.blockPos];
-    if (!blk) return;
-    const reqSeq = ++state.spriteReqSeq;
-    const reqUid = blk.uid;
-    $("sprSlider").max = Math.max(0, blk.sprite_count - 1);
-    $("sprSlider").value = state.spriteIdx;
-    $("sprLabel").textContent = `${state.spriteIdx + 1} / ${blk.sprite_count}`;
+  async function start() {
+    [palette, catalog] = await Promise.all(["/api/palette", "/api/catalog"].map(async (address) => (await fetch(address)).json()));
+    byId("category").append(...catalog.categories.map((name) => new Option(name, name)));
+    if (!catalog.changed_blocks) byId("scope").value = "core";
+    const colourNames = Object.keys(palette.cc_ramps);
+    addSwatches(byId("firstColour"), colourNames.map((name) => [`rgb(${palette.dos_palette[palette.cc_ramps[name][4]].slice(0, 3)})`, name]), DEFAULT_FIRST,
+      (_, name) => { firstColour = name; draw(); });
+    byId("secondColour").append(...[DEFAULT_SECOND, ...colourNames].map((name) => new Option(name, name)));
+    byId("structure").append(...Object.keys(palette.struct_maps).map((name) => new Option(name === "None" ? "Unchanged" : name, name)));
+    addSwatches(byId("grounds"), GROUNDS, "Grass", (colour) => byId("stage").style.setProperty("--ground", colour));
+    byId("reasons").append(...Object.entries(REASONS).map(([value, label]) => make("label", { className: "check" }, make("input", { type: "checkbox", value }), label)));
 
-    const res = await fetch(`/api/sprite?uid=${encodeURIComponent(blk.uid)}&idx=${state.spriteIdx}`);
-    const d = await res.json();
-    const curBlk = state.filtered[state.blockPos];
-    if (reqSeq !== state.spriteReqSeq || !curBlk || curBlk.uid !== reqUid) return;
-    if (d.error) {
-      $("warnBox").style.display = "block";
-      $("warnBox").textContent = "Erreur chargement sprite : " + d.error;
-      return;
-    }
-
-    d._origIdx = b64ToBytes(d.orig_idx_b64);
-    if (d.mode === "rm32bpp" && d.hd_mask_idx_b64) {
-      d._hdMaskIdx = b64ToBytes(d.hd_mask_idx_b64);
-      d._hdRmVal = b64ToBytes(d.hd_rm_val_b64);
-      d._hdRmAlpha = b64ToBytes(d.hd_rm_alpha_b64);
-      state.hdRgbaImg = null;
-    } else if (d.hd_rgba_png_b64) {
-      const img = new Image();
-      await new Promise((resolve) => {
-        img.onload = resolve;
-        img.src = "data:image/png;base64," + d.hd_rgba_png_b64;
-      });
-      state.hdRgbaImg = img;
-    }
-    state.spriteData = d;
-
-    // Diagnostics pills
-    const diag = d.diagnostics;
-    const pills = [];
-    if (typeof diag.iou === "number") {
-      const cls = diag.iou >= 0.78 ? "ok" : diag.iou >= 0.60 ? "warn" : "bad";
-      pills.push(`<span class="pill ${cls}" title="Intersection over Union (1x vs 4x silhouette)">IoU ${(diag.iou * 100).toFixed(1)}% (${diag.iou.toFixed(3)})</span>`);
-    }
-    if (diag.orig_has_1cc || diag.hd_has_1cc) pills.push(`<span class="pill rm">1CC (1x:${diag.orig_has_1cc ? "oui" : "non"} / 4x:${diag.hd_has_1cc ? "oui" : "non"})</span>`);
-    if (diag.orig_has_2cc || diag.hd_has_2cc) pills.push(`<span class="pill rm">2CC</span>`);
-    if (diag.orig_has_anim || diag.hd_has_anim) pills.push(`<span class="pill warn">Animé (1x:${diag.orig_has_anim ? "oui" : "non"} / 4x:${diag.hd_has_anim ? "oui" : "non"})</span>`);
-    if (diag.orig_has_struct || diag.orig_has_toyland_struct) pills.push(`<span class="pill warn">STRUCT recolorable</span>`);
-    $("diagPills").innerHTML = pills.join("");
-
-    if (diag.warnings && diag.warnings.length) {
-      $("warnBox").style.display = "block";
-      $("warnBox").textContent = "⚠ " + diag.warnings.join(" | ");
-    } else {
-      $("warnBox").style.display = "none";
-    }
-
-    rebuildStageDOM();
-  }
-
-  async function saveReview(status, tags = [], note = "") {
-    const blk = state.filtered[state.blockPos];
-    if (!blk) return;
-    const res = await fetch("/api/review", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ uid: blk.uid, status, tags, note, sprite_idx: state.spriteIdx }),
-    });
-    const out = await res.json();
-    if (out.ok) {
-      blk.review = out.review;
-      blk.needs_rereview = false;
-      renderReviewState(blk.review, false);
-      updateProgress();
-    }
-  }
-
-  function updatePlayButtonUI() {
-    const btn = $("btnPlayFrames");
-    const playing = Boolean(state.frameTimer);
-    btn.classList.toggle("active", playing);
-    btn.textContent = playing ? "⏸ Pause" : "▶ Défiler";
-  }
-
-  function clearFrameTimer() {
-    if (state.frameTimer) {
-      clearInterval(state.frameTimer);
-      state.frameTimer = null;
-    }
-    updatePlayButtonUI();
-  }
-
-  function startFramePlayback() {
-    clearFrameTimer();
-    const blk = state.filtered[state.blockPos];
-    if (!blk || blk.sprite_count <= 1) {
-      updatePlayButtonUI();
-      return;
-    }
-    state.frameTimer = setInterval(() => {
-      const cur = state.filtered[state.blockPos];
-      if (!cur || cur.sprite_count <= 1) {
-        clearFrameTimer();
-        return;
-      }
-      state.spriteIdx = (state.spriteIdx + 1) % cur.sprite_count;
-      loadCurrentSprite();
-    }, 750);
-    updatePlayButtonUI();
-  }
-
-  function toggleFramePlayback() {
-    if (state.frameTimer) {
-      state.autoPlayFrames = false;
-      clearFrameTimer();
-      return;
-    }
-    state.autoPlayFrames = true;
-    startFramePlayback();
-  }
-
-  function openListDrawer() {
-    const q = ($("searchInput").value || "").toLowerCase();
-    const listEl = $("drawerList");
-    listEl.innerHTML = "";
-    state.filtered.forEach((b, idx) => {
-      const hay = `${b.block_id} ${b.description || ""} ${b.category} ${b.source_file} ${b.hd_png}`.toLowerCase();
-      if (q && !hay.includes(q)) return;
-      const st = (b.review && b.review.status) || "pending";
-      const badge = b.needs_rereview ? "🔄" : (st === "approved" ? "✓" : st === "rejected" ? "✕" : "•");
-      const stLabel = b.needs_rereview ? "corrigé" : st;
-      const stCls = b.needs_rereview ? "warn" : (st === "approved" ? "ok" : st === "rejected" ? "bad" : "");
-      const btn = document.createElement("button");
-      btn.className = "drawer-item" + (idx === state.blockPos ? " current" : "");
-      btn.innerHTML = `
-        <div>
-          <div style="font-weight:700;font-size:13px;">${badge} ${b.block_id} <span style="font-weight:400;color:var(--muted);">(${b.sprite_count})</span></div>
-          ${b.description ? `<div style="font-size:12px;color:#93c5fd;">${b.description}</div>` : ""}
-          <div style="font-size:11px;color:var(--muted);">${b.category} · ${b.mode}</div>
-        </div>
-        <span class="pill ${stCls}">${stLabel}</span>`;
-      btn.onclick = () => {
-        state.blockPos = idx;
-        $("listModal").classList.remove("open");
-        loadCurrentBlock();
-      };
-      listEl.appendChild(btn);
-    });
-    $("listModal").classList.add("open");
-  }
-
-  async function init() {
-    const [palRes, catRes] = await Promise.all([fetch("/api/palette"), fetch("/api/catalog")]);
-    state.palette = await palRes.json();
-    state.catalog = await catRes.json();
-
-    // Populate categories
-    const selCat = $("selCat");
-    for (const c of state.catalog.categories) {
-      const opt = document.createElement("option");
-      opt.value = c; opt.textContent = c;
-      selCat.appendChild(opt);
-    }
-
-    // If no changed files in git diff, switch default scope to "core"
-    if (state.catalog.changed_blocks === 0) {
-      $("selScope").value = "core";
-    }
-
-    // Populate 1CC / 2CC / STRUCT selects
-    for (const name of Object.keys(state.palette.cc_ramps)) {
-      const o1 = document.createElement("option");
-      o1.value = name; o1.textContent = name;
-      $("sel1cc").appendChild(o1);
-    }
-    const o2Def = document.createElement("option");
-    o2Def.value = "Green (Default 2CC)"; o2Def.textContent = "Green (Default 2CC)";
-    $("sel2cc").appendChild(o2Def);
-    for (const name of Object.keys(state.palette.cc_ramps)) {
-      const o2 = document.createElement("option");
-      o2.value = name; o2.textContent = name;
-      $("sel2cc").appendChild(o2);
-    }
-    state.cc2 = "Green (Default 2CC)";
-
-    for (const name of Object.keys(state.palette.struct_maps)) {
-      const os = document.createElement("option");
-      os.value = name; os.textContent = name;
-      $("selStruct").appendChild(os);
-    }
-
-    // Background swatches
-    const swWrap = $("bgSwatches");
-    BACKGROUNDS.forEach(([cls, col, label]) => {
-      const b = document.createElement("button");
-      b.className = "swatch" + (cls === state.bgClass ? " active" : "");
-      b.style.background = col;
-      b.title = label;
-      b.onclick = () => {
-        state.bgClass = cls;
-        swWrap.querySelectorAll(".swatch").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        rebuildStageDOM();
-      };
-      swWrap.appendChild(b);
-    });
-
-    // Reject tags
-    const rtWrap = $("rejectTags");
-    ISSUE_TAGS.forEach(([code, label]) => {
-      const b = document.createElement("button");
-      b.className = "chip bad";
-      b.textContent = label;
-      b.onclick = () => {
-        if (state.rejectSelectedTags.has(code)) {
-          state.rejectSelectedTags.delete(code);
-          b.classList.remove("active");
-        } else {
-          state.rejectSelectedTags.add(code);
-          b.classList.add("active");
-        }
-      };
-      rtWrap.appendChild(b);
-    });
-
-    // Event bindings
-    $("selScope").onchange = () => applyFilters();
-    $("selCat").onchange = () => applyFilters();
-    $("selStatus").onchange = () => applyFilters();
-
-    const setMode = (m) => {
-      state.viewMode = m;
-      $("tabSbs").classList.toggle("active", m === "sbs");
-      $("tabSwipe").classList.toggle("active", m === "swipe");
-      $("tabBlink").classList.toggle("active", m === "blink");
-      rebuildStageDOM();
+    for (const option of byId("status").options) option.dataset.label = option.textContent;
+    const smallScreen = matchMedia("(max-width: 899px)");
+    smallScreen.onchange = () => placeStatus(smallScreen.matches);
+    placeStatus(smallScreen.matches);
+    for (const id of ["scope", "category", "status"]) byId(id).onchange = () => applyFilters();
+    byId("order").onchange = () => { applyFilters(); byId("blockList").scrollTop = 0; };
+    byId("search").oninput = () => applyFilters(blocks[position] && blocks[position].uid);
+    for (const id of ["secondColour", "structure", "animatePalette"]) byId(id).onchange = () => draw();
+    byId("zoom").onchange = refit;
+    byId("highlights").onchange = ({ target }) => { highlighted[target.checked ? "add" : "delete"](target.value); draw(); };
+    for (const button of byId("modes").children) button.onclick = () => { mode = button.dataset.mode; press(byId("modes"), button); refit(); };
+    byId("spriteSlider").oninput = (event) => { stopTimer(); showSprite(Number(event.target.value)); };
+    byId("play").onclick = togglePlaying;
+    byId("previousBlock").onclick = () => goTo(position - 1);
+    byId("nextBlock").onclick = () => goTo(position + 1);
+    byId("approve").onclick = () => saveReview("approved", [], "");
+    byId("reject").onclick = openReject;
+    byId("confirmReject").onclick = async () => {
+      const tags = [...byId("reasons").querySelectorAll("input:checked")].map((input) => input.value);
+      byId("rejectDialog").close();
+      await saveReview("rejected", tags, byId("rejectNote").value.trim());
     };
-    $("tabSbs").onclick = () => setMode("sbs");
-    $("tabSwipe").onclick = () => setMode("swipe");
-    $("tabBlink").onclick = () => setMode("blink");
-
-    $("sel1cc").onchange = (e) => { state.cc1 = e.target.value; drawFrame(performance.now()); };
-    $("sel2cc").onchange = (e) => { state.cc2 = e.target.value; drawFrame(performance.now()); };
-    $("selStruct").onchange = (e) => { state.structMap = e.target.value; drawFrame(performance.now()); };
-    $("selZoom").onchange = (e) => { state.zoom = e.target.value; rebuildStageDOM(); };
-
-    $("btnResetRecol").onclick = () => {
-      state.cc1 = "Dark Blue (Default)"; $("sel1cc").value = state.cc1;
-      state.cc2 = "Green (Default 2CC)"; $("sel2cc").value = state.cc2;
-      state.structMap = "None"; $("selStruct").value = "None";
-      state.hl1cc = state.hl2cc = state.hlAnim = state.hlStruct = false;
-      ["btnHL1cc", "btnHL2cc", "btnHLAnim", "btnHLStruct"].forEach((id) => $(id).classList.remove("active"));
-      drawFrame(performance.now());
-    };
-
-    $("btnPalAnim").onclick = () => {
-      state.palAnimOn = !state.palAnimOn;
-      $("btnPalAnim").classList.toggle("active", state.palAnimOn);
-      $("btnPalAnim").textContent = state.palAnimOn ? "✨ Animation palette ON" : "Animation palette OFF";
-      drawFrame(performance.now());
-    };
-    const bindToggle = (id, key) => {
-      $(id).onclick = () => {
-        state[key] = !state[key];
-        $(id).classList.toggle("active", state[key]);
-        drawFrame(performance.now());
-      };
-    };
-    bindToggle("btnHL1cc", "hl1cc");
-    bindToggle("btnHL2cc", "hl2cc");
-    bindToggle("btnHLAnim", "hlAnim");
-    bindToggle("btnHLStruct", "hlStruct");
-
-    $("btnSprPrev").onclick = () => {
-      const blk = state.filtered[state.blockPos];
-      if (!blk) return;
-      clearFrameTimer();
-      state.spriteIdx = (state.spriteIdx - 1 + blk.sprite_count) % blk.sprite_count;
-      loadCurrentSprite();
-    };
-    $("btnSprNext").onclick = () => {
-      const blk = state.filtered[state.blockPos];
-      if (!blk) return;
-      clearFrameTimer();
-      state.spriteIdx = (state.spriteIdx + 1) % blk.sprite_count;
-      loadCurrentSprite();
-    };
-    $("sprSlider").oninput = (e) => {
-      clearFrameTimer();
-      state.spriteIdx = Number(e.target.value);
-      loadCurrentSprite();
-    };
-    $("btnPlayFrames").onclick = toggleFramePlayback;
-
-    $("btnPrevBlock").onclick = () => {
-      if (!state.filtered.length) return;
-      state.blockPos = (state.blockPos - 1 + state.filtered.length) % state.filtered.length;
-      loadCurrentBlock();
-    };
-    $("btnNextBlock").onclick = () => {
-      if (!state.filtered.length) return;
-      state.blockPos = (state.blockPos + 1) % state.filtered.length;
-      loadCurrentBlock();
-    };
-    $("btnApprove").onclick = async () => {
-      await saveReview("approved", [], "");
-      if (state.blockPos < state.filtered.length - 1) {
-        state.blockPos++;
-        loadCurrentBlock();
-      }
-    };
-    $("btnReject").onclick = () => {
-      const blk = state.filtered[state.blockPos];
-      if (!blk) return;
-      clearFrameTimer();
-      state.rejectSelectedTags = new Set((blk.review && blk.review.tags) || []);
-      $("rejectNote").value = (blk.review && blk.review.note) || "";
-      $("rejectTags").querySelectorAll("button").forEach((b, i) => {
-        b.classList.toggle("active", state.rejectSelectedTags.has(ISSUE_TAGS[i][0]));
-      });
-      $("rejectModal").classList.add("open");
-    };
-    $("btnCancelReject").onclick = () => $("rejectModal").classList.remove("open");
-    $("btnConfirmReject").onclick = async () => {
-      await saveReview("rejected", Array.from(state.rejectSelectedTags), $("rejectNote").value.trim());
-      $("rejectModal").classList.remove("open");
-      if (state.blockPos < state.filtered.length - 1) {
-        state.blockPos++;
-        loadCurrentBlock();
-      }
-    };
-
-    $("btnSubmitReview").onclick = async () => {
-      const btn = $("btnSubmitReview");
-      const origText = btn.textContent;
-      btn.textContent = "⏳ Envoi…";
-      try {
-        const res = await fetch("/api/submit_review", { method: "POST" });
-        const out = await res.json();
-        if (out.ok && out.signal) {
-          const s = out.signal;
-          btn.textContent = s.rejected > 0 ? `✓ Envoyé (✕${s.rejected})` : `✓ Envoyé (✓${s.approved})`;
-          btn.classList.add("active");
-          setTimeout(() => {
-            btn.textContent = origText;
-            btn.classList.remove("active");
-          }, 3000);
-        } else {
-          btn.textContent = "Erreur";
-          setTimeout(() => { btn.textContent = origText; }, 2500);
-        }
-      } catch (e) {
-        btn.textContent = "Erreur";
-        setTimeout(() => { btn.textContent = origText; }, 2500);
-      }
-    };
-    $("btnHub").onclick = () => {
-      const proto = window.location.protocol || "http:";
-      const host = window.location.hostname || "localhost";
-      window.location.href = `${proto}//${host}:8765/hub`;
-    };
-    $("btnList").onclick = openListDrawer;
-    $("btnCloseList").onclick = () => $("listModal").classList.remove("open");
-    $("searchInput").oninput = openListDrawer;
-
-    $("btnReload").onclick = async () => {
-      const curUid = state.filtered[state.blockPos] ? state.filtered[state.blockPos].uid : null;
+    byId("submitReview").onclick = submitReview;
+    byId("openList").onclick = () => { byId("blockPanel").classList.add("open"); if (rows[position]) rows[position].scrollIntoView({ block: "center" }); };
+    byId("closeList").onclick = () => byId("blockPanel").classList.remove("open");
+    byId("reload").onclick = async () => {
+      byId("reload").disabled = true;
       await fetch("/api/reload");
-      const r = await fetch("/api/catalog");
-      state.catalog = await r.json();
-      applyFilters(curUid);
+      catalog = await (await fetch("/api/catalog")).json();
+      byId("reload").disabled = false;
+      applyFilters(blocks[position] && blocks[position].uid);
+      loadMeasures();
     };
-
-    window.addEventListener("resize", () => rebuildStageDOM());
-
-    applyFilters();
-    requestAnimationFrame(animLoop);
+    new ResizeObserver(refit).observe(byId("stage"));
+    addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || byId("rejectDialog").open || event.target.matches("input, select, textarea") || !blocks.length) return;
+      const actions = {
+        ArrowLeft: () => step(-1), ArrowRight: () => step(1), ArrowUp: () => goTo(position - 1), ArrowDown: () => goTo(position + 1),
+        a: () => saveReview("approved", [], ""), r: openReject,
+      };
+      const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+      if (action) { event.preventDefault(); action(); }
+    });
+    applyFilters(decodeURIComponent(location.hash.slice(1)));
+    requestAnimationFrame(animate);
+    loadMeasures();
   }
 
-  init();
-})();
+  for (const link of document.querySelectorAll(".hubLink")) link.href = `${location.protocol}//${location.hostname}:8765/hub`;
+  start().catch((error) => { byId("title").textContent = "The catalogue could not be loaded"; byId("subtitle").textContent = error.message; });
+}
 </script>
 </body>
 </html>

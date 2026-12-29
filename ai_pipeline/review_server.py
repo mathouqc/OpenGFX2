@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import base64
 import concurrent.futures
+import functools
 import io
 import json
 import os
@@ -44,6 +45,11 @@ BASESET_DIR = ROOT / "baseset"
 GRAPHICS_DIR = ROOT / "graphics"
 UI_HTML_PATH = Path(__file__).resolve().parent / "review_ui.html"
 HUB_HTML_PATH = Path(__file__).resolve().parent / "review_hub.html"
+INGAME_HTML_PATH = Path(__file__).resolve().parent / "review_ingame.html"
+CSS_PATH = Path(__file__).resolve().parent / "review.css"
+MEASURES_PATH = ROOT / "ai_pipeline" / "tmp" / "review_measures.json"
+MEASURES_VERSION = 1  # raise it when the way of measuring changes
+INGAME_DIR = ROOT / "ai_pipeline" / "tmp" / "ingame"  # written by ingame/shots.py
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -375,6 +381,25 @@ def get_changed_hd_blocks() -> tuple[set[tuple[str, str]], set[str]]:
     return parse_diff(["diff", "-U0", "main...HEAD", "--", "baseset/nml"])
 
 
+def measure_colour_gap(old_rgb: np.ndarray, old_opaque: np.ndarray, new_rgb: np.ndarray, new_opaque: np.ndarray) -> dict:
+    """Shrink a 4x sprite to 1x and compare its colours with the 1x sprite, on the pixels that both have.
+
+    `colour_gap` is the mean RGB difference (0 = same colours, 255 = black against white). `lightness_gap` is the mean
+    signed one: above 0 the 4x is lighter. The idea comes from compare_zoom.py of SLOPenGFX 2 High Res (Siupahc, GPL v2 or later).
+    """
+    height = min(old_opaque.shape[0], new_opaque.shape[0] // 4)
+    width = min(old_opaque.shape[1], new_opaque.shape[1] // 4)
+    opaque = new_opaque[: height * 4, : width * 4]
+    colours = new_rgb[: height * 4, : width * 4].astype(np.float64) * opaque[..., None]
+    covered = opaque.reshape(height, 4, width, 4).sum((1, 3))
+    shared = (covered >= 8) & old_opaque[:height, :width]
+    if not shared.any():
+        return {"colour_gap": None, "lightness_gap": None}
+    shrunk = colours.reshape(height, 4, width, 4, 3).sum((1, 3))[shared] / covered[shared][:, None]
+    difference = shrunk - old_rgb[:height, :width][shared]
+    return {"colour_gap": round(float(np.abs(difference).mean()), 1), "lightness_gap": round(float(difference.mean()), 1)}
+
+
 class SpriteCatalog:
     def __init__(self, reviews_path: Path):
         self.reviews_path = reviews_path
@@ -383,6 +408,10 @@ class SpriteCatalog:
         self.img_cache: Dict[str, Tuple[int, Image.Image]] = {}
         self.reviews: Dict[str, dict] = self._load_reviews()
         self.palette_meta = build_palette_and_recolours()
+        self.palette_rgb = np.array([colour[:3] for colour in self.palette_meta["dos_palette"]], dtype=np.float64)
+        self.measures: Dict[str, dict] = {}
+        self.measures_done = False
+        self.measuring = threading.Lock()
         self.index_all()
 
     def _load_reviews(self) -> Dict[str, dict]:
@@ -784,6 +813,11 @@ class SpriteCatalog:
             diag["hd_has_toyland_struct"] = bool(uniq4 & IDX_TOYLAND_STRUCT)
 
             hd_fg = (idx4_arr != 0) & (rm_a > 0)
+            # Same colours as the page: the mask gives the hue, the remainder channel the brightness.
+            hd_rgb = self.palette_rgb[idx4_arr]
+            strongest = hd_rgb.max(2)
+            wanted = np.clip(strongest + rm_v.astype(np.float64) - 128, 0, 255)
+            hd_rgb = np.where(strongest[..., None] > 0, hd_rgb * (wanted / np.maximum(strongest, 1))[..., None], wanted[..., None])
             inter = int(np.logical_and(orig_fg_4x, hd_fg).sum())
             union = int(np.logical_or(orig_fg_4x, hd_fg).sum())
             diag["iou"] = round(inter / max(1, union), 3)
@@ -804,6 +838,7 @@ class SpriteCatalog:
             payload["hd_rgba_png_b64"] = base64.b64encode(buf.getvalue()).decode("ascii")
 
             hd_fg = arr4[:, :, 3] > 0
+            hd_rgb = arr4[:, :, :3]
             inter = int(np.logical_and(orig_fg_4x, hd_fg).sum())
             union = int(np.logical_or(orig_fg_4x, hd_fg).sum())
             diag["iou"] = round(inter / max(1, union), 3)
@@ -813,9 +848,54 @@ class SpriteCatalog:
             if diag["orig_has_1cc"] and ("/vehicles/" in p1.lower() or "/stations/" in p1.lower()):
                 diag["warnings"].append("1x uses 1CC indices on a recolourable asset but 4x is wired as bt32bpp!")
 
+        diag.update(measure_colour_gap(self.palette_rgb[idx1_arr], idx1_arr != 0, hd_rgb, hd_fg))
         payload["diagnostics"] = diag
         payload["review"] = self.reviews.get(uid, {})
         return payload
+
+    def _measure_block(self, uid: str) -> dict:
+        found = [self.get_sprite_payload(uid, index)["diagnostics"] for index in range(self.items[uid]["sprite_count"])]
+        gaps = [(one["colour_gap"], index) for index, one in enumerate(found) if one["colour_gap"] is not None]
+        overlaps = [(one["iou"], index) for index, one in enumerate(found) if one["iou"] is not None]
+        worst_gap, worst_gap_sprite = max(gaps, default=(None, None))
+        worst_overlap, worst_overlap_sprite = min(overlaps, default=(None, None))
+        return {
+            "colour_gap": round(sum(gap for gap, _ in gaps) / len(gaps), 1) if gaps else None,
+            "worst_colour_gap": worst_gap,
+            "worst_colour_gap_sprite": worst_gap_sprite,
+            "iou": round(sum(overlap for overlap, _ in overlaps) / len(overlaps), 3) if overlaps else None,
+            "worst_iou": worst_overlap,
+            "worst_iou_sprite": worst_overlap_sprite,
+        }
+
+    def measure_all(self) -> None:
+        """Measure every block, to sort them; what did not change since the last time is read from MEASURES_PATH."""
+        with self.measuring:
+            self.measures_done = False
+            try:
+                known = json.loads(MEASURES_PATH.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                known = {}
+            kept = {}
+            # Blocks of the branch first: they are what the page shows at the start.
+            for uid in sorted(self.ordered_uids, key=lambda uid: not self.items[uid]["changed_in_branch"]):
+                item = self.items.get(uid)
+                if item is None:
+                    continue
+                sheets = [ROOT / name for name in (item["base_png"], item["hd_png"], item["hd_mask_png"]) if name]
+                version = [sheet.stat().st_mtime_ns if sheet.is_file() else 0 for sheet in sheets] + [item["sprite_count"], MEASURES_VERSION]
+                entry = known.get(uid)
+                if entry is None or entry["version"] != version:
+                    try:
+                        entry = {"version": version, "values": self._measure_block(uid)}
+                    except Exception as error:  # one broken block must not stop the others; the page shows its error
+                        print(f"[review] {uid} not measured: {error}", flush=True)
+                        continue
+                kept[uid] = entry
+                self.measures[uid] = entry["values"]
+            MEASURES_PATH.parent.mkdir(parents=True, exist_ok=True)
+            MEASURES_PATH.write_text(json.dumps(kept), encoding="utf-8")
+            self.measures_done = True
 
 
 # ---------------------------------------------------------------------------
@@ -871,18 +951,18 @@ EXPECTED_PORT_HINTS = {
 }
 
 LABEL_HINTS = {
-    "OpenGFX2": "Principal (ai-highdef)",
-    "OpenGFX2-wt-aircraft": "Lot A — Avions 100% (air_toyland + disasters)",
-    "OpenGFX2-wt-rail": "Lot B — Trains (Monorail / Maglev / Arctic & Tropic)",
-    "OpenGFX2-wt-road-gen2": "Lot C — Camions Gen 2 (road_lorries_secondgeneration)",
+    "OpenGFX2": "Main (ai-highdef)",
+    "OpenGFX2-wt-aircraft": "Batch A: aircraft (Toyland, disasters)",
+    "OpenGFX2-wt-rail": "Batch B: trains (monorail, maglev, arctic, tropic)",
+    "OpenGFX2-wt-road-gen2": "Batch C: second generation lorries",
 }
 
 BRANCH_LABEL_HINTS = {
-    "ai-highdef": "Principal (ai-highdef)",
-    "ai-wt-aircraft": "Lot A — Avions 100%, Eau 100%, Effets 100%",
-    "ai-wt-rail": "Lot B — Trains 100% (Monorail / Maglev / Rail)",
-    "ai-wt-road-gen2": "Lot C — Camions & Road 100%",
-    "ai-wt-signals-trees": "Lot D — Signaux 100% & Arbres Toyland 100%",
+    "ai-highdef": "Main (ai-highdef)",
+    "ai-wt-aircraft": "Batch A: aircraft, water, effects",
+    "ai-wt-rail": "Batch B: trains (monorail, maglev, rail)",
+    "ai-wt-road-gen2": "Batch C: lorries and roads",
+    "ai-wt-signals-trees": "Batch D: signals and Toyland trees",
 }
 
 
@@ -1109,6 +1189,52 @@ def build_server_meta(catalog: SpriteCatalog, own_port: int) -> dict:
     }
 
 
+def list_ingame_runs() -> List[dict]:
+    """Every series of in-game pictures, newest first."""
+    runs = []
+    for folder in INGAME_DIR.iterdir() if INGAME_DIR.is_dir() else []:
+        pictures = [
+            {
+                "file": picture.name,
+                "version": picture.stat().st_mtime_ns,
+                "reference": (folder / "reference" / picture.name).is_file(),
+            }
+            for picture in sorted(folder.glob("*.png"))
+            if not picture.stem.endswith("-compared")
+        ]
+        if not pictures:
+            continue
+        try:
+            info = json.loads((folder / "run.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            info = {}
+        modified = max(picture["version"] for picture in pictures) / 1e9
+        runs.append({"name": folder.name, "modified": modified, "info": info, "pictures": pictures})
+    return sorted(runs, key=lambda run: run["modified"], reverse=True)
+
+
+def ingame_picture_path(run: str, file: str, reference: bool) -> Path:
+    """Path of a picture; names that could lead out of the folder are refused."""
+    if not re.fullmatch(r"\w[\w.-]*", run) or not re.fullmatch(r"\w[\w.-]*\.png", file):
+        raise FileNotFoundError("No such picture")
+    path = INGAME_DIR / run / ("reference" if reference else "") / file
+    if not path.is_file():
+        raise FileNotFoundError("No such picture")
+    return path
+
+
+@functools.lru_cache(maxsize=256)
+def ingame_thumbnail(path: Path, modified: int) -> bytes:
+    """The middle of a picture as a small JPEG; `modified` renews the cache when the picture changes."""
+    with Image.open(path) as picture:
+        width, height = picture.size
+        middle = picture.convert("RGB").crop((width // 5, height // 5, width * 4 // 5, height * 4 // 5))
+    middle.thumbnail((480, 480))
+    buffer = io.BytesIO()
+    middle.save(buffer, "JPEG", quality=82)
+    return buffer.getvalue()
+
+
 def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
     class ReviewHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args) -> None:
@@ -1124,13 +1250,32 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
             self.end_headers()
             self.wfile.write(raw)
 
-        def _send_html(self, html_bytes: bytes) -> None:
+        def _send_bytes(self, content: bytes, content_type: str, cache: str = "no-store") -> None:
             self.send_response(HTTPStatus.OK)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(html_bytes)))
-            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(content)))
+            self.send_header("Cache-Control", cache)
             self.end_headers()
-            self.wfile.write(html_bytes)
+            self.wfile.write(content)
+
+        def _send_html(self, html_bytes: bytes) -> None:
+            self._send_bytes(html_bytes, "text/html; charset=utf-8")
+
+        def _send_ingame_picture(self, query: Dict[str, List[str]]) -> None:
+            def value(name: str) -> str:
+                return query.get(name, [""])[0]
+
+            try:
+                path = ingame_picture_path(value("run"), value("file"), value("reference") == "1")
+            except FileNotFoundError as error:
+                self._send_json({"error": str(error)}, status=404)
+                return
+            # The page puts the version of the picture in the address, so the browser can keep it.
+            cache = "private, max-age=604800"
+            if value("small") == "1":
+                self._send_bytes(ingame_thumbnail(path, path.stat().st_mtime_ns), "image/jpeg", cache)
+            else:
+                self._send_bytes(path.read_bytes(), "image/png", cache)
 
         def do_GET(self) -> None:
             parsed = urllib.parse.urlparse(self.path)
@@ -1142,6 +1287,14 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                     self._send_html(UI_HTML_PATH.read_bytes())
                 elif path == "/hub" or path == "/hub/":
                     self._send_html(HUB_HTML_PATH.read_bytes())
+                elif path == "/ingame" or path == "/ingame/":
+                    self._send_html(INGAME_HTML_PATH.read_bytes())
+                elif path == "/review.css":
+                    self._send_bytes(CSS_PATH.read_bytes(), "text/css; charset=utf-8")
+                elif path == "/api/ingame":
+                    self._send_json({"runs": list_ingame_runs()})
+                elif path == "/api/ingame/picture":
+                    self._send_ingame_picture(qs)
                 elif path == "/api/meta":
                     self._send_json(build_server_meta(catalog, own_port))
                 elif path == "/api/hub":
@@ -1154,11 +1307,15 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                     uid = qs.get("uid", [""])[0]
                     idx = int(qs.get("idx", ["0"])[0])
                     self._send_json(catalog.get_sprite_payload(uid, idx))
+                elif path == "/api/measures":
+                    self._send_json({"done": catalog.measures_done, "blocks": dict(catalog.measures)})
                 elif path == "/api/reviews":
                     self._send_json(catalog.reviews)
                 elif path == "/api/reload":
                     catalog.img_cache.clear()
                     catalog.index_all()
+                    catalog.measures_done = False
+                    threading.Thread(target=catalog.measure_all, daemon=True).start()
                     self._send_json({"ok": True, "total_blocks": len(catalog.ordered_uids)})
                 else:
                     self._send_json({"error": "Not found"}, status=404)
@@ -1467,6 +1624,7 @@ def main() -> None:
         notify_cfg = load_hub_notify_config(args.discord_webhook)
         start_hub_notifier_thread(catalog, args.port, notify_cfg, send_test=args.notify_test)
 
+    threading.Thread(target=catalog.measure_all, daemon=True).start()
     server = ThreadingHTTPServer((args.host, args.port), make_handler(catalog, own_port=args.port))
     print(f"[review] Server listening on http://localhost:{args.port} (Hub: http://localhost:{args.port}/hub)", flush=True)
     for ip in get_lan_ips():

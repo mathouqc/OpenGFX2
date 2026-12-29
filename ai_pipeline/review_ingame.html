@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-game pictures</title>
+<link rel="stylesheet" href="/review.css">
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+  aside { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+  .choices { display: grid; gap: 8px; padding: 12px; }
+  #scenes { overflow: auto; padding: 0 12px 12px; display: grid; gap: 12px; align-content: start; }
+  .scene { display: grid; gap: 4px; min-height: auto; white-space: normal; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; color: var(--muted); }
+  .scene:hover { background: none; color: var(--ink); }
+  .scene img { display: block; width: 100%; aspect-ratio: 11 / 6; object-fit: cover; background: var(--soft); border-radius: 4px; }
+  .scene[aria-current=true] { color: var(--ink); }
+  .scene[aria-current=true] img { outline: 2px solid var(--ink); outline-offset: 2px; }
+  #scenes { padding-top: 4px; }
+  #work { display: flex; flex-direction: column; min-height: 0; }
+  .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; }
+  .tools h1 { margin-right: auto; }
+  #compareWith { width: 230px; }
+  #view { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--soft); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  #view.dragging { cursor: grabbing; }
+  #layers { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #layers img { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+  #layers.enlarged img { image-rendering: pixelated; }
+  #curtain { position: absolute; top: 0; bottom: 0; width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; }
+  #curtain::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 0 1px #0006; }
+  #curtain::after { content: ""; position: absolute; left: 13px; top: 50%; width: 18px; height: 34px; margin-top: -17px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px #0006; }
+  #view span { position: absolute; top: 0; padding: 3px 9px; background: #000a; color: #fff; font-size: 13px; pointer-events: none; }
+  #beforeLabel { left: 0; }
+  #afterLabel { right: 0; }
+  #message { padding: 48px 16px; max-width: 60ch; margin: auto; }
+  code { font: 13px/1.6 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  @media (max-width: 899px) {
+    main { display: flex; flex-direction: column; }
+    aside { border: 0; flex: none; }
+    #work { flex: 1; }
+    #scenes { display: flex; overflow-x: auto; padding-bottom: 8px; }
+    .scene { width: 116px; flex: none; }
+    #compareWith { width: 100%; order: 3; }
+    .choices { padding-bottom: 8px; }
+    .tools { padding: 8px 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav>
+    <a href="/">Sprites</a>
+    <a href="/ingame" aria-current="page">In game</a>
+    <a class="hubLink" href="/hub">Worktrees</a>
+  </nav>
+</header>
+<main id="main" hidden>
+  <aside>
+    <div class="choices">
+      <select id="run" aria-label="Series"></select>
+      <p id="details" class="muted"></p>
+    </div>
+    <div id="scenes"></div>
+  </aside>
+  <section id="work">
+    <div class="tools">
+      <h1 id="title"></h1>
+      <select id="compareWith" aria-label="Compare with"></select>
+      <div class="segmented">
+        <button id="fit" title="Show the whole picture (0)">Fit</button>
+        <button id="full" title="One picture pixel per screen pixel (1)">100%</button>
+      </div>
+    </div>
+    <div id="view">
+      <div id="layers"><img id="after" alt=""><img id="before" alt=""></div>
+      <span id="beforeLabel">Before</span><span id="afterLabel">After</span>
+      <div id="curtain"></div>
+    </div>
+  </section>
+</main>
+<div id="message" hidden></div>
+<script>
+{
+  const SCENES = {
+    buses: "Buses", "lorries-first": "Lorries, 1st generation", "lorries-second": "Lorries, 2nd generation", "lorries-third": "Lorries, 3rd generation",
+    trains: "Trains", monorail: "Monorail", maglev: "Maglev", ships: "Ships", aircraft: "Aircraft", airports: "Airports", "airports-old": "Small airports",
+    heliports: "Heliports", signals: "Signals", "signals-turned": "Signals, turned", semaphores: "Semaphores", "semaphores-turned": "Semaphores, turned",
+    waterside: "Waterside", town: "Town", industries: "Industries", trees: "Trees",
+  };
+  const CLIMATES = { temperate: "temperate", arctic: "arctic", tropic: "tropical", toyland: "Toyland" };
+  const byId = (id) => document.getElementById(id);
+  const make = (tag, properties = {}, ...children) => { const node = Object.assign(document.createElement(tag), properties); node.append(...children); return node; };
+
+  let runs = [], run, picture;
+  let scale = 1, left = 0, top = 0, fitted = true, curtain = 0.5, compared = false;
+
+  const address = (runName, item, reference, small) =>
+    `/api/ingame/picture?${new URLSearchParams({ run: runName, file: item.file, reference: reference ? 1 : 0, small: small ? 1 : 0, version: item.version })}`;
+  function sceneName(file) {
+    const [, scene, number] = file.match(/^(.*?)(?:-(\d+))?\.png$/);
+    const name = SCENES[scene] || scene;
+    return Number(number) > 0 ? `${name}, picture ${Number(number) + 1}` : name;
+  }
+  const climateOf = (candidate) => candidate.info.climate || "";
+  const shortSet = (name) => (name || "").replace(/^OpenGFX2_HighDef-|\.tar$/g, "");
+  const dateOf = (candidate) => new Date(candidate.modified * 1000).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
+  // ---- Pan and zoom --------------------------------------------------------
+  function place() {
+    const view = byId("view"), image = byId("after");
+    const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+    const limit = (value, size, room) => (size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, value)));
+    left = limit(left, width, view.clientWidth);
+    top = limit(top, height, view.clientHeight);
+    byId("layers").style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+    byId("layers").classList.toggle("enlarged", scale * devicePixelRatio > 1.01);
+    const line = curtain * view.clientWidth;
+    byId("curtain").style.left = line + "px";
+    byId("before").style.clipPath = `inset(0 ${Math.max(0, image.naturalWidth - (line - left) / scale)}px 0 0)`;
+  }
+  const fitScale = () => Math.min(byId("view").clientWidth / byId("after").naturalWidth, byId("view").clientHeight / byId("after").naturalHeight);
+  function fit() { if (!byId("after").naturalWidth) return; scale = fitScale(); fitted = true; place(); }
+  function zoomTo(wanted, x = byId("view").clientWidth / 2, y = byId("view").clientHeight / 2) {
+    const next = Math.max(fitScale(), Math.min(8, wanted));
+    left = x - (x - left) * next / scale;
+    top = y - (y - top) * next / scale;
+    scale = next;
+    fitted = scale <= fitScale();
+    place();
+  }
+
+  const pointers = new Map();
+  const view = byId("view");
+  const inside = (event) => { const box = view.getBoundingClientRect(); return { x: event.clientX - box.left, y: event.clientY - box.top }; };
+  const release = (event) => { pointers.delete(event.pointerId); if (!pointers.size) view.classList.remove("dragging"); };
+  view.onpointerdown = (event) => { view.setPointerCapture(event.pointerId); pointers.set(event.pointerId, inside(event)); view.classList.add("dragging"); };
+  view.onpointermove = (event) => {
+    if (!pointers.has(event.pointerId)) return;
+    const measure = () => {
+      const points = [...pointers.values()].slice(0, 2), other = points[1] || points[0];
+      return { x: (points[0].x + other.x) / 2, y: (points[0].y + other.y) / 2, spread: Math.hypot(points[0].x - other.x, points[0].y - other.y) };
+    };
+    const old = measure();
+    pointers.set(event.pointerId, inside(event));
+    const now = measure();
+    left += now.x - old.x;
+    top += now.y - old.y;
+    if (old.spread > 0 && now.spread > 0) zoomTo(scale * now.spread / old.spread, now.x, now.y); else place();
+  };
+  view.onpointerup = view.onpointercancel = release;
+  view.addEventListener("wheel", (event) => { event.preventDefault(); const point = inside(event); zoomTo(scale * Math.exp(-event.deltaY * 0.0015), point.x, point.y); }, { passive: false });
+  view.ondblclick = (event) => { const point = inside(event); if (fitted) zoomTo(1 / devicePixelRatio, point.x, point.y); else fit(); };
+  const handle = byId("curtain");
+  handle.onpointerdown = (event) => { event.stopPropagation(); handle.setPointerCapture(event.pointerId); };
+  handle.onpointermove = (event) => {
+    event.stopPropagation();
+    if (!handle.hasPointerCapture(event.pointerId)) return;
+    curtain = Math.max(0, Math.min(1, inside(event).x / view.clientWidth));
+    place();
+  };
+  handle.onpointerup = handle.onpointercancel = (event) => event.stopPropagation();
+  handle.ondblclick = (event) => event.stopPropagation();
+
+  // ---- Pictures ------------------------------------------------------------
+  function showCompared() {
+    const choice = byId("compareWith").value;
+    compared = choice !== "";
+    for (const id of ["before", "curtain", "beforeLabel", "afterLabel"]) byId(id).hidden = !compared;
+    if (!compared) return;
+    const other = choice === "reference" ? run : runs.find((candidate) => candidate.name === choice);
+    const item = choice === "reference" ? picture : other.pictures.find((candidate) => candidate.file === picture.file);
+    byId("before").src = address(other.name, item, choice === "reference");
+  }
+
+  function showPicture(item) {
+    picture = item;
+    for (const button of byId("scenes").children) button.setAttribute("aria-current", button.dataset.file === item.file);
+    byId("title").textContent = sceneName(item.file);
+    const select = byId("compareWith");
+    const wanted = select.value;
+    const others = runs.filter((candidate) => candidate !== run && climateOf(candidate) === climateOf(run) && candidate.pictures.some((one) => one.file === item.file));
+    select.replaceChildren(new Option("No comparison", ""),
+      ...(item.reference ? [new Option("Old build" + (run.info.reference ? ` (${shortSet(run.info.reference)})` : ""), "reference")] : []),
+      ...others.map((candidate) => new Option(`Series of ${dateOf(candidate)}`, candidate.name)));
+    select.value = [...select.options].some((option) => option.value === wanted) && wanted ? wanted : item.reference ? "reference" : "";
+    byId("after").src = address(run.name, item);
+    showCompared();
+    history.replaceState(null, "", "#" + new URLSearchParams({ run: run.name, file: item.file }));
+  }
+
+  function showRun(name, file) {
+    run = runs.find((candidate) => candidate.name === name) || runs[0];
+    byId("run").value = run.name;
+    byId("details").textContent = [shortSet(run.info.set), climateOf(run) && `${CLIMATES[climateOf(run)] || climateOf(run)} climate`].filter(Boolean).join(", ");
+    byId("scenes").replaceChildren(...run.pictures.map((item) => {
+      const button = make("button", { className: "scene" }, make("img", { src: address(run.name, item, false, true), alt: "", loading: "lazy" }), sceneName(item.file));
+      button.dataset.file = item.file;
+      button.onclick = () => showPicture(item);
+      return button;
+    }));
+    fitted = true;
+    showPicture(run.pictures.find((item) => item.file === file) || run.pictures[0]);
+  }
+
+  async function start() {
+    runs = (await (await fetch("/api/ingame")).json()).runs;
+    if (!runs.length) {
+      byId("message").hidden = false;
+      byId("message").append(make("h1", { textContent: "No pictures yet" }), make("p", { textContent: "Run this command, then reload the page:" }),
+        make("code", { textContent: ".venv\\Scripts\\python.exe -X utf8 ai_pipeline/ingame/shots.py buses trains" }));
+      return;
+    }
+    byId("main").hidden = false;
+    byId("run").append(...runs.map((candidate) => new Option(dateOf(candidate) + (/^\d{4}-/.test(candidate.name) ? "" : `, ${candidate.name}`), candidate.name)));
+    byId("run").onchange = (event) => showRun(event.target.value, picture.file);
+    byId("compareWith").onchange = showCompared;
+    byId("fit").onclick = fit;
+    byId("full").onclick = () => zoomTo(1 / devicePixelRatio);
+    byId("after").onload = () => { if (fitted) fit(); else place(); };
+    new ResizeObserver(() => { if (fitted) fit(); else place(); }).observe(view);
+    addEventListener("keydown", (event) => {
+      if (event.target.matches("input, select") || event.ctrlKey || event.metaKey || event.altKey) return;
+      const index = run.pictures.indexOf(picture), count = run.pictures.length;
+      const actions = {
+        ArrowDown: () => showPicture(run.pictures[(index + 1) % count]), ArrowUp: () => showPicture(run.pictures[(index + count - 1) % count]),
+        0: fit, 1: () => zoomTo(1 / devicePixelRatio),
+      };
+      if (!actions[event.key]) return;
+      event.preventDefault();
+      actions[event.key]();
+      byId("scenes").children[run.pictures.indexOf(picture)].scrollIntoView({ block: "nearest" });
+    });
+    const wanted = new URLSearchParams(location.hash.slice(1));
+    showRun(wanted.get("run"), wanted.get("file"));
+  }
+  for (const link of document.querySelectorAll(".hubLink")) link.href = `${location.protocol}//${location.hostname}:8765/hub`;
+  start().catch((error) => { byId("message").hidden = false; byId("message").textContent = "The pictures could not be loaded: " + error.message; });
+}
+</script>
+</body>
+</html>

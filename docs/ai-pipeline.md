@@ -103,7 +103,11 @@ months without a screen and takes 4x pictures in a hidden window. A person still
 .venv\Scripts\python.exe -X utf8 ai_pipeline/ingame/shots.py trains --reference baseset/OLDER_BUILD.tar   # both, one above the other
 ```
 
-Pictures go to `ai_pipeline/tmp/ingame/<time>/`.
+The **In game** page of `review_server.py` (`/ingame`) shows the pictures, with zoom and a before/after curtain against the
+`--reference` build or another series. They are stored in `ai_pipeline/tmp/ingame/<time>/`.
+
+The **Sprites** page also gives the *colour gap* of each sprite: the mean RGB difference between the 1x and the shrunk 4x.
+90 % of the official blocks are below 36. Sort by it to find sprites whose colours changed; it does not judge the drawing.
 
 The script needs its own OpenTTD, compiled once in the git-ignored
 `ai_pipeline/tmp/openttd/` (Visual Studio with C++, CMake and vcpkg; about 15 minutes):
