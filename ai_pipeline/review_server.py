@@ -20,6 +20,7 @@ import base64
 import concurrent.futures
 import functools
 import io
+import ipaddress
 import json
 import os
 import re
@@ -1240,6 +1241,45 @@ def ingame_thumbnail(path: Path, modified: int) -> bytes:
     return buffer.getvalue()
 
 
+REVIEW_STATUSES = {"pending", "approved", "rejected"}
+REVIEW_TAGS = {"recolour", "animation", "alignment", "halo", "style", "placeholder"}  # same as REASONS in review_ui.html
+MAX_NOTE_LENGTH = 2000
+MAX_BODY_SIZE = 64 * 1024
+
+
+def is_own_host(host: str) -> bool:
+    """Whether a Host header names this computer. Refusing other names stops web sites that point their domain at it."""
+    try:
+        name = (urllib.parse.urlsplit(f"//{host}").hostname or "").lower()
+    except ValueError:
+        return False
+    try:
+        ipaddress.ip_address(name)
+        return True
+    except ValueError:
+        pass
+    computer, _, domain = name.partition(".")
+    return name == "localhost" or (
+        computer == socket.gethostname().lower() and (domain in ("", "local", "lan", "home") or domain.endswith(".ts.net"))
+    )
+
+
+def checked_review(body: Any, catalog: SpriteCatalog) -> Tuple[str, dict]:
+    """The block and the review of a request; ValueError if anything in it is not what the page sends."""
+    if not isinstance(body, dict) or body.get("uid") not in catalog.items:
+        raise ValueError("Unknown block")
+    status, tags, note, sprite_index = body.get("status"), body.get("tags", []), body.get("note", ""), body.get("sprite_idx")
+    if status not in REVIEW_STATUSES:
+        raise ValueError("Unknown status")
+    if not isinstance(tags, list) or not all(isinstance(tag, str) and tag in REVIEW_TAGS for tag in tags):
+        raise ValueError("Unknown tag")
+    if not isinstance(note, str) or len(note) > MAX_NOTE_LENGTH:
+        raise ValueError(f"The note must be a text of at most {MAX_NOTE_LENGTH} characters")
+    if sprite_index is not None and type(sprite_index) is not int:
+        raise ValueError("The sprite must be a number")
+    return body["uid"], {"status": status, "tags": tags, "note": note, "sprite_idx": sprite_index}
+
+
 def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
     class ReviewHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args) -> None:
@@ -1282,7 +1322,22 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
             else:
                 self._send_bytes(path.read_bytes(), "image/png", cache)
 
+        def _refused(self) -> bool:
+            """Answer 403 to requests that do not come from our own page."""
+            host = self.headers.get("Host", "")
+            origin = self.headers.get("Origin")
+            allowed = is_own_host(host)
+            if self.command == "POST":
+                # A form of another site cannot send JSON, and a browser always names the origin of a POST.
+                allowed = allowed and self.headers.get_content_type() == "application/json" and origin in (None, f"http://{host}", f"https://{host}")
+            if not allowed:
+                self.close_connection = True
+                self._send_json({"error": "Request refused"}, status=403)
+            return not allowed
+
         def do_GET(self) -> None:
+            if self._refused():
+                return
             parsed = urllib.parse.urlparse(self.path)
             path = parsed.path
             qs = urllib.parse.parse_qs(parsed.query)
@@ -1316,19 +1371,25 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                     self._send_json({"done": catalog.measures_done, "blocks": dict(catalog.measures)})
                 elif path == "/api/reviews":
                     self._send_json(catalog.reviews)
-                elif path == "/api/reload":
-                    catalog.img_cache.clear()
-                    catalog.index_all()
-                    catalog.measures_done = False
-                    threading.Thread(target=catalog.measure_all, daemon=True).start()
-                    self._send_json({"ok": True, "total_blocks": len(catalog.ordered_uids)})
                 else:
                     self._send_json({"error": "Not found"}, status=404)
             except Exception as exc:
                 self._send_json({"error": str(exc)}, status=500)
 
         def do_POST(self) -> None:
+            if self._refused():
+                return
             parsed = urllib.parse.urlparse(self.path)
+            if parsed.path == "/api/reload":
+                try:
+                    catalog.img_cache.clear()
+                    catalog.index_all()
+                    catalog.measures_done = False
+                    threading.Thread(target=catalog.measure_all, daemon=True).start()
+                    self._send_json({"ok": True, "total_blocks": len(catalog.ordered_uids)})
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, status=500)
+                return
             if parsed.path == "/api/submit_review":
                 try:
                     _, branch = _git_run(ROOT, ["rev-parse", "--abbrev-ref", "HEAD"])
@@ -1371,23 +1432,13 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                 return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                body = json.loads(self.rfile.read(length).decode("utf-8"))
-                uid = body["uid"]
-                status = body.get("status", "pending")
-                tags = body.get("tags", [])
-                note = body.get("note", "")
-                sprite_idx = body.get("sprite_idx", None)
-
-                if status == "pending" and not note and not tags:
+                if not 0 < length <= MAX_BODY_SIZE:
+                    raise ValueError("Empty or too large request")
+                uid, review = checked_review(json.loads(self.rfile.read(length).decode("utf-8")), catalog)
+                if review["status"] == "pending" and not review["note"] and not review["tags"]:
                     catalog.reviews.pop(uid, None)
                 else:
-                    catalog.reviews[uid] = {
-                        "status": status,
-                        "tags": tags,
-                        "note": note,
-                        "sprite_idx": sprite_idx,
-                        "updated_at": datetime.now(timezone.utc).isoformat(),
-                    }
+                    catalog.reviews[uid] = {**review, "updated_at": datetime.now(timezone.utc).isoformat()}
                 catalog.save_reviews()
                 self._send_json({"ok": True, "review": catalog.reviews.get(uid, {})})
             except Exception as exc:

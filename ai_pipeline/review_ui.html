@@ -193,7 +193,7 @@
   <form method="dialog">
     <h1>Reject this block</h1>
     <div id="reasons" class="reasons"></div>
-    <textarea id="rejectNote" rows="4" placeholder="What is wrong (optional)" aria-label="Note"></textarea>
+    <textarea id="rejectNote" rows="4" maxlength="2000" placeholder="What is wrong (optional)" aria-label="Note"></textarea>
     <div class="dialogActions">
       <button value="cancel">Cancel</button>
       <button id="confirmReject" type="button" class="primary">Reject</button>
@@ -208,6 +208,7 @@
   const DEFAULT_FIRST = "Dark Blue (Default)";
   const DEFAULT_SECOND = "Green (Default 2CC)";
   const FRAME_DURATION = 750;
+  const JSON_POST = { method: "POST", headers: { "Content-Type": "application/json" } }; // the server refuses anything else
   const USUAL_COLOUR_GAP = 36; // 90 % of the official blocks are below
   const LIGHTNESS_STEP = 8;    // smaller differences of lightness are not worth a word
 
@@ -571,7 +572,7 @@
     const block = blocks[position];
     try {
       const response = await fetch("/api/review", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        ...JSON_POST,
         body: JSON.stringify({ uid: block.uid, status, tags, note, sprite_idx: spriteIndex }),
       });
       const answer = await response.json();
@@ -602,7 +603,7 @@
     button.disabled = true;
     button.textContent = "Submitting…";
     try {
-      const answer = await (await fetch("/api/submit_review", { method: "POST" })).json();
+      const answer = await (await fetch("/api/submit_review", JSON_POST)).json();
       button.textContent = answer.ok ? `Submitted, ${answer.signal.rejected} rejected` : "Not submitted";
     } catch {
       button.textContent = "Not submitted";
@@ -670,7 +671,7 @@
     byId("closeList").onclick = () => byId("blockPanel").classList.remove("open");
     byId("reload").onclick = async () => {
       byId("reload").disabled = true;
-      await fetch("/api/reload");
+      await fetch("/api/reload", JSON_POST);
       catalog = await (await fetch("/api/catalog")).json();
       byId("reload").disabled = false;
       applyFilters(blocks[position] && blocks[position].uid);
