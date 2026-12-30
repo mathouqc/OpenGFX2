@@ -136,7 +136,10 @@ class CatalogTest(unittest.TestCase):
         self.assertIn("outline", changed(overlap=0.7))
         leak = sprite.indices.copy()
         leak[np.nonzero(sprite.solid)[0][:60], np.nonzero(sprite.solid)[1][:60]] = 82
-        self.assertIn("second", changed(indices=leak))
+        self.assertNotIn("second", changed(indices=leak))
+        with_leak = copy.copy(sprite)
+        with_leak.indices = leak
+        self.assertIn("second", {kind for kind, _ in check_sprites.check_sprite(with_leak, "Stations, Depots & Airports")})
         self.assertIn("company", changed(indices=np.where(sprite.solid, 5, 0)))
         ones = np.ones((4, 4), bool)
         self.assertIn("enlarged", changed(solid=np.kron(sprite.old_solid, ones), colours=np.kron(sprite.old_colours, ones[..., None])))

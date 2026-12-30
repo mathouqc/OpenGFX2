@@ -8,6 +8,7 @@ next to it. Working files go to ai_pipeline/tmp/<batch>/. Every command takes bl
     python ai_pipeline/batch.py generate road_lorries_gen3 spr3532   have Codex draw them (--tries 3: three drawings to choose from)
     python ai_pipeline/batch.py ingest   road_lorries_gen3 spr3532   put them in the 4x sheet, the other blocks stay as they are
     python ai_pipeline/batch.py wire     road_lorries_gen3 spr3532   add the 4x lines to the .pnml
+    python ai_pipeline/batch.py paint    ships spr3677               only correct the company colour of finished sprites
 
 "company": false in the batch or in a block keeps blue things blue: water, glass, wrapping paper, whatever never takes the
 company colour. "style" is an approved block of the same sheet, or the path of a picture.
@@ -25,13 +26,14 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "graphics"), str(ROOT / "ai_pipeline")]
 import custom_dither  # noqa: E402
 import tools as graphics_tools  # noqa: E402
 from ai_pipeline import check_frames, fast_dither, ingest_turnaround  # noqa: E402
-from ai_pipeline.check_sprites import blue_paint  # noqa: E402
+from ai_pipeline.check_sprites import blue_paint, grown  # noqa: E402
 
 BLUE, GREEN, WHITE = (0, 0, 255), (0, 255, 0), (255, 255, 255)
 CELL_WIDTH, CELL_HEIGHT, DIVIDER = 378, 380, 8  # pose guide
@@ -67,7 +69,7 @@ class Batch:
 
     def base_line(self, block: str) -> re.Match:
         """The 1x line of a block: (whole line, stem of its sheet, sprites)."""
-        found = re.search(rf'^base_graphics {re.escape(block)}\s*\([^"\n]*"\.\./([^"\n]+)_8bpp\.png"\)\s*\{{([^{{}}]*)\}}[^\n]*$', self.source.read_text(encoding="utf-8"), re.M)
+        found = re.search(rf'^(?:base_graphics|replace) {re.escape(block)}\s*\([^"\n]*"\.\./([^"\n]+)_8bpp\.png"\)\s*\{{([^{{}}]*)\}}[^\n]*$', self.source.read_text(encoding="utf-8"), re.M)
         if not found:
             sys.exit(f"{block}: no base_graphics line in {self.source.name}")
         if found[1] != self.settings["sheet_1x"]:
@@ -144,7 +146,9 @@ def prepare(batch: Batch, blocks: list) -> None:
         on_grid(batch, [batch.small_cell(box) for box in batch.boxes(block)], BLUE).save(batch.work / "guides" / f"{block}.png")
         description = batch.blocks[block]
         like = batch.settings["like"] if description.get("like") else ""
-        text = template.replace("{subject}", description["subject"]).replace("{like}", like)
+        text = template.replace("{like}", like)
+        for name, words in {**batch.settings.get("defaults", {}), **description}.items():  # {subject} and whatever else the prompt asks for
+            text = text.replace(f"{{{name}}}", str(words))
         (batch.work / "prompts" / f"{block}.txt").write_text(text, encoding="utf-8")
     print(f"{len(blocks)} guides and prompts in {batch.work}")
 
@@ -296,6 +300,35 @@ def cells_of(batch: Batch, block: str) -> list:
     return cells
 
 
+def paint(batch: Batch, blocks: list) -> None:
+    """Give the company colour to the light and dark blue edges of the paint in finished sprites; eyes and windows keep theirs."""
+    sheet_path, mask_path = Path(f"{batch.large_stem}_32bpp.png"), Path(f"{batch.large_stem}_palmask.png")
+    sheet, mask_picture = np.array(Image.open(sheet_path).convert("RGB")), Image.open(mask_path)
+    mask, small_indices = np.array(mask_picture), np.array(Image.open(ROOT / f"{batch.settings['sheet_1x']}_8bpp.png"))
+    for block in blocks:
+        for left, top, width, height in batch.boxes(block):
+            area = slice(top * 4, (top + height) * 4), slice(left * 4, (left + width) * 4)
+            blue, painted = blue_paint(sheet[area]), (mask[area] >= 198) & (mask[area] <= 205)
+            small = small_indices[top:top + height, left:left + width]
+            near = grown(np.kron((small >= 198) & (small <= 205), np.ones((4, 4), bool)), 4)
+            touching = ndimage.binary_propagation(painted, np.ones((3, 3)), mask=painted | blue)
+            mask[area][(touching | (blue & near)) & ~painted] = COMPANY_INDEX
+    finished = Image.fromarray(mask)
+    finished.putpalette(mask_picture.getpalette())
+    finished.save(mask_path)
+    convert(sheet_path)
+    print(f"{len(blocks)} blocks painted in {mask_path.name}")
+
+
+def convert(sheet_path: Path) -> None:
+    """Make the 8bpp and 32bpp sheets of the game from a source sheet."""
+    fast_dither.install_patches()
+    try:
+        custom_dither.custom_dither_file(str(sheet_path))
+    finally:
+        fast_dither.shutdown_pool()
+
+
 def ingest(batch: Batch, blocks: list) -> None:
     missing = [str(batch.raw_path(block)) for block in blocks if not batch.raw_path(block).is_file()]
     if missing:
@@ -319,11 +352,7 @@ def ingest(batch: Batch, blocks: list) -> None:
     mask_picture = Image.fromarray(mask)
     mask_picture.putpalette(graphics_tools.openttd_palette_image().getpalette())
     mask_picture.save(mask_path)
-    fast_dither.install_patches()
-    try:
-        custom_dither.custom_dither_file(str(sheet_path))
-    finally:
-        fast_dither.shutdown_pool()
+    convert(sheet_path)
     print(f"{len(blocks)} blocks written to {sheet_path.relative_to(ROOT).as_posix()}")
 
 
@@ -355,7 +384,7 @@ def wire(batch: Batch, blocks: list) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["prepare", "generate", "ingest", "wire"])
+    parser.add_argument("command", choices=["prepare", "generate", "ingest", "wire", "paint"])
     parser.add_argument("batch")
     parser.add_argument("blocks", nargs="*")
     parser.add_argument("--tries", type=int, default=1, help="drawings of each block to choose from")
@@ -366,7 +395,7 @@ def main() -> None:
     if options.command == "generate":
         generate(batch, blocks, options.tries, options.jobs)
     else:
-        {"prepare": prepare, "ingest": ingest, "wire": wire}[options.command](batch, blocks)
+        {"prepare": prepare, "ingest": ingest, "wire": wire, "paint": paint}[options.command](batch, blocks)
 
 
 if __name__ == "__main__":

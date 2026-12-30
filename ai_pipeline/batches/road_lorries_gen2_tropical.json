@@ -1,0 +1,10 @@
+{
+  "source": "baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml",
+  "sheet_1x": "graphics/vehicles/64/road_lorries_secondgeneration_tropical",
+  "sheet_4x": "graphics/vehicles/256/road_lorries_secondgeneration_tropical",
+  "blocks": {
+    "tropical_spr3116": {
+      "subject": "Oil lorry, 2nd generation"
+    }
+  }
+}

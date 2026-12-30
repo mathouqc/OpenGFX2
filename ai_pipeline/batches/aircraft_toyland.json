@@ -1,0 +1,17 @@
+{
+  "source": "baseset/nml/toyland/toyland-0341-aircraft.pnml",
+  "sheet_1x": "graphics/vehicles/64/air_toyland",
+  "sheet_4x": "graphics/vehicles/256/air_toyland",
+  "centred": true,
+  "blocks": {
+    "spr341": {
+      "subject": "Ploddyphut 100"
+    },
+    "spr349": {
+      "subject": "Ploddyphut 500"
+    },
+    "spr357": {
+      "subject": "Flashbang X1"
+    }
+  }
+}

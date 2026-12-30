@@ -1,0 +1,14 @@
+{
+  "source": "baseset/nml/toyland/toyland-0401-ships.pnml",
+  "sheet_1x": "graphics/vehicles/64/water_toyland",
+  "sheet_4x": "graphics/vehicles/256/water_toyland",
+  "centred": true,
+  "blocks": {
+    "spr401": {
+      "subject": "Cargo ship"
+    },
+    "spr409": {
+      "subject": "Passenger ship"
+    }
+  }
+}

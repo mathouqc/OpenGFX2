@@ -1,0 +1,20 @@
+{
+  "source": "baseset/nml/base/base-3668-ships.pnml",
+  "sheet_1x": "graphics/vehicles/64/water",
+  "sheet_4x": "graphics/vehicles/256/water",
+  "centred": true,
+  "blocks": {
+    "spr3669": {
+      "subject": "Oil tanker"
+    },
+    "spr3677": {
+      "subject": "Cargo ship"
+    },
+    "spr3685": {
+      "subject": "Passenger ship"
+    },
+    "spr3693": {
+      "subject": "Hovercraft"
+    }
+  }
+}

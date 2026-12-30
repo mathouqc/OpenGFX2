@@ -9,12 +9,27 @@
   "prompt": "road_lorries_gen3.txt",
   "style": "spr3572",
   "like": "Image 3 = the approved-to-be EMPTY version of this very lorry. The vehicle (cab, chassis, deck, wheels, colours, size, position) must be identical to image 3 in every view; only the cargo is added.",
+  "defaults": {
+    "axles": "one front axle and TWO rear axles close together (tandem)."
+  },
   "blocks": {
+    "spr3484": {
+      "subject": "Coal lorry, 3rd generation, empty"
+    },
+    "spr3500": {
+      "subject": "Oil tanker lorry, 3rd generation",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. Images 1 and 3 win over image 2 here: image 2 has two rear axles, this lorry has one. TWO wheels in total are visible in a side view, never three."
+    },
+    "spr3572": {
+      "subject": "Coal lorry, 3rd generation, loaded with coal",
+      "like": "spr3484"
+    },
     "spr3532": {
       "subject": "Grain lorry, 3rd generation: open-topped tipper hopper body with light silver-grey metal walls and rim, a ROYAL BLUE horizontal band along the lower part of both body sides with the silver-grey wall below and above it, plain silver-grey tailgate. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside of the hopper is a clean dark grey metal cavity, no cargo at all."
     },
     "spr3540": {
-      "subject": "Timber lorry, 3rd generation: flat deck of warm BROWN-ORANGE wooden planks with a low dark edge, thin royal blue side rail under the deck, slim light grey steel upright posts (stakes) standing along both edges of the deck: three per side, evenly spaced. Blue cab, dark grey chassis. CARGO STATE: EMPTY. Bare deck, no logs.",
+      "subject": "Timber lorry, 3rd generation: flat deck of warm BROWN-ORANGE wooden planks with a low dark edge, royal blue side rail under the deck, slim light grey steel upright posts (stakes) standing along both edges of the deck: three per side, evenly spaced, TALL: their tops reach almost the height of the cab roof, as in image 1. Blue cab, dark grey chassis. CARGO STATE: EMPTY. Bare deck, no logs.",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. Images 1 and 3 win over image 2 here: image 2 has two rear axles, this lorry has one. TWO wheels in total are visible in a side view, never three.",
       "fill_underbody": [
         3,
         7
@@ -35,7 +50,8 @@
       "like": "spr3532"
     },
     "spr3588": {
-      "subject": "Timber lorry, 3rd generation: flat deck of warm BROWN-ORANGE wooden planks with a low dark edge, thin royal blue side rail under the deck, slim light grey steel upright posts (stakes) standing along both edges of the deck: three per side, evenly spaced. Blue cab, dark grey chassis. CARGO STATE: LOADED with a big pile of long brown tree trunks lying lengthwise between the posts, pale cream round cut ends visible at the rear (views 1, 2, 8), held by TWO wide royal blue straps around the pile. The pile is almost as high as the cab.",
+      "subject": "Timber lorry, 3rd generation: flat deck of warm BROWN-ORANGE wooden planks with a low dark edge, royal blue side rail under the deck, slim light grey steel upright posts (stakes) standing along both edges of the deck: three per side, evenly spaced, TALL: their tops reach almost the height of the cab roof, as in image 1. Blue cab, dark grey chassis. CARGO STATE: LOADED with a big pile of long brown tree trunks lying lengthwise between the posts, pale cream round cut ends visible at the rear (views 1, 2, 8), held by TWO wide royal blue straps around the pile. The pile is almost as high as the cab.",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. Images 1 and 3 win over image 2 here: image 2 has two rear axles, this lorry has one. TWO wheels in total are visible in a side view, never three.",
       "like": "spr3540",
       "fill_underbody": [
         3,
@@ -57,6 +73,35 @@
         3,
         7
       ]
+    },
+    "spr3556": {
+      "subject": "Ore lorry, 3rd generation: high-sided open tipper body painted entirely ROYAL BLUE, straight vertical walls with closely spaced vertical reinforcing ribs along both sides and a slightly lighter blue top rim, plain blue tailgate. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside is a clean dark grey metal cavity."
+    },
+    "spr3604": {
+      "subject": "Ore lorry, 3rd generation: high-sided open tipper body painted entirely ROYAL BLUE, straight vertical walls with closely spaced vertical reinforcing ribs along both sides and a slightly lighter blue top rim, plain blue tailgate. Blue cab, dark grey chassis. CARGO STATE: FULL of rust-red iron ore: matte reddish-brown lumps, gently heaped a little above the rim over the whole length.",
+      "like": "spr3556"
+    },
+    "spr3620": {
+      "subject": "Ore lorry, 3rd generation: high-sided open tipper body painted entirely ROYAL BLUE, straight vertical walls with closely spaced vertical reinforcing ribs along both sides and a slightly lighter blue top rim, plain blue tailgate. Blue cab, dark grey chassis. CARGO STATE: FULL of copper ore: matte dark OLIVE-BROWN lumps (about #5A5514), gently heaped a little above the rim over the whole length. Not green, not metallic.",
+      "like": "spr3556"
+    },
+    "spr3636": {
+      "subject": "Fruit lorry, 3rd generation: LOW-sided open body painted entirely ROYAL BLUE, its walls only about half as high as the cab, with a few horizontal and vertical blue frame bars along both sides, plain blue tailgate. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside, walls and floor, is painted dark ROYAL BLUE as well.",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. Images 1 and 3 win over image 2 here: image 2 has two rear axles, this lorry has one. TWO wheels in total are visible in a side view, never three."
+    },
+    "spr3652": {
+      "subject": "Fruit lorry, 3rd generation: LOW-sided open body painted entirely ROYAL BLUE, its walls only about half as high as the cab, with a few horizontal and vertical blue frame bars along both sides, plain blue tailgate. Blue cab, dark grey chassis. CARGO STATE: FULL of loose fruit: mostly oranges and pale yellow fruit with a few small dull olive-green ones, heaped a little above the rim over the whole length.",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. Images 1 and 3 win over image 2 here: image 2 has two rear axles, this lorry has one. TWO wheels in total are visible in a side view, never three.",
+      "like": "spr3636"
+    },
+    "spr3644": {
+      "subject": "Rubber lorry, 3rd generation: open trough body of COPPER-BROWN metal (about #A8603C), as high as two thirds of the cab. Seen from the side the body is a trapezoid: long top rim, shorter bottom, both ends slanting inwards, with royal blue triangular supports filling the corners below the slanting ends. Copper-brown tailgate. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside is dark brown.",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. Images 1 and 3 win over image 2 here: image 2 has two rear axles, this lorry has one. TWO wheels in total are visible in a side view, never three."
+    },
+    "spr3660": {
+      "subject": "Rubber lorry, 3rd generation: open trough body of COPPER-BROWN metal (about #A8603C), as high as two thirds of the cab. Seen from the side the body is a trapezoid: long top rim, shorter bottom, both ends slanting inwards, with royal blue triangular supports filling the corners below the slanting ends. Copper-brown tailgate. Blue cab, dark grey chassis. CARGO STATE: FULL of white liquid latex: a perfectly flat, matte off-white surface just below the rim over the whole length.",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. Images 1 and 3 win over image 2 here: image 2 has two rear axles, this lorry has one. TWO wheels in total are visible in a side view, never three.",
+      "like": "spr3644"
     }
   }
 }

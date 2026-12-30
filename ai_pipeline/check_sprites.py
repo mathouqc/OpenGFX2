@@ -153,6 +153,8 @@ def check_sprite(sprite: Sprite, category: str = "Vehicles") -> list:
     if abs(difference) > COLOUR_SHARE_TOLERANCE:
         found.append(("company", f"{difference:+.0%} of the sprite takes the company colour"))
     for name, wanted in (("company", FIRST_COLOUR), ("second", SECOND_COLOUR), ("animated", ANIMATED)):
+        if name == "second" and vehicle:  # OpenTTD recolours it for "2CC" vehicles only, and the base game has none
+            continue
         before = sprite.share(sprite.old, sprite.old_solid, wanted)
         after = int(sprite.share(sprite.indices, sprite.solid, wanted) * sprite.solid.sum() + 0.5)
         if after >= FEW_PIXELS and not before:

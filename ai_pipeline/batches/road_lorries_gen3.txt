@@ -21,7 +21,7 @@ RULES
 - View 5 must be exactly left/right symmetric: cab, windscreen, both headlamps, bumper, no single mirror, no diagonal glare on the glass.
 - View 1 rear end must also be symmetric.
 - REAR LIGHTS (views 1, 2, 8): two lamps, each an amber upper part over a bright red lower part inside a thin dark grey frame, so that they stay readable when the blue paint is recoloured red.
-- Same number of axles, wheel size and wheel rims in every view: one front axle and TWO rear axles close together (tandem).
+- Same number of axles, wheel size and wheel rims in every view: {axles}
 - Crisp clean miniature / scale-model look, self-coloured shaded edges, light from the upper right. No black ink outline, no painterly blur, no photographic noise.
 
 OUTPUT: save the PNG as {output}
