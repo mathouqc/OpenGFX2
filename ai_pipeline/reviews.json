@@ -4,7 +4,8 @@
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:32:37.005205+00:00"
+    "updated_at": "2026-12-26T16:32:37.005205+00:00",
+    "image": "6d4e036899a8a8b5"
   },
   "ogfx21_base:baseset/nml/base/base-0774-gui-terraform.pnml:spr774": {
     "status": "rejected",
@@ -20,931 +21,1064 @@
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:33:14.883283+00:00"
+    "updated_at": "2026-12-26T16:33:14.883283+00:00",
+    "image": "a11906f3bedd2665"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1576": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 83,
-    "updated_at": "2026-12-26T16:33:45.417624+00:00"
+    "updated_at": "2026-12-26T16:33:45.417624+00:00",
+    "image": "d7a2ea707aff3ca4"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1709": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 40,
-    "updated_at": "2026-12-26T16:34:01.678784+00:00"
+    "updated_at": "2026-12-26T16:34:01.678784+00:00",
+    "image": "2f6d6f189520d00a"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1765": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T16:34:05.201329+00:00"
+    "updated_at": "2026-12-26T16:34:05.201329+00:00",
+    "image": "0ff7ae4456c548ee"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1821": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:34:07.781890+00:00"
+    "updated_at": "2026-12-26T16:34:07.781890+00:00",
+    "image": "89c9fe7c1f12397d"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1835": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:34:10.082428+00:00"
+    "updated_at": "2026-12-26T16:34:10.082428+00:00",
+    "image": "e746e3c9796ace79"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1849": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T16:34:13.236139+00:00"
+    "updated_at": "2026-12-26T16:34:13.236139+00:00",
+    "image": "e1a5122e9fef2428"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1863": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:34:15.528974+00:00"
+    "updated_at": "2026-12-26T16:34:15.528974+00:00",
+    "image": "7c95ff9b33b09825"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1884": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:34:17.898816+00:00"
+    "updated_at": "2026-12-26T16:34:17.898816+00:00",
+    "image": "dccaf138646c15a6"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1933": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T16:34:21.135097+00:00"
+    "updated_at": "2026-12-26T16:34:21.135097+00:00",
+    "image": "8396762a9031e784"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2437": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:34:27.483757+00:00"
+    "updated_at": "2026-12-26T16:34:27.483757+00:00",
+    "image": "c5560e68eaf362cd"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2445": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T16:34:58.053149+00:00"
+    "updated_at": "2026-12-26T16:34:58.053149+00:00",
+    "image": "a698bd6d68e55e8d"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2453": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-26T16:35:03.076296+00:00"
+    "updated_at": "2026-12-26T16:35:03.076296+00:00",
+    "image": "32e7fb866fc04152"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2469": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 6,
-    "updated_at": "2026-12-26T16:35:07.056941+00:00"
+    "updated_at": "2026-12-26T16:35:07.056941+00:00",
+    "image": "15e10f46f425b7dd"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2477": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T16:35:10.465865+00:00"
+    "updated_at": "2026-12-26T16:35:10.465865+00:00",
+    "image": "f3d92bfb91498247"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2485": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:35:12.743998+00:00"
+    "updated_at": "2026-12-26T16:35:12.743998+00:00",
+    "image": "db15f4771d65a94b"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2487": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:19.528380+00:00"
+    "updated_at": "2026-12-26T16:35:19.528380+00:00",
+    "image": "0ffb27d7c3177a45"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2493": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:35:22.260821+00:00"
+    "updated_at": "2026-12-26T16:35:22.260821+00:00",
+    "image": "dc0468fe3f235c50"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2495": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:35:24.414103+00:00"
+    "updated_at": "2026-12-26T16:35:24.414103+00:00",
+    "image": "efa7beab99850e79"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2499": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:35:26.764366+00:00"
+    "updated_at": "2026-12-26T16:35:26.764366+00:00",
+    "image": "5de3b7dcc35aaa0f"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2501": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:35:28.949644+00:00"
+    "updated_at": "2026-12-26T16:35:28.949644+00:00",
+    "image": "85e95d6932e89b2c"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2507": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:35:31.498716+00:00"
+    "updated_at": "2026-12-26T16:35:31.498716+00:00",
+    "image": "1741d66e09d3845d"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2513": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:35:33.002732+00:00"
+    "updated_at": "2026-12-26T16:35:33.002732+00:00",
+    "image": "466b10aaf746dc1d"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2529": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:34.069441+00:00"
+    "updated_at": "2026-12-26T16:35:34.069441+00:00",
+    "image": "ccc372732c0ffea3"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2537": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:34.829047+00:00"
+    "updated_at": "2026-12-26T16:35:34.829047+00:00",
+    "image": "252dce655824ba0f"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2545": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:35:37.384514+00:00"
+    "updated_at": "2026-12-26T16:35:37.384514+00:00",
+    "image": "22628fc67c5a8adf"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2547": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:40.977471+00:00"
+    "updated_at": "2026-12-26T16:35:40.977471+00:00",
+    "image": "7e27cb356de579f1"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2553": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:42.857457+00:00"
+    "updated_at": "2026-12-26T16:35:42.857457+00:00",
+    "image": "c8f67823b1a8005d"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2555": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:44.464857+00:00"
+    "updated_at": "2026-12-26T16:35:44.464857+00:00",
+    "image": "fb233efc33877c6c"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2559": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:45.502905+00:00"
+    "updated_at": "2026-12-26T16:35:45.502905+00:00",
+    "image": "171e06e79e55da3c"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2569": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T16:35:50.311806+00:00"
+    "updated_at": "2026-12-26T16:35:50.311806+00:00",
+    "image": "7e184d153748bb38"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2575": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:35:52.670731+00:00"
+    "updated_at": "2026-12-26T16:35:52.670731+00:00",
+    "image": "4d25899d7537d406"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2581": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:53.898023+00:00"
+    "updated_at": "2026-12-26T16:35:53.898023+00:00",
+    "image": "e62cfe9a14174df9"
   },
   "ogfx21_base:baseset/nml/base/base-2437-bridges.pnml:spr2587": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:54.960616+00:00"
+    "updated_at": "2026-12-26T16:35:54.960616+00:00",
+    "image": "b2b1ced6a3cfbcde"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2733": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:35:56.197304+00:00"
+    "updated_at": "2026-12-26T16:35:56.197304+00:00",
+    "image": "f4c2c09efe3fddd9"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2737": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:35:59.773266+00:00"
+    "updated_at": "2026-12-26T16:35:59.773266+00:00",
+    "image": "693b260149e70271"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2741": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:36:00.746992+00:00"
+    "updated_at": "2026-12-26T16:36:00.746992+00:00",
+    "image": "695f5443d8287b96"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2745": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:36:02.826542+00:00"
+    "updated_at": "2026-12-26T16:36:02.826542+00:00",
+    "image": "e62586ec21085149"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2749": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:36:05.842961+00:00"
+    "updated_at": "2026-12-26T16:36:05.842961+00:00",
+    "image": "f9286fd54e10957d"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2753": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:36:08.321454+00:00"
+    "updated_at": "2026-12-26T16:36:08.321454+00:00",
+    "image": "162f08b81e5c3af1"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2757": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:36:10.397211+00:00"
+    "updated_at": "2026-12-26T16:36:10.397211+00:00",
+    "image": "100fd1ef3c77d4a6"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2761": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:36:11.417808+00:00"
+    "updated_at": "2026-12-26T16:36:11.417808+00:00",
+    "image": "400af4cee9d81d1d"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2765": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:36:18.079389+00:00"
+    "updated_at": "2026-12-26T16:36:18.079389+00:00",
+    "image": "0a9ca27f03194c68"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2769": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:36:21.130901+00:00"
+    "updated_at": "2026-12-26T16:36:21.130901+00:00",
+    "image": "27a600eda9486a2c"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2773": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:36:23.764510+00:00"
+    "updated_at": "2026-12-26T16:36:23.764510+00:00",
+    "image": "8da8b46d24d5290a"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2777": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:36:26.641319+00:00"
+    "updated_at": "2026-12-26T16:36:26.641319+00:00",
+    "image": "73853251004f5c16"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2781": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:36:28.885044+00:00"
+    "updated_at": "2026-12-26T16:36:28.885044+00:00",
+    "image": "da6c8a2085e6d86d"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2785": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:36:31.401733+00:00"
+    "updated_at": "2026-12-26T16:36:31.401733+00:00",
+    "image": "68e6b4012ed27d74"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2789": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:36:32.456716+00:00"
+    "updated_at": "2026-12-26T16:36:32.456716+00:00",
+    "image": "befc90fa238e37f1"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2793": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:36:34.785400+00:00"
+    "updated_at": "2026-12-26T16:36:34.785400+00:00",
+    "image": "340586df1a07f7dc"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2797": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:36:37.209343+00:00"
+    "updated_at": "2026-12-26T16:36:37.209343+00:00",
+    "image": "1329b710e60cc803"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2801": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:36:39.519107+00:00"
+    "updated_at": "2026-12-26T16:36:39.519107+00:00",
+    "image": "b49e766220c75cb1"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2805": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:36:41.602113+00:00"
+    "updated_at": "2026-12-26T16:36:41.602113+00:00",
+    "image": "1329b710e60cc803"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2809": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:36:44.059285+00:00"
+    "updated_at": "2026-12-26T16:36:44.059285+00:00",
+    "image": "dc1a64911177b79a"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2813": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:36:46.203639+00:00"
+    "updated_at": "2026-12-26T16:36:46.203639+00:00",
+    "image": "b2fc25e333f9bb41"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2817": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:36:48.145894+00:00"
+    "updated_at": "2026-12-26T16:36:48.145894+00:00",
+    "image": "fe9a97d629187937"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2821": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:36:50.674977+00:00"
+    "updated_at": "2026-12-26T16:36:50.674977+00:00",
+    "image": "c98450b1027c4b59"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2825": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:36:53.635110+00:00"
+    "updated_at": "2026-12-26T16:36:53.635110+00:00",
+    "image": "62b4ad7677f047eb"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2829": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:01.583345+00:00"
+    "updated_at": "2026-12-26T16:37:01.583345+00:00",
+    "image": "82510efd4bd3e470"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2833": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:37:06.597948+00:00"
+    "updated_at": "2026-12-26T16:37:06.597948+00:00",
+    "image": "3762647d3160d0c1"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2837": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:37:09.069891+00:00"
+    "updated_at": "2026-12-26T16:37:09.069891+00:00",
+    "image": "bab6c4e29656e6a5"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2841": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:11.702887+00:00"
+    "updated_at": "2026-12-26T16:37:11.702887+00:00",
+    "image": "ae260a06fd3dc0a8"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2845": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:12.609776+00:00"
+    "updated_at": "2026-12-26T16:37:12.609776+00:00",
+    "image": "60cc3923470ad650"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2849": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:37:14.773068+00:00"
+    "updated_at": "2026-12-26T16:37:14.773068+00:00",
+    "image": "79d795d2ee56b5e6"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2853": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:37:17.769059+00:00"
+    "updated_at": "2026-12-26T16:37:17.769059+00:00",
+    "image": "71d02ae8abc1124c"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2857": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:37:19.865953+00:00"
+    "updated_at": "2026-12-26T16:37:19.865953+00:00",
+    "image": "34ae06a5d592033b"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2861": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T16:37:22.197381+00:00"
+    "updated_at": "2026-12-26T16:37:22.197381+00:00",
+    "image": "00fb84a951f5b8f3"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2865": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:23.699768+00:00"
+    "updated_at": "2026-12-26T16:37:23.699768+00:00",
+    "image": "e22f7607d9d51028"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2869": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:24.410511+00:00"
+    "updated_at": "2026-12-26T16:37:24.410511+00:00",
+    "image": "66b005da0306beff"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2873": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:25.231731+00:00"
+    "updated_at": "2026-12-26T16:37:25.231731+00:00",
+    "image": "34070dcbd31012c3"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2877": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:25.995756+00:00"
+    "updated_at": "2026-12-26T16:37:25.995756+00:00",
+    "image": "548c1fb5897b3bd3"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2881": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:26.794687+00:00"
+    "updated_at": "2026-12-26T16:37:26.794687+00:00",
+    "image": "07a7cc51f6da5520"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2885": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:27.348782+00:00"
+    "updated_at": "2026-12-26T16:37:27.348782+00:00",
+    "image": "00d8c981d0b630ac"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2889": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:27.894736+00:00"
+    "updated_at": "2026-12-26T16:37:27.894736+00:00",
+    "image": "52bf9e889a5e82e1"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2893": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:28.568237+00:00"
+    "updated_at": "2026-12-26T16:37:28.568237+00:00",
+    "image": "c4d228d78f2cdfad"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2897": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:29.387402+00:00"
+    "updated_at": "2026-12-26T16:37:29.387402+00:00",
+    "image": "a126c3ed2066b342"
   },
   "ogfx21_base:baseset/nml/base/base-2733-rail-vehicles-wagons.pnml:spr2901": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:30.171815+00:00"
+    "updated_at": "2026-12-26T16:37:30.171815+00:00",
+    "image": "335e6d041cfb5e0a"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2941": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:30.950702+00:00"
+    "updated_at": "2026-12-26T16:37:30.950702+00:00",
+    "image": "6a1e7d307b243475"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2957": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:31.658654+00:00"
+    "updated_at": "2026-12-26T16:37:31.658654+00:00",
+    "image": "123b850195a1f282"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3292": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:32.594812+00:00"
+    "updated_at": "2026-12-26T16:37:32.594812+00:00",
+    "image": "5f77c46e9335f3d8"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3300": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:33.331867+00:00"
+    "updated_at": "2026-12-26T16:37:33.331867+00:00",
+    "image": "c059f4981bc1c1d1"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3308": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:33.987114+00:00"
+    "updated_at": "2026-12-26T16:37:33.987114+00:00",
+    "image": "79a2e810d40557f5"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3316": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:34.685245+00:00"
+    "updated_at": "2026-12-26T16:37:34.685245+00:00",
+    "image": "964e8013fd3a888e"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3324": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:35.181895+00:00"
+    "updated_at": "2026-12-26T16:37:35.181895+00:00",
+    "image": "e006d6855e109850"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3332": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:35.913591+00:00"
+    "updated_at": "2026-12-26T16:37:35.913591+00:00",
+    "image": "4eb19fdab2cac698"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3340": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:36.449816+00:00"
+    "updated_at": "2026-12-26T16:37:36.449816+00:00",
+    "image": "67911fca6da14541"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3348": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:37.182282+00:00"
+    "updated_at": "2026-12-26T16:37:37.182282+00:00",
+    "image": "9216127bc8dabf45"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3356": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:37.756510+00:00"
+    "updated_at": "2026-12-26T16:37:37.756510+00:00",
+    "image": "26cd68755fccb97a"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3364": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:38.492615+00:00"
+    "updated_at": "2026-12-26T16:37:38.492615+00:00",
+    "image": "9e51409c411d47cf"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3372": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:39.229885+00:00"
+    "updated_at": "2026-12-26T16:37:39.229885+00:00",
+    "image": "7e31b81395398095"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3380": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:39.891140+00:00"
+    "updated_at": "2026-12-26T16:37:39.891140+00:00",
+    "image": "e6a6bbc058a99bd0"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3388": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:40.546731+00:00"
+    "updated_at": "2026-12-26T16:37:40.546731+00:00",
+    "image": "dc794f4441e296b3"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3396": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:41.279346+00:00"
+    "updated_at": "2026-12-26T16:37:41.279346+00:00",
+    "image": "939750073960ec2a"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3404": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:37:43.209457+00:00"
+    "updated_at": "2026-12-26T16:37:43.209457+00:00",
+    "image": "19978d8225da454b"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3412": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:44.022152+00:00"
+    "updated_at": "2026-12-26T16:37:44.022152+00:00",
+    "image": "4abd5da37b72af68"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3420": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:44.677437+00:00"
+    "updated_at": "2026-12-26T16:37:44.677437+00:00",
+    "image": "3a9cb3a6e99c4c9b"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3428": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:45.292254+00:00"
+    "updated_at": "2026-12-26T16:37:45.292254+00:00",
+    "image": "feaa096eb14f2336"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3436": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:46.029525+00:00"
+    "updated_at": "2026-12-26T16:37:46.029525+00:00",
+    "image": "9678b8d41312b030"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3444": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:46.807340+00:00"
+    "updated_at": "2026-12-26T16:37:46.807340+00:00",
+    "image": "403bc896180e2af2"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3452": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:47.627365+00:00"
+    "updated_at": "2026-12-26T16:37:47.627365+00:00",
+    "image": "99b195f0d05cb206"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3460": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:48.447704+00:00"
+    "updated_at": "2026-12-26T16:37:48.447704+00:00",
+    "image": "b8d01753a0db8fc4"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3468": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:49.108278+00:00"
+    "updated_at": "2026-12-26T16:37:49.108278+00:00",
+    "image": "6bd1bce351edbc41"
   },
   "ogfx21_base:baseset/nml/base/base-3701-smoke-explosion.pnml:spr3709": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 8,
-    "updated_at": "2026-12-26T16:37:54.835795+00:00"
+    "updated_at": "2026-12-26T16:37:54.835795+00:00",
+    "image": "384547795eab6fb2"
   },
   "ogfx21_base:baseset/nml/base/base-3701-smoke-explosion.pnml:spr3725": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:55.819453+00:00"
+    "updated_at": "2026-12-26T16:37:55.819453+00:00",
+    "image": "778cce68f1ff7a66"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4324": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:37:57.668597+00:00"
+    "updated_at": "2026-12-26T16:37:57.668597+00:00",
+    "image": "21760acc71c015e4"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4326": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T16:38:02.141794+00:00"
+    "updated_at": "2026-12-26T16:38:02.141794+00:00",
+    "image": "5580d9b045cd733f"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4334": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T16:38:06.228738+00:00"
+    "updated_at": "2026-12-26T16:38:06.228738+00:00",
+    "image": "56cde0cc9251db5b"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4346": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:07.061976+00:00"
+    "updated_at": "2026-12-26T16:38:07.061976+00:00",
+    "image": "bd1e969d31351ec9"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4352": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:08.055620+00:00"
+    "updated_at": "2026-12-26T16:38:08.055620+00:00",
+    "image": "e64839981620b271"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4360": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:08.842094+00:00"
+    "updated_at": "2026-12-26T16:38:08.842094+00:00",
+    "image": "6013c5ba07392d8b"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4362": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:09.697682+00:00"
+    "updated_at": "2026-12-26T16:38:09.697682+00:00",
+    "image": "07520b7e3c6bd000"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4364": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:10.494087+00:00"
+    "updated_at": "2026-12-26T16:38:10.494087+00:00",
+    "image": "b0ae4cb877d0e7f1"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4366": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:11.584143+00:00"
+    "updated_at": "2026-12-26T16:38:11.584143+00:00",
+    "image": "beddde291d246d06"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4374": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:12.434170+00:00"
+    "updated_at": "2026-12-26T16:38:12.434170+00:00",
+    "image": "e5392a0b46858732"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4386": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:12.861486+00:00"
+    "updated_at": "2026-12-26T16:38:12.861486+00:00",
+    "image": "4eae7ab059697450"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4392": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:13.550531+00:00"
+    "updated_at": "2026-12-26T16:38:13.550531+00:00",
+    "image": "16ad72ac303bc030"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4400": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:14.249039+00:00"
+    "updated_at": "2026-12-26T16:38:14.249039+00:00",
+    "image": "ab20cf1a713c6485"
   },
   "ogfx21_base:baseset/nml/base/base-4324-bridges-monolev.pnml:spr4402": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:14.989498+00:00"
+    "updated_at": "2026-12-26T16:38:14.989498+00:00",
+    "image": "abe6c2bacb9c581a"
   },
   "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4626": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:15.791515+00:00"
+    "updated_at": "2026-12-26T16:38:15.791515+00:00",
+    "image": "7547235bcace24a2"
   },
   "ogfx2c_arctic:baseset/nml/arctic/arctic-0057-rail-paxwagon.pnml:spr57": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:16.647362+00:00"
+    "updated_at": "2026-12-26T16:38:16.647362+00:00",
+    "image": "5f12aecde6bc50cc"
   },
   "ogfx2c_arctic:baseset/nml/arctic/arctic-0115-rail-infra.pnml:spr155": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:17.471158+00:00"
+    "updated_at": "2026-12-26T16:38:17.471158+00:00",
+    "image": "0af754daff8ee663"
   },
   "ogfx2c_arctic:baseset/nml/arctic/arctic-0230-rail-road-tunnels.pnml:spr230": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:18.409523+00:00"
+    "updated_at": "2026-12-26T16:38:18.409523+00:00",
+    "image": "54c6e5a69a2cc14e"
   },
   "ogfx2c_arctic:baseset/nml/arctic/arctic-0230-rail-road-tunnels.pnml:spr238": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:19.239412+00:00"
+    "updated_at": "2026-12-26T16:38:19.239412+00:00",
+    "image": "95d3598c0eea3dd2"
   },
   "ogfx2c_arctic:baseset/nml/arctic/arctic-0246-water.pnml:spr246": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:20.315250+00:00"
+    "updated_at": "2026-12-26T16:38:20.315250+00:00",
+    "image": "3235d63e6d8c6d1b"
   },
   "ogfx2c_arctic:baseset/nml/arctic/arctic-0284-maglev.pnml:spr314": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:21.578713+00:00"
+    "updated_at": "2026-12-26T16:38:21.578713+00:00",
+    "image": "fa9c4873de92b730"
   },
   "ogfx2c_arctic:baseset/nml/arctic/arctic-0342-city-road-tree.pnml:spr342": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:22.487227+00:00"
+    "updated_at": "2026-12-26T16:38:22.487227+00:00",
+    "image": "a3bbb51ac598aa1a"
   },
   "ogfx2h_tropical:baseset/nml/tropical/tropical-0103-rail-infra.pnml:spr143": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:23.422020+00:00"
+    "updated_at": "2026-12-26T16:38:23.422020+00:00",
+    "image": "09494e47be2a3f1e"
   },
   "ogfx2h_tropical:baseset/nml/tropical/tropical-0218-rail-road-tunnels.pnml:spr218": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:24.610026+00:00"
+    "updated_at": "2026-12-26T16:38:24.610026+00:00",
+    "image": "aa5834106cc51aab"
   },
   "ogfx2h_tropical:baseset/nml/tropical/tropical-0218-rail-road-tunnels.pnml:spr226": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:25.552020+00:00"
+    "updated_at": "2026-12-26T16:38:25.552020+00:00",
+    "image": "e8dbc2cbabaab5ae"
   },
   "ogfx2h_tropical:baseset/nml/tropical/tropical-0234-water.pnml:spr234": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:26.457917+00:00"
+    "updated_at": "2026-12-26T16:38:26.457917+00:00",
+    "image": "3235d63e6d8c6d1b"
   },
   "ogfx2h_tropical:baseset/nml/tropical/tropical-0272-maglev.pnml:spr302": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:36.034556+00:00"
+    "updated_at": "2026-12-26T16:38:36.034556+00:00",
+    "image": "cecfcb2e23a497df"
   },
   "ogfx2h_tropical:baseset/nml/tropical/tropical-0555-gui-road-palm.pnml:spr557": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:37.271096+00:00"
+    "updated_at": "2026-12-26T16:38:37.271096+00:00",
+    "image": "7aac542302f73d19"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0076-water.pnml:spr76": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:38:38.355800+00:00"
+    "updated_at": "2026-12-26T16:38:38.355800+00:00",
+    "image": "3235d63e6d8c6d1b"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0134-roads.pnml:spr134": {
     "status": "rejected",
@@ -965,49 +1099,56 @@
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:53:51.006289+00:00"
+    "updated_at": "2026-12-26T16:53:51.006289+00:00",
+    "image": "907d0d3a7905844f"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0174-rail-infra.pnml:spr180": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:53:53.674065+00:00"
+    "updated_at": "2026-12-26T16:53:53.674065+00:00",
+    "image": "79a071e6d396a0d9"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0174-rail-infra.pnml:spr206": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:53:54.737898+00:00"
+    "updated_at": "2026-12-26T16:53:54.737898+00:00",
+    "image": "b12d150bc2967a24"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0174-rail-infra.pnml:spr213": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:53:55.986359+00:00"
+    "updated_at": "2026-12-26T16:53:55.986359+00:00",
+    "image": "efac9d3fcf3d9aa8"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0174-rail-infra.pnml:spr238": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T16:53:56.853328+00:00"
+    "updated_at": "2026-12-26T16:53:56.853328+00:00",
+    "image": "43b0e2b9633f1746"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0174-rail-infra.pnml:spr244": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T16:54:00.131298+00:00"
+    "updated_at": "2026-12-26T16:54:00.131298+00:00",
+    "image": "d09fb61de26c1125"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0174-rail-infra.pnml:spr271": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T16:54:10.900327+00:00"
+    "updated_at": "2026-12-26T16:54:10.900327+00:00",
+    "image": "75594e8204c42e14"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0174-rail-infra.pnml:spr287": {
     "status": "rejected",
@@ -1056,7 +1197,8 @@
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T17:12:10.166064+00:00"
+    "updated_at": "2026-12-26T17:12:10.166064+00:00",
+    "image": "abd2da8e4cfc82fe"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0476-bus-truck-stop-docks.pnml:spr476": {
     "status": "rejected",
@@ -1070,7 +1212,8 @@
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T17:12:22.591380+00:00"
+    "updated_at": "2026-12-26T17:12:22.591380+00:00",
+    "image": "ca62b37392620a8e"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0476-bus-truck-stop-docks.pnml:spr492": {
     "status": "rejected",
@@ -1084,49 +1227,56 @@
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T17:12:33.682012+00:00"
+    "updated_at": "2026-12-26T17:12:33.682012+00:00",
+    "image": "514602b8005509e9"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0543-foundations.pnml:spr543": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:09:44.219612+00:00"
+    "updated_at": "2026-12-26T18:09:44.219612+00:00",
+    "image": "8266833d2818bd26"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0557-rail-stations-fences.pnml:spr557": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-26T18:09:49.004487+00:00"
+    "updated_at": "2026-12-26T18:09:49.004487+00:00",
+    "image": "96870bf7c588d3ef"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0557-rail-stations-fences.pnml:spr567": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:09:50.652269+00:00"
+    "updated_at": "2026-12-26T18:09:50.652269+00:00",
+    "image": "b71451204ab82c8a"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0557-rail-stations-fences.pnml:spr577": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T18:09:53.403361+00:00"
+    "updated_at": "2026-12-26T18:09:53.403361+00:00",
+    "image": "0b0dbff352c545f6"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0595-road-depot.pnml:spr595": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:09:57.305777+00:00"
+    "updated_at": "2026-12-26T18:09:57.305777+00:00",
+    "image": "9b7a8cee8f4d9942"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr902": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:10:00.079818+00:00"
+    "updated_at": "2026-12-26T18:10:00.079818+00:00",
+    "image": "a43a88e7bdc7830d"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr910": {
     "status": "rejected",
@@ -1147,21 +1297,24 @@
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:10:30.304989+00:00"
+    "updated_at": "2026-12-26T18:10:30.304989+00:00",
+    "image": "96c5d4ba97a1b2bc"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr942": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:10:34.101948+00:00"
+    "updated_at": "2026-12-26T18:10:34.101948+00:00",
+    "image": "1062b8c9689428d1"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr950": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:10:36.238848+00:00"
+    "updated_at": "2026-12-26T18:10:36.238848+00:00",
+    "image": "ef3a32cedf4cb33d"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr952": {
     "status": "rejected",
@@ -1175,7 +1328,8 @@
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:10:50.330360+00:00"
+    "updated_at": "2026-12-26T18:10:50.330360+00:00",
+    "image": "2c0f3088e5e5b747"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr960": {
     "status": "rejected",
@@ -1189,7 +1343,8 @@
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:11:01.977292+00:00"
+    "updated_at": "2026-12-26T18:11:01.977292+00:00",
+    "image": "cb762fe33d19221e"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr966": {
     "status": "rejected",
@@ -1203,7 +1358,8 @@
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T18:11:19.663376+00:00"
+    "updated_at": "2026-12-26T18:11:19.663376+00:00",
+    "image": "82179bc7108afe0f"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr978": {
     "status": "rejected",
@@ -1235,7 +1391,8 @@
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:11:53.712726+00:00"
+    "updated_at": "2026-12-26T18:11:53.712726+00:00",
+    "image": "cda06e0fd0f3f6ec"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1012": {
     "status": "rejected",
@@ -1249,7 +1406,8 @@
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:12:05.904116+00:00"
+    "updated_at": "2026-12-26T18:12:05.904116+00:00",
+    "image": "572fbcbbdd138959"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1020": {
     "status": "rejected",
@@ -1263,14 +1421,16 @@
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T18:12:23.813437+00:00"
+    "updated_at": "2026-12-26T18:12:23.813437+00:00",
+    "image": "030e8a03620d9191"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1034": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:12:27.048191+00:00"
+    "updated_at": "2026-12-26T18:12:27.048191+00:00",
+    "image": "2789e2154810b7ac"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1040": {
     "status": "rejected",
@@ -1284,42 +1444,48 @@
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:12:40.479179+00:00"
+    "updated_at": "2026-12-26T18:12:40.479179+00:00",
+    "image": "136068f189706ea9"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1052": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:12:42.567239+00:00"
+    "updated_at": "2026-12-26T18:12:42.567239+00:00",
+    "image": "d27ddbbc04ec8276"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1066": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:12:45.216124+00:00"
+    "updated_at": "2026-12-26T18:12:45.216124+00:00",
+    "image": "c6f16465f2703d9e"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1068": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:12:46.713369+00:00"
+    "updated_at": "2026-12-26T18:12:46.713369+00:00",
+    "image": "2162bccd9100a641"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1076": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:12:48.193231+00:00"
+    "updated_at": "2026-12-26T18:12:48.193231+00:00",
+    "image": "0b2fcae6f8ea2c84"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1088": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:12:49.549086+00:00"
+    "updated_at": "2026-12-26T18:12:49.549086+00:00",
+    "image": "e9ef1d79c293844d"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1094": {
     "status": "rejected",
@@ -1335,42 +1501,48 @@
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:12:57.050603+00:00"
+    "updated_at": "2026-12-26T18:12:57.050603+00:00",
+    "image": "099cdbbdfc313d03"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1104": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:13:00.227584+00:00"
+    "updated_at": "2026-12-26T18:13:00.227584+00:00",
+    "image": "c52d54c2767458d3"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1106": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:13:02.719982+00:00"
+    "updated_at": "2026-12-26T18:13:02.719982+00:00",
+    "image": "45c474ffb7533de1"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1108": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T18:13:05.626693+00:00"
+    "updated_at": "2026-12-26T18:13:05.626693+00:00",
+    "image": "1856cc9e4b519739"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1116": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T18:13:09.626736+00:00"
+    "updated_at": "2026-12-26T18:13:09.626736+00:00",
+    "image": "2b0ee34713a2e551"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1128": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:13:12.843466+00:00"
+    "updated_at": "2026-12-26T18:13:12.843466+00:00",
+    "image": "dedf3d590b69e539"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1134": {
     "status": "rejected",
@@ -1386,21 +1558,24 @@
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:13:19.734970+00:00"
+    "updated_at": "2026-12-26T18:13:19.734970+00:00",
+    "image": "190849c2c8aff6f1"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0902-bridges.pnml:spr1144": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:13:22.192276+00:00"
+    "updated_at": "2026-12-26T18:13:22.192276+00:00",
+    "image": "8ba061268edf7fcf"
   },
   "ogfx2i_logos:baseset/nml/logos/logos-0043-intro-letters.pnml:spr43": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 6,
-    "updated_at": "2026-12-26T18:13:53.798926+00:00"
+    "updated_at": "2026-12-26T18:13:53.798926+00:00",
+    "image": "dcadfe0ba7d3a1b4"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-oneway.pnml:onewayroad_spr0": {
     "status": "rejected",
@@ -1416,28 +1591,32 @@
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:14:16.298802+00:00"
+    "updated_at": "2026-12-26T18:14:16.298802+00:00",
+    "image": "5fbeabbb271b8291"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-openttd-autorail.pnml:autorail": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 50,
-    "updated_at": "2026-12-26T18:14:41.000012+00:00"
+    "updated_at": "2026-12-26T18:14:41.000012+00:00",
+    "image": "cac630bfa1a38fee"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-openttd-gui.pnml:ottd_gui0": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 11,
-    "updated_at": "2026-12-26T18:14:47.908500+00:00"
+    "updated_at": "2026-12-26T18:14:47.908500+00:00",
+    "image": "78f04b8ae509c182"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-openttd-gui.pnml:ottd_gui12": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:14:58.681177+00:00"
+    "updated_at": "2026-12-26T18:14:58.681177+00:00",
+    "image": "a5e4ba5bc2eb0021"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-openttd-gui.pnml:ottd_gui14": {
     "status": "rejected",
@@ -1453,1700 +1632,1943 @@
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:15:16.662390+00:00"
+    "updated_at": "2026-12-26T18:15:16.662390+00:00",
+    "image": "5f12aecde6bc50cc"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2737": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:15:21.273293+00:00"
+    "updated_at": "2026-12-26T18:15:21.273293+00:00",
+    "image": "484900dabae2e745"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2741": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:15:24.766232+00:00"
+    "updated_at": "2026-12-26T18:15:24.766232+00:00",
+    "image": "c905e5dc9c64b51a"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2753": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:15:29.185260+00:00"
+    "updated_at": "2026-12-26T18:15:29.185260+00:00",
+    "image": "a328dd6a07b9a9e9"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2769": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:15:31.648933+00:00"
+    "updated_at": "2026-12-26T18:15:31.648933+00:00",
+    "image": "6b70c376e07727d0"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2777": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:15:34.440242+00:00"
+    "updated_at": "2026-12-26T18:15:34.440242+00:00",
+    "image": "a34a44125ac59f61"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2781": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:15:37.429590+00:00"
+    "updated_at": "2026-12-26T18:15:37.429590+00:00",
+    "image": "dd87c24150787614"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2801": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:15:39.785301+00:00"
+    "updated_at": "2026-12-26T18:15:39.785301+00:00",
+    "image": "bdc5c38e8835ad51"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2833": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:15:42.504487+00:00"
+    "updated_at": "2026-12-26T18:15:42.504487+00:00",
+    "image": "7980c3a56f8f6067"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2849": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:15:45.066086+00:00"
+    "updated_at": "2026-12-26T18:15:45.066086+00:00",
+    "image": "19b8007e90b7a5ef"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2865": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T18:15:47.293849+00:00"
+    "updated_at": "2026-12-26T18:15:47.293849+00:00",
+    "image": "db249132ad8c4f85"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2877": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:15:51.072617+00:00"
+    "updated_at": "2026-12-26T18:15:51.072617+00:00",
+    "image": "4ee121f61633a8a7"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-rail-vehicles.pnml:arctic_spr2897": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:15:53.697084+00:00"
+    "updated_at": "2026-12-26T18:15:53.697084+00:00",
+    "image": "41095190f174ece6"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3292": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 6,
-    "updated_at": "2026-12-26T18:16:04.728868+00:00"
+    "updated_at": "2026-12-26T18:16:04.728868+00:00",
+    "image": "93f8f28fee982a61"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3324": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:16:09.856619+00:00"
+    "updated_at": "2026-12-26T18:16:09.856619+00:00",
+    "image": "530bff2506b8f57d"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3356": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:16:12.727511+00:00"
+    "updated_at": "2026-12-26T18:16:12.727511+00:00",
+    "image": "ee031f0c4d0a36bb"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3380": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:16:15.007428+00:00"
+    "updated_at": "2026-12-26T18:16:15.007428+00:00",
+    "image": "193705aef9b3cb0e"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3420": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:16:17.113933+00:00"
+    "updated_at": "2026-12-26T18:16:17.113933+00:00",
+    "image": "699d3397d1de6373"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2733": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:16:19.284175+00:00"
+    "updated_at": "2026-12-26T18:16:19.284175+00:00",
+    "image": "95fe9201429276ed"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2741": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:16:21.825554+00:00"
+    "updated_at": "2026-12-26T18:16:21.825554+00:00",
+    "image": "ffb45c9c972c6def"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2745": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:16:23.935548+00:00"
+    "updated_at": "2026-12-26T18:16:23.935548+00:00",
+    "image": "f594a649cc908be2"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2753": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:16:26.263828+00:00"
+    "updated_at": "2026-12-26T18:16:26.263828+00:00",
+    "image": "8b029def29636b0a"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2757": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:16:29.006193+00:00"
+    "updated_at": "2026-12-26T18:16:29.006193+00:00",
+    "image": "30f94ef11bbaca3e"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2761": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:16:31.351769+00:00"
+    "updated_at": "2026-12-26T18:16:31.351769+00:00",
+    "image": "26f6db357d038fc7"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2765": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:16:35.744740+00:00"
+    "updated_at": "2026-12-26T18:16:35.744740+00:00",
+    "image": "0ed05db029a50184"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2773": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:16:38.931326+00:00"
+    "updated_at": "2026-12-26T18:16:38.931326+00:00",
+    "image": "0b37d63e7f5e652e"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2777": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T18:17:04.433794+00:00"
+    "updated_at": "2026-12-26T18:17:04.433794+00:00",
+    "image": "d52615e4ae91a560"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2785": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T18:17:15.089878+00:00"
+    "updated_at": "2026-12-26T18:17:15.089878+00:00",
+    "image": "daaec538170c4ae4"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2789": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:17:17.850387+00:00"
+    "updated_at": "2026-12-26T18:17:17.850387+00:00",
+    "image": "ea283d856e411200"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2805": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:17:21.231171+00:00"
+    "updated_at": "2026-12-26T18:17:21.231171+00:00",
+    "image": "085bf334c2de21ee"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2841": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:17:24.358675+00:00"
+    "updated_at": "2026-12-26T18:17:24.358675+00:00",
+    "image": "de5072d69f7cc77b"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2849": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:17:29.203325+00:00"
+    "updated_at": "2026-12-26T18:17:29.203325+00:00",
+    "image": "b36887d8fabc93ee"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2853": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T18:17:32.607655+00:00"
+    "updated_at": "2026-12-26T18:17:32.607655+00:00",
+    "image": "e1b20cf126af0cb5"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2857": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:17:43.023012+00:00"
+    "updated_at": "2026-12-26T18:17:43.023012+00:00",
+    "image": "69027b46112390f0"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2861": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:17:46.121268+00:00"
+    "updated_at": "2026-12-26T18:17:46.121268+00:00",
+    "image": "c4d79b0b0123be65"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2869": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-26T18:17:48.926044+00:00"
+    "updated_at": "2026-12-26T18:17:48.926044+00:00",
+    "image": "9f4235df05a57272"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2881": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:17:51.374438+00:00"
+    "updated_at": "2026-12-26T18:17:51.374438+00:00",
+    "image": "70f607b094e1574d"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2885": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:17:53.743110+00:00"
+    "updated_at": "2026-12-26T18:17:53.743110+00:00",
+    "image": "ac8fdcd2b03e2e21"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr2901": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:17:56.094012+00:00"
+    "updated_at": "2026-12-26T18:17:56.094012+00:00",
+    "image": "5567f5a389037c3d"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3308": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:17:58.766169+00:00"
+    "updated_at": "2026-12-26T18:17:58.766169+00:00",
+    "image": "272c8c8e3101dc6d"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3324": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:18:01.507035+00:00"
+    "updated_at": "2026-12-26T18:18:01.507035+00:00",
+    "image": "168f1f4ab79a4d38"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3332": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T18:18:04.917511+00:00"
+    "updated_at": "2026-12-26T18:18:04.917511+00:00",
+    "image": "a98dd488c420ba47"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3340": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:18:07.937848+00:00"
+    "updated_at": "2026-12-26T18:18:07.937848+00:00",
+    "image": "3ff87f89cc49ee56"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3348": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:18:10.911070+00:00"
+    "updated_at": "2026-12-26T18:18:10.911070+00:00",
+    "image": "b7717b772d5fea1a"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3364": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T18:18:14.302861+00:00"
+    "updated_at": "2026-12-26T18:18:14.302861+00:00",
+    "image": "45dd11c43ac6181c"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3388": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T18:18:17.482734+00:00"
+    "updated_at": "2026-12-26T18:18:17.482734+00:00",
+    "image": "e64c13f9953bc1c1"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3396": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:18:20.169448+00:00"
+    "updated_at": "2026-12-26T18:18:20.169448+00:00",
+    "image": "315ba356a1cd77ee"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3428": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:18:23.044438+00:00"
+    "updated_at": "2026-12-26T18:18:23.044438+00:00",
+    "image": "e705a0e5b802381f"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-logos.pnml:spr4836_temperatealt": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 6,
-    "updated_at": "2026-12-26T18:18:30.968669+00:00"
+    "updated_at": "2026-12-26T18:18:30.968669+00:00",
+    "image": "7e95291338b3cf75"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-logos.pnml:ottd_gui12_temperatealt": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:18:33.702895+00:00"
+    "updated_at": "2026-12-26T18:18:33.702895+00:00",
+    "image": "74e6412b7a8003ae"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-logos.pnml:spr4836_arcticalt": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T18:18:41.813483+00:00"
+    "updated_at": "2026-12-26T18:18:41.813483+00:00",
+    "image": "02a96dd9ad6124d0"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-logos.pnml:ottd_gui12_arcticalt": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:18:44.100591+00:00"
+    "updated_at": "2026-12-26T18:18:44.100591+00:00",
+    "image": "b74f1dca842ec8da"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-terrain.pnml:watergrid_toyland_spr4061": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:18:49.070300+00:00"
+    "updated_at": "2026-12-26T18:18:49.070300+00:00",
+    "image": "802d2911cdedc58f"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-terrain.pnml:watergrid_toyland_alt_spr4061": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:18:52.094848+00:00"
+    "updated_at": "2026-12-26T18:18:52.094848+00:00",
+    "image": "802d2911cdedc58f"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_temperate_in_temperate": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T18:18:55.242693+00:00"
+    "updated_at": "2026-12-26T18:18:55.242693+00:00",
+    "image": "d7a2ea707aff3ca4"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_temperate_in_arctic": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 41,
-    "updated_at": "2026-12-26T18:19:04.078002+00:00"
+    "updated_at": "2026-12-26T18:19:04.078002+00:00",
+    "image": "de0a94ec9d34ac25"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_temperate_in_arctic_snow": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 31,
-    "updated_at": "2026-12-26T18:19:08.245890+00:00"
+    "updated_at": "2026-12-26T18:19:08.245890+00:00",
+    "image": "fe14f36475fa152e"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_temperate_in_tropical_1": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 41,
-    "updated_at": "2026-12-26T18:19:11.769105+00:00"
+    "updated_at": "2026-12-26T18:19:11.769105+00:00",
+    "image": "f1b386b1316b8bc2"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_temperate_in_tropical_2": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 14,
-    "updated_at": "2026-12-26T18:19:14.404430+00:00"
+    "updated_at": "2026-12-26T18:19:14.404430+00:00",
+    "image": "1ddc813d92616669"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_temperate_in_toyland": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 42,
-    "updated_at": "2026-12-26T18:19:18.001541+00:00"
+    "updated_at": "2026-12-26T18:19:18.001541+00:00",
+    "image": "2c3c8ccf244a7e5c"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_arctic_in_temperate": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 80,
-    "updated_at": "2026-12-26T18:19:22.373274+00:00"
+    "updated_at": "2026-12-26T18:19:22.373274+00:00",
+    "image": "95c1890e4fc5982f"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_arctic_in_arctic": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 28,
-    "updated_at": "2026-12-26T18:19:24.878143+00:00"
+    "updated_at": "2026-12-26T18:19:24.878143+00:00",
+    "image": "2f6d6f189520d00a"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_arctic_in_arctic_snow": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 37,
-    "updated_at": "2026-12-26T18:19:30.327335+00:00"
+    "updated_at": "2026-12-26T18:19:30.327335+00:00",
+    "image": "0ff7ae4456c548ee"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_arctic_in_tropical_1": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 39,
-    "updated_at": "2026-12-26T18:19:38.057244+00:00"
+    "updated_at": "2026-12-26T18:19:38.057244+00:00",
+    "image": "4e5bfa16c1b113b5"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_arctic_in_tropical_2": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 11,
-    "updated_at": "2026-12-26T18:19:40.738556+00:00"
+    "updated_at": "2026-12-26T18:19:40.738556+00:00",
+    "image": "6a16dc711378dcf2"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_arctic_in_toyland": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 38,
-    "updated_at": "2026-12-26T18:19:44.389777+00:00"
+    "updated_at": "2026-12-26T18:19:44.389777+00:00",
+    "image": "9abed0d3e8fb1a3e"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_tropical_in_temperate": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 87,
-    "updated_at": "2026-12-26T18:19:47.009545+00:00"
+    "updated_at": "2026-12-26T18:19:47.009545+00:00",
+    "image": "a7e1e9836d9f949e"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_tropical_in_arctic": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 37,
-    "updated_at": "2026-12-26T18:19:50.306628+00:00"
+    "updated_at": "2026-12-26T18:19:50.306628+00:00",
+    "image": "d17d72c4b117a04f"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_tropical_in_arctic_snow": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 36,
-    "updated_at": "2026-12-26T18:19:55.232937+00:00"
+    "updated_at": "2026-12-26T18:19:55.232937+00:00",
+    "image": "122fc320181e080b"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_tropical_in_tropical_1": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 9,
-    "updated_at": "2026-12-26T18:19:57.221603+00:00"
+    "updated_at": "2026-12-26T18:19:57.221603+00:00",
+    "image": "e746e3c9796ace79"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_tropical_in_tropical_2": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:19:59.264096+00:00"
+    "updated_at": "2026-12-26T18:19:59.264096+00:00",
+    "image": "7c95ff9b33b09825"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_tropical_in_tropical_3": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:20:03.966867+00:00"
+    "updated_at": "2026-12-26T18:20:03.966867+00:00",
+    "image": "8396762a9031e784"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_tropical_in_toyland": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 30,
-    "updated_at": "2026-12-26T18:20:06.589912+00:00"
+    "updated_at": "2026-12-26T18:20:06.589912+00:00",
+    "image": "5551f08359c269b0"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_alttoyland_in_toyland": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-28T04:35:43.732091+00:00"
+    "updated_at": "2026-12-28T04:35:43.732091+00:00",
+    "image": "74f915bd332ae0dc"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:spr4626_temperate": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:20:39.080008+00:00"
+    "updated_at": "2026-12-26T18:20:39.080008+00:00",
+    "image": "7547235bcace24a2"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:spr4626_arctic": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-27T02:09:03.631510+00:00"
+    "updated_at": "2026-12-27T02:09:03.631510+00:00",
+    "image": "a3bbb51ac598aa1a"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:spr4626_tropical": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T18:20:50.277402+00:00"
+    "updated_at": "2026-12-26T18:20:50.277402+00:00",
+    "image": "7aac542302f73d19"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3092": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-26T20:18:01.330907+00:00"
+    "updated_at": "2026-12-26T20:18:01.330907+00:00",
+    "image": "2fcfbb3675231dd8"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3284": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-26T20:18:11.816054+00:00"
+    "updated_at": "2026-12-26T20:18:11.816054+00:00",
+    "image": "9d1a1aebe5989e53"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3476": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T20:18:21.776500+00:00"
+    "updated_at": "2026-12-26T20:18:21.776500+00:00",
+    "image": "bec8dd91c82e0b1b"
   },
   "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3669": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 5,
-    "updated_at": "2026-12-26T20:47:08.277420+00:00"
+    "updated_at": "2026-12-26T20:47:08.277420+00:00",
+    "image": "357b4caa4cab4f55"
   },
   "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3677": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 6,
-    "updated_at": "2026-12-26T20:47:23.971056+00:00"
+    "updated_at": "2026-12-26T20:47:23.971056+00:00",
+    "image": "9268887377a84760"
   },
   "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3685": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T20:47:39.589098+00:00"
+    "updated_at": "2026-12-26T20:47:39.589098+00:00",
+    "image": "7fb21ffa583dafc8"
   },
   "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3693": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T21:11:58.448231+00:00"
+    "updated_at": "2026-12-26T21:11:58.448231+00:00",
+    "image": "27985f27afd23bbd"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0401-ships.pnml:spr401": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 6,
-    "updated_at": "2026-12-26T21:00:18.491218+00:00"
+    "updated_at": "2026-12-26T21:00:18.491218+00:00",
+    "image": "34f82f6e55fe2c73"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0401-ships.pnml:spr409": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-26T21:00:27.009744+00:00"
+    "updated_at": "2026-12-26T21:00:27.009744+00:00",
+    "image": "5a87bfb0d240649e"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3741": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T22:23:48.609465+00:00"
+    "updated_at": "2026-12-26T22:23:48.609465+00:00",
+    "image": "326624e113198794"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3757": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T22:23:58.618431+00:00"
+    "updated_at": "2026-12-26T22:23:58.618431+00:00",
+    "image": "1e5842a40d7c16ab"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3749": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T22:24:07.175416+00:00"
+    "updated_at": "2026-12-26T22:24:07.175416+00:00",
+    "image": "440f52f4f524aa16"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3765": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T22:24:16.309045+00:00"
+    "updated_at": "2026-12-26T22:24:16.309045+00:00",
+    "image": "f605cbbe058e417f"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3773": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-26T22:24:46.387801+00:00"
+    "updated_at": "2026-12-26T22:24:46.387801+00:00",
+    "image": "8d8142fd81a5dfcd"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3781": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-26T22:25:00.546374+00:00"
+    "updated_at": "2026-12-26T22:25:00.546374+00:00",
+    "image": "c2bd6d63fdfdbd0a"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3789": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-26T22:25:07.536132+00:00"
+    "updated_at": "2026-12-26T22:25:07.536132+00:00",
+    "image": "972538c4ef301d79"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3797": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T22:25:13.427729+00:00"
+    "updated_at": "2026-12-26T22:25:13.427729+00:00",
+    "image": "3822b630bd186131"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3805": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-26T22:25:17.549938+00:00"
+    "updated_at": "2026-12-26T22:25:17.549938+00:00",
+    "image": "ca5310bc8c62766d"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3813": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-26T22:25:23.737411+00:00"
+    "updated_at": "2026-12-26T22:25:23.737411+00:00",
+    "image": "01b03b3d0545f0c4"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3893": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-26T22:25:30.034399+00:00"
+    "updated_at": "2026-12-26T22:25:30.034399+00:00",
+    "image": "6d01e8e9cfb41618"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3901": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T22:25:38.221608+00:00"
+    "updated_at": "2026-12-26T22:25:38.221608+00:00",
+    "image": "7bb18298b33a36a8"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0341-aircraft.pnml:spr389": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-26T22:25:41.583364+00:00"
+    "updated_at": "2026-12-26T22:25:41.583364+00:00",
+    "image": "7bb18298b33a36a8"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3821": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-27T01:24:49.654745+00:00"
+    "updated_at": "2026-12-27T01:24:49.654745+00:00",
+    "image": "cf371512c752e22b"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3829": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-27T01:24:59.080835+00:00"
+    "updated_at": "2026-12-27T01:24:59.080835+00:00",
+    "image": "3b5f79bf852d87fc"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3837": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-27T00:55:00.077000+00:00"
+    "updated_at": "2026-12-27T00:55:00.077000+00:00",
+    "image": "cf04270b530e7d2b"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3845": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-27T00:55:10.262624+00:00"
+    "updated_at": "2026-12-27T00:55:10.262624+00:00",
+    "image": "0aea34067603b311"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3853": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-27T01:29:55.516975+00:00"
+    "updated_at": "2026-12-27T01:29:55.516975+00:00",
+    "image": "05e88a8569194829"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3861": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-27T01:26:08.002342+00:00"
+    "updated_at": "2026-12-27T01:26:08.002342+00:00",
+    "image": "1c676f91c2308ed5"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3869": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-27T01:09:52.919848+00:00"
+    "updated_at": "2026-12-27T01:09:52.919848+00:00",
+    "image": "eb6a8f8e7c5b9826"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3877": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 4,
-    "updated_at": "2026-12-27T01:10:00.018131+00:00"
+    "updated_at": "2026-12-27T01:10:00.018131+00:00",
+    "image": "e94b58cba75cf8bb"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3885": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 3,
-    "updated_at": "2026-12-27T01:10:06.312448+00:00"
+    "updated_at": "2026-12-27T01:10:06.312448+00:00",
+    "image": "c171c2f122f8e93b"
   },
   "ogfx21_base:baseset/nml/base/base-1576-trees.pnml:spr1947": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 37,
-    "updated_at": "2026-12-29T07:04:19.234260+00:00"
+    "updated_at": "2026-12-29T07:04:19.234260+00:00",
+    "image": "ee918b49efb0eacd"
   },
   "ogfx21_base:baseset/nml/base/base-2011-industries.pnml:spr2040": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:19.977764+00:00"
+    "updated_at": "2026-12-29T07:04:19.977764+00:00",
+    "image": "47b974064f9cc261"
   },
   "ogfx21_base:baseset/nml/base/base-2011-industries.pnml:spr2055": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:20.403201+00:00"
+    "updated_at": "2026-12-29T07:04:20.403201+00:00",
+    "image": "ed4f54c30db5a4fa"
   },
   "ogfx21_base:baseset/nml/base/base-2633-airports.pnml:spr2676": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:20.768805+00:00"
+    "updated_at": "2026-12-29T07:04:20.768805+00:00",
+    "image": "c30c9660f04b23f4"
   },
   "ogfx21_base:baseset/nml/base/base-2633-airports.pnml:spr2680": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 7,
-    "updated_at": "2026-12-29T07:04:26.338988+00:00"
+    "updated_at": "2026-12-29T07:04:26.338988+00:00",
+    "image": "7a9b3b399dfd7c44"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2905": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 6,
-    "updated_at": "2026-12-29T07:04:31.156331+00:00"
+    "updated_at": "2026-12-29T07:04:31.156331+00:00",
+    "image": "d140ee641e6b2af6"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2913": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:31.498627+00:00"
+    "updated_at": "2026-12-29T07:04:31.498627+00:00",
+    "image": "4d6389622a56cd1b"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2921": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:31.842880+00:00"
+    "updated_at": "2026-12-29T07:04:31.842880+00:00",
+    "image": "564e3d49642fa3a2"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2929": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-29T07:04:32.824667+00:00"
+    "updated_at": "2026-12-29T07:04:32.824667+00:00",
+    "image": "31886cb6080d547e"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2933": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:33.197967+00:00"
+    "updated_at": "2026-12-29T07:04:33.197967+00:00",
+    "image": "646b531d914dc6fb"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2937": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:33.690067+00:00"
+    "updated_at": "2026-12-29T07:04:33.690067+00:00",
+    "image": "a2aea82f65093535"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2949": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:34.229202+00:00"
+    "updated_at": "2026-12-29T07:04:34.229202+00:00",
+    "image": "053ce3b3edb1a934"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2965": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:34.553830+00:00"
+    "updated_at": "2026-12-29T07:04:34.553830+00:00",
+    "image": "0db077b2bfb20a72"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2973": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:35.144931+00:00"
+    "updated_at": "2026-12-29T07:04:35.144931+00:00",
+    "image": "aa06ecece55d59f6"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2981": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:35.663989+00:00"
+    "updated_at": "2026-12-29T07:04:35.663989+00:00",
+    "image": "7ad4c33995beeb5b"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2985": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:35.975712+00:00"
+    "updated_at": "2026-12-29T07:04:35.975712+00:00",
+    "image": "fdf9e37e6487d6b5"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr2993": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:36.188780+00:00"
+    "updated_at": "2026-12-29T07:04:36.188780+00:00",
+    "image": "9a90d548d59ec937"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr3001": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:36.393993+00:00"
+    "updated_at": "2026-12-29T07:04:36.393993+00:00",
+    "image": "c2d4fc11e4399d24"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr3009": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:36.627564+00:00"
+    "updated_at": "2026-12-29T07:04:36.627564+00:00",
+    "image": "7ff386b09aeb8e6d"
   },
   "ogfx21_base:baseset/nml/base/base-2905-rail-vehicles-engines.pnml:spr3013": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:36.966674+00:00"
+    "updated_at": "2026-12-29T07:04:36.966674+00:00",
+    "image": "f65aa631a08e47a6"
   },
   "ogfx21_base:baseset/nml/base/base-3017-rail-vehicles-arctic.pnml:spr3017": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:37.310801+00:00"
+    "updated_at": "2026-12-29T07:04:37.310801+00:00",
+    "image": "170649ea86b0a9af"
   },
   "ogfx21_base:baseset/nml/base/base-3017-rail-vehicles-arctic.pnml:spr3025": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:37.800533+00:00"
+    "updated_at": "2026-12-29T07:04:37.800533+00:00",
+    "image": "e269b0f24202192b"
   },
   "ogfx21_base:baseset/nml/base/base-3017-rail-vehicles-arctic.pnml:spr3033": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:37.989581+00:00"
+    "updated_at": "2026-12-29T07:04:37.989581+00:00",
+    "image": "3d894533a4777a8b"
   },
   "ogfx21_base:baseset/nml/base/base-3017-rail-vehicles-arctic.pnml:spr3041": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:38.167732+00:00"
+    "updated_at": "2026-12-29T07:04:38.167732+00:00",
+    "image": "5f605d149ebfe7f2"
   },
   "ogfx21_base:baseset/nml/base/base-3017-rail-vehicles-arctic.pnml:spr3049": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:38.340804+00:00"
+    "updated_at": "2026-12-29T07:04:38.340804+00:00",
+    "image": "8725a9f0856df708"
   },
   "ogfx21_base:baseset/nml/base/base-3017-rail-vehicles-arctic.pnml:spr3053": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:38.501958+00:00"
+    "updated_at": "2026-12-29T07:04:38.501958+00:00",
+    "image": "dccd35a83a190b2c"
   },
   "ogfx21_base:baseset/nml/base/base-3017-rail-vehicles-arctic.pnml:spr3061": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:38.707411+00:00"
+    "updated_at": "2026-12-29T07:04:38.707411+00:00",
+    "image": "e911acbbd564730f"
   },
   "ogfx21_base:baseset/nml/base/base-3017-rail-vehicles-arctic.pnml:spr3065": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:38.878859+00:00"
+    "updated_at": "2026-12-29T07:04:38.878859+00:00",
+    "image": "8d3d256f5fd2dc2d"
   },
   "ogfx21_base:baseset/nml/base/base-3073-effectvehicle.pnml:spr3073": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:39.266921+00:00"
+    "updated_at": "2026-12-29T07:04:39.266921+00:00",
+    "image": "df1dcf6d2347ce95"
   },
   "ogfx21_base:baseset/nml/base/base-3073-effectvehicle.pnml:spr3079": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:39.451024+00:00"
+    "updated_at": "2026-12-29T07:04:39.451024+00:00",
+    "image": "3c58f18c0260b3a3"
   },
   "ogfx21_base:baseset/nml/base/base-3073-effectvehicle.pnml:spr3084": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:39.631085+00:00"
+    "updated_at": "2026-12-29T07:04:39.631085+00:00",
+    "image": "f7e7f669d46f7c3b"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3100": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:39.817248+00:00"
+    "updated_at": "2026-12-29T07:04:39.817248+00:00",
+    "image": "8aa3887be48268ff"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3108": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:39.981682+00:00"
+    "updated_at": "2026-12-29T07:04:39.981682+00:00",
+    "image": "501fedaa1fe19523"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3116": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:40.167853+00:00"
+    "updated_at": "2026-12-29T07:04:40.167853+00:00",
+    "image": "ea8cdfea98f5de30"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3124": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:40.353731+00:00"
+    "updated_at": "2026-12-29T07:04:40.353731+00:00",
+    "image": "ec33c6629c2fe6c7"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3132": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:40.536877+00:00"
+    "updated_at": "2026-12-29T07:04:40.536877+00:00",
+    "image": "a7d69ece38a05260"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3140": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:40.735725+00:00"
+    "updated_at": "2026-12-29T07:04:40.735725+00:00",
+    "image": "21043ce2671fc3be"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3148": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:40.932800+00:00"
+    "updated_at": "2026-12-29T07:04:40.932800+00:00",
+    "image": "eb1a274b06b59a0e"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3156": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.127755+00:00"
+    "updated_at": "2026-12-29T07:04:41.127755+00:00",
+    "image": "c08accb0dee2a90f"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3164": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.320880+00:00"
+    "updated_at": "2026-12-29T07:04:41.320880+00:00",
+    "image": "d0e1f26a7bac5f59"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3172": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.509539+00:00"
+    "updated_at": "2026-12-29T07:04:41.509539+00:00",
+    "image": "712ae809763dcced"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3180": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.713006+00:00"
+    "updated_at": "2026-12-29T07:04:41.713006+00:00",
+    "image": "7ed570033a28b79e"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3188": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.932713+00:00"
+    "updated_at": "2026-12-29T07:04:41.932713+00:00",
+    "image": "2fa4180f9cddbd4f"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3196": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.117691+00:00"
+    "updated_at": "2026-12-29T07:04:42.117691+00:00",
+    "image": "368f7dfd472cf285"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3204": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.291980+00:00"
+    "updated_at": "2026-12-29T07:04:42.291980+00:00",
+    "image": "2789ddc613e5184e"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3212": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.505591+00:00"
+    "updated_at": "2026-12-29T07:04:42.505591+00:00",
+    "image": "7a8d5544e8b7e242"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3220": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.708712+00:00"
+    "updated_at": "2026-12-29T07:04:42.708712+00:00",
+    "image": "de2abba94505a128"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3228": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.908745+00:00"
+    "updated_at": "2026-12-29T07:04:42.908745+00:00",
+    "image": "84d5a3d4fd700469"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3236": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.102711+00:00"
+    "updated_at": "2026-12-29T07:04:43.102711+00:00",
+    "image": "ed139859b875ab2a"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3244": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.315547+00:00"
+    "updated_at": "2026-12-29T07:04:43.315547+00:00",
+    "image": "ca9774c8641d1eba"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3252": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.532794+00:00"
+    "updated_at": "2026-12-29T07:04:43.532794+00:00",
+    "image": "9b59a5b7c0fb3da0"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3260": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.742978+00:00"
+    "updated_at": "2026-12-29T07:04:43.742978+00:00",
+    "image": "5ca8ddeec5081a7a"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3268": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.941532+00:00"
+    "updated_at": "2026-12-29T07:04:43.941532+00:00",
+    "image": "ac45b75baab552c9"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3276": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:44.146556+00:00"
+    "updated_at": "2026-12-29T07:04:44.146556+00:00",
+    "image": "a4b1a09acacbad27"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3484": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:44.347817+00:00"
+    "updated_at": "2026-12-29T07:04:44.347817+00:00",
+    "image": "94b64de1bfd9a5a1"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3492": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:44.566594+00:00"
+    "updated_at": "2026-12-29T07:04:44.566594+00:00",
+    "image": "de46d819eb9e9082"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3500": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:44.774178+00:00"
+    "updated_at": "2026-12-29T07:04:44.774178+00:00",
+    "image": "e8b5fa64c9109a44"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3508": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:44.975609+00:00"
+    "updated_at": "2026-12-29T07:04:44.975609+00:00",
+    "image": "d3813615f62fdd35"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3516": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:45.176659+00:00"
+    "updated_at": "2026-12-29T07:04:45.176659+00:00",
+    "image": "467d471440495f47"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3524": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:45.361647+00:00"
+    "updated_at": "2026-12-29T07:04:45.361647+00:00",
+    "image": "72154dddaefc71f4"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3564": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:45.583383+00:00"
+    "updated_at": "2026-12-29T07:04:45.583383+00:00",
+    "image": "7c4bcff133880007"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3572": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:45.797195+00:00"
+    "updated_at": "2026-12-29T07:04:45.797195+00:00",
+    "image": "90a4c4df9f1889ce"
   },
   "ogfx21_base:baseset/nml/base/base-3701-smoke-explosion.pnml:spr3701": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:46.011884+00:00"
+    "updated_at": "2026-12-29T07:04:46.011884+00:00",
+    "image": "f3bcbe6473fcc30b"
   },
   "ogfx21_base:baseset/nml/base/base-3701-smoke-explosion.pnml:spr3737": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:46.210867+00:00"
+    "updated_at": "2026-12-29T07:04:46.210867+00:00",
+    "image": "2ecd83dbf20c9543"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3905": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:46.419913+00:00"
+    "updated_at": "2026-12-29T07:04:46.419913+00:00",
+    "image": "96d6b6867c9f60c5"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3908": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:46.621595+00:00"
+    "updated_at": "2026-12-29T07:04:46.621595+00:00",
+    "image": "4159b9447a107934"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3910": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-29T07:05:03.032075+00:00"
+    "updated_at": "2026-12-29T07:05:03.032075+00:00",
+    "image": "1b2bd332ef36ec64"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3918": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:03.322594+00:00"
+    "updated_at": "2026-12-29T07:05:03.322594+00:00",
+    "image": "4cbbd8f8e8794146"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3920": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:03.504430+00:00"
+    "updated_at": "2026-12-29T07:05:03.504430+00:00",
+    "image": "b6f63be73ed1fb7f"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3921": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:03.681807+00:00"
+    "updated_at": "2026-12-29T07:05:03.681807+00:00",
+    "image": "3ac036399abae314"
   },
   "ogfx21_base:baseset/nml/base/base-3741-aircraft.pnml:spr3922": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:03.868597+00:00"
+    "updated_at": "2026-12-29T07:05:03.868597+00:00",
+    "image": "1ea200e635424b01"
   },
   "ogfx21_base:baseset/nml/base/base-4061-water.pnml:spr4076": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:04.049618+00:00"
+    "updated_at": "2026-12-29T07:05:04.049618+00:00",
+    "image": "7651dcb1feb99002"
   },
   "ogfx21_base:baseset/nml/base/base-4677-toyland-industries.pnml:spr4748": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:04.231684+00:00"
+    "updated_at": "2026-12-29T07:05:04.231684+00:00",
+    "image": "3196ef09110732d4"
   },
   "ogfx21_base:baseset/nml/base/base-4677-toyland-industries.pnml:spr4784": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:04.426522+00:00"
+    "updated_at": "2026-12-29T07:05:04.426522+00:00",
+    "image": "33a04676e8bbac54"
   },
   "ogfx2c_arctic:baseset/nml/arctic/arctic-0246-water.pnml:spr261": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:04.629696+00:00"
+    "updated_at": "2026-12-29T07:05:04.629696+00:00",
+    "image": "7651dcb1feb99002"
   },
   "ogfx2h_tropical:baseset/nml/tropical/tropical-0057-pass-waggon.pnml:spr57": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:04.809802+00:00"
+    "updated_at": "2026-12-29T07:05:04.809802+00:00",
+    "image": "95fe9201429276ed"
   },
   "ogfx2h_tropical:baseset/nml/tropical/tropical-0234-water.pnml:spr249": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:05.005483+00:00"
+    "updated_at": "2026-12-29T07:05:05.005483+00:00",
+    "image": "7651dcb1feb99002"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0076-water.pnml:spr85": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:05.201635+00:00"
+    "updated_at": "2026-12-29T07:05:05.201635+00:00",
+    "image": "7651dcb1feb99002"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0341-aircraft.pnml:spr341": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:05.396607+00:00"
+    "updated_at": "2026-12-29T07:05:05.396607+00:00",
+    "image": "60e5de1bb4d3d51c"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0341-aircraft.pnml:spr349": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-29T07:05:06.609701+00:00"
+    "updated_at": "2026-12-29T07:05:06.609701+00:00",
+    "image": "4535f2cd7d6b3b69"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0417-airports.pnml:spr449": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 2,
-    "updated_at": "2026-12-29T07:05:08.762340+00:00"
+    "updated_at": "2026-12-29T07:05:08.762340+00:00",
+    "image": "7a9b3b399dfd7c44"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0417-airports.pnml:spr472": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:08.944680+00:00"
+    "updated_at": "2026-12-29T07:05:08.944680+00:00",
+    "image": "c30c9660f04b23f4"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr841": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:09.121556+00:00"
+    "updated_at": "2026-12-29T07:05:09.121556+00:00",
+    "image": "70c44c10fc4c291b"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr849": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:09.287640+00:00"
+    "updated_at": "2026-12-29T07:05:09.287640+00:00",
+    "image": "b89889583619d3aa"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr857": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:09.430590+00:00"
+    "updated_at": "2026-12-29T07:05:09.430590+00:00",
+    "image": "acbff875af87b382"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr865": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:09.578573+00:00"
+    "updated_at": "2026-12-29T07:05:09.578573+00:00",
+    "image": "84cbb14c1459f19f"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr873": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:09.718880+00:00"
+    "updated_at": "2026-12-29T07:05:09.718880+00:00",
+    "image": "358f993f777e4d93"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr881": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:09.860466+00:00"
+    "updated_at": "2026-12-29T07:05:09.860466+00:00",
+    "image": "da645b0cc44d0d23"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_48": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:10.004993+00:00"
+    "updated_at": "2026-12-29T07:05:10.004993+00:00",
+    "image": "e58b7f6eb92771f1"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_64": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:10.149630+00:00"
+    "updated_at": "2026-12-29T07:05:10.149630+00:00",
+    "image": "cc5bffe37869624c"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_80": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:10.287594+00:00"
+    "updated_at": "2026-12-29T07:05:10.287594+00:00",
+    "image": "3f2940ad9ba742d1"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_96": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:10.433807+00:00"
+    "updated_at": "2026-12-29T07:05:10.433807+00:00",
+    "image": "1eb15cdd6365555a"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_176": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:10.583306+00:00"
+    "updated_at": "2026-12-29T07:05:10.583306+00:00",
+    "image": "0343e03d5d314cc5"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_192": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:10.737730+00:00"
+    "updated_at": "2026-12-29T07:05:10.737730+00:00",
+    "image": "cc6932d783f049ec"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_64_rightside": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:10.895858+00:00"
+    "updated_at": "2026-12-29T07:05:10.895858+00:00",
+    "image": "dec80668cc95f971"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_80_rightside": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:11.049459+00:00"
+    "updated_at": "2026-12-29T07:05:11.049459+00:00",
+    "image": "99bd8e558532a058"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_96_rightside": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:11.210655+00:00"
+    "updated_at": "2026-12-29T07:05:11.210655+00:00",
+    "image": "8b1d809c43e226bf"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_176_rightside": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:11.374518+00:00"
+    "updated_at": "2026-12-29T07:05:11.374518+00:00",
+    "image": "f562200243e4b7f2"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-signals.pnml:presignalsemaphorepbs_192_rightside": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:11.716021+00:00"
+    "updated_at": "2026-12-29T07:05:11.716021+00:00",
+    "image": "29a63f09496a02d1"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-rivers.pnml:buoy_normal": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:11.883644+00:00"
+    "updated_at": "2026-12-29T07:05:11.883644+00:00",
+    "image": "b50549a14eec9986"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-rivers.pnml:buoy_toyland": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:12.044585+00:00"
+    "updated_at": "2026-12-29T07:05:12.044585+00:00",
+    "image": "51e919cf22f24840"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3100": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:12.227690+00:00"
+    "updated_at": "2026-12-29T07:05:12.227690+00:00",
+    "image": "540a4d52173903e1"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3132": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:12.904541+00:00"
+    "updated_at": "2026-12-29T07:05:12.904541+00:00",
+    "image": "859799b82cb49b36"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr3017": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:13.409641+00:00"
+    "updated_at": "2026-12-29T07:05:13.409641+00:00",
+    "image": "5119fa4ad1659967"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr3025": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:13.588467+00:00"
+    "updated_at": "2026-12-29T07:05:13.588467+00:00",
+    "image": "b71b42e01eb53305"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr3033": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:13.772924+00:00"
+    "updated_at": "2026-12-29T07:05:13.772924+00:00",
+    "image": "a4bedc12ad1c984d"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr3049": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:13.950521+00:00"
+    "updated_at": "2026-12-29T07:05:13.950521+00:00",
+    "image": "4770fca248c9fbe1"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr3053": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:14.124631+00:00"
+    "updated_at": "2026-12-29T07:05:14.124631+00:00",
+    "image": "6513368501a119ef"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr3061": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:14.288919+00:00"
+    "updated_at": "2026-12-29T07:05:14.288919+00:00",
+    "image": "2fc6b04bb9ca072e"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr3065": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:14.450588+00:00"
+    "updated_at": "2026-12-29T07:05:14.450588+00:00",
+    "image": "95865cb567b1a8c8"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3116": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:14.625611+00:00"
+    "updated_at": "2026-12-29T07:05:14.625611+00:00",
+    "image": "ca4b5f3f4e79c82f"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3132": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:14.810936+00:00"
+    "updated_at": "2026-12-29T07:05:14.810936+00:00",
+    "image": "48e4f8faabf0851d"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3140": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:14.983549+00:00"
+    "updated_at": "2026-12-29T07:05:14.983549+00:00",
+    "image": "ebcebc17c5e48192"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3148": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:15.165712+00:00"
+    "updated_at": "2026-12-29T07:05:15.165712+00:00",
+    "image": "9978fae6d553ef07"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3156": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:15.330695+00:00"
+    "updated_at": "2026-12-29T07:05:15.330695+00:00",
+    "image": "cee229f846baa006"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3172": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:15.502618+00:00"
+    "updated_at": "2026-12-29T07:05:15.502618+00:00",
+    "image": "e4db51462d36dbab"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3196": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:15.658678+00:00"
+    "updated_at": "2026-12-29T07:05:15.658678+00:00",
+    "image": "fbdce778165d0c27"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3204": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:15.826745+00:00"
+    "updated_at": "2026-12-29T07:05:15.826745+00:00",
+    "image": "417ac04137a39ddb"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3236": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:15.978567+00:00"
+    "updated_at": "2026-12-29T07:05:15.978567+00:00",
+    "image": "ca79eb440e17c807"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_toyland_in_temperate": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:16.145598+00:00"
+    "updated_at": "2026-12-29T07:05:16.145598+00:00",
+    "image": "48e1c77921fca870"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_toyland_in_arctic": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:16.314606+00:00"
+    "updated_at": "2026-12-29T07:05:16.314606+00:00",
+    "image": "5ac8565906997e79"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_toyland_in_arctic_snow": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:16.477669+00:00"
+    "updated_at": "2026-12-29T07:05:16.477669+00:00",
+    "image": "aa03b6392931eea0"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_toyland_in_tropical_1": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:16.642495+00:00"
+    "updated_at": "2026-12-29T07:05:16.642495+00:00",
+    "image": "b9b9a6d45401fc58"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_toyland_in_tropical_cacti": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:16.807516+00:00"
+    "updated_at": "2026-12-29T07:05:16.807516+00:00",
+    "image": "56919e34a10d93bc"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_toyland_in_tropical_2": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:16.982586+00:00"
+    "updated_at": "2026-12-29T07:05:16.982586+00:00",
+    "image": "36399ddf27e928e9"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:trees_toyland_in_toyland": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:17.139449+00:00"
+    "updated_at": "2026-12-29T07:05:17.139449+00:00",
+    "image": "ee918b49efb0eacd"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-param-trees.pnml:spr4626_toyland": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:17.655509+00:00"
+    "updated_at": "2026-12-29T07:05:17.655509+00:00",
+    "image": "c0fd1ca6328c94e1"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0341-aircraft.pnml:spr357": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-29T07:05:25.998985+00:00"
+    "updated_at": "2026-12-29T07:05:25.998985+00:00",
+    "image": "ae1c0b1c1754b313"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0341-aircraft.pnml:spr365": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:26.171575+00:00"
+    "updated_at": "2026-12-29T07:05:26.171575+00:00",
+    "image": "6909f9de27f3f66a"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0341-aircraft.pnml:spr373": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:26.425533+00:00"
+    "updated_at": "2026-12-29T07:05:26.425533+00:00",
+    "image": "ad3c216239e774e6"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0341-aircraft.pnml:spr381": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:26.633775+00:00"
+    "updated_at": "2026-12-29T07:05:26.633775+00:00",
+    "image": "51e7d77651a7d4d2"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0393-powernaut-steam.pnml:spr393": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:27.079741+00:00"
+    "updated_at": "2026-12-29T07:05:27.079741+00:00",
+    "image": "a7944abf2d071b17"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3164": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:27.512513+00:00"
+    "updated_at": "2026-12-29T07:05:27.512513+00:00",
+    "image": "762741ec75cb3589"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3188": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:27.886505+00:00"
+    "updated_at": "2026-12-29T07:05:27.886505+00:00",
+    "image": "9be2212df8ca0dda"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3228": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 1,
-    "updated_at": "2026-12-29T07:05:29.234778+00:00"
+    "updated_at": "2026-12-29T07:05:29.234778+00:00",
+    "image": "fd88dfacb2f6847d"
   }
 }

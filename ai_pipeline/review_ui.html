@@ -35,6 +35,14 @@
   #stage figure + figure { border-left: 1px solid #0004; }
   #stage canvas { display: block; flex: none; margin: auto; image-rendering: pixelated; }
   #stage figcaption { position: absolute; left: 0; top: 0; padding: 3px 9px; background: #000a; color: #fff; font-size: 13px; z-index: 2; }
+  #stage.overview { display: block; overflow: auto; scrollbar-gutter: stable; padding: 12px; }
+  .overviewBlock { margin-bottom: 20px; color: #fff; }
+  .overviewBlock button { min-height: 0; margin-bottom: 6px; padding: 3px 9px; border: 0; background: #000a; color: #fff; font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .views { display: grid; justify-content: start; gap: 6px; }
+  .views > div { display: grid; gap: 4px; align-content: end; }
+  .views button { all: unset; display: grid; gap: 4px; cursor: pointer; }
+  .views button:focus-visible { outline: 2px solid #fff; }
+  #stage.overview canvas { margin: 0; }
   .curtain { position: relative; margin: auto; flex: none; touch-action: none; cursor: ew-resize; }
   .curtain canvas { position: absolute; inset: 0; }
   .curtain i { position: absolute; top: -12px; bottom: -12px; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px #0006; }
@@ -111,7 +119,7 @@
       <select id="status" aria-label="Status">
         <option value="">All statuses</option>
         <option value="pending">To review</option>
-        <option value="rereview">Fixed, to recheck</option>
+        <option value="rereview">Changed since review</option>
         <option value="approved">Approved</option>
         <option value="rejected">Rejected</option>
       </select>
@@ -139,6 +147,7 @@
         <button data-mode="side" aria-pressed="true">Side by side</button>
         <button data-mode="curtain" aria-pressed="false">Curtain</button>
         <button data-mode="toggle" aria-pressed="false">Toggle</button>
+        <button data-mode="overview" aria-pressed="false" title="Every sprite of the block, then the other blocks of its sheet">All views</button>
       </div>
       <div id="grounds" class="swatches" role="group" aria-label="Background"></div>
     </div>
@@ -210,6 +219,7 @@
   const FRAME_DURATION = 750;
   const JSON_POST = { method: "POST", headers: { "Content-Type": "application/json" } }; // the server refuses anything else
   const USUAL_COLOUR_GAP = 36; // 90 % of the official blocks are below
+  const OVERVIEW_LIMIT = 64;   // sprites of one block shown together
   const LIGHTNESS_STEP = 8;    // smaller differences of lightness are not worth a word
 
   const byId = (id) => document.getElementById(id);
@@ -237,6 +247,8 @@
   let curtainRatio = 0.5;
   let firstColour = DEFAULT_FIRST;
   let oldCanvas, newCanvas;
+  let overviewCanvases = [];
+  let overviewRequest = 0;
   const highlighted = new Set();
 
   // ---- Colours -------------------------------------------------------------
@@ -293,23 +305,31 @@
     context.putImageData(image, 0, 0);
   }
 
+  function drawOld(canvas, one, colours) { drawIndexed(canvas, one.orig_w, one.orig_h, one.oldIndices, colours); }
+  function drawNew(canvas, one, colours) {
+    if (one.newIndices) return drawIndexed(canvas, one.hd_w, one.hd_h, one.newIndices, colours, one.brightness, one.alpha);
+    canvas.width = one.hd_w;
+    canvas.height = one.hd_h;
+    canvas.getContext("2d").drawImage(one.picture, 0, 0);
+  }
+
   function draw(now = performance.now()) {
-    if (!sprite || !oldCanvas) return;
     const colours = currentColours(now);
-    drawIndexed(oldCanvas, sprite.orig_w, sprite.orig_h, sprite.oldIndices, colours);
-    if (sprite.newIndices) {
-      drawIndexed(newCanvas, sprite.hd_w, sprite.hd_h, sprite.newIndices, colours, sprite.brightness, sprite.alpha);
-    } else {
-      newCanvas.width = sprite.hd_w;
-      newCanvas.height = sprite.hd_h;
-      newCanvas.getContext("2d").drawImage(sprite.picture, 0, 0);
+    if (mode === "overview") {
+      for (const { one, before, after } of overviewCanvases) {
+        if (before) drawOld(before, one, colours);
+        drawNew(after, one, colours);
+      }
+    } else if (sprite && oldCanvas) {
+      drawOld(oldCanvas, sprite, colours);
+      drawNew(newCanvas, sprite, colours);
     }
   }
 
   let lastDrawing = 0;
   function animate(now) {
     const animated = sprite && (sprite.diagnostics.orig_has_anim || sprite.diagnostics.hd_has_anim);
-    if (animated && now - lastDrawing > 60 && (byId("animatePalette").checked || highlighted.has("animated"))) {
+    if (animated && now - lastDrawing > (mode === "overview" ? 250 : 60) && (byId("animatePalette").checked || highlighted.has("animated"))) {
       lastDrawing = now;
       draw(now);
     }
@@ -327,9 +347,70 @@
     return Math.max(0.05, fittedScale);
   }
 
+  // Every view of the block, 1x above 4x, then its neighbours in the sheet: a wheel or a size that differs shows at once.
+  async function buildOverview() {
+    const block = blocks[position], own = ++overviewRequest, stage = byId("stage");
+    overviewCanvases = [];
+    if (!block) return;
+    const family = catalog.blocks.filter((other) => other !== block && other.hd_png === block.hd_png && other.sprite_count === block.sprite_count);
+    for (const shown of [block, ...family]) {
+      const count = Math.min(shown.sprite_count, OVERVIEW_LIMIT);
+      const views = make("div", { className: "views" });
+      const name = make("button", { textContent: titleOf(shown) + (shown === block ? "" : `, ${STATUS_LABELS[markOf(shown)].toLowerCase()}`) });
+      name.onclick = () => openBlock(shown);
+      stage.append(make("div", { className: "overviewBlock" }, name, views));
+      let loaded;
+      try {
+        loaded = await Promise.all(Array.from({ length: count }, (_, index) => (shown === block && sprites.get(index)) || loadSprite(shown, index)));
+      } catch (error) {
+        if (own !== overviewRequest) return;
+        views.textContent = "Could not be loaded: " + error.message;
+        continue;
+      }
+      if (own !== overviewRequest) return;
+      const widest = Math.max(...loaded.map((one) => one.hd_w));
+      const columns = Math.max(1, Math.min(count, stage.clientWidth < 700 ? 4 : 8));
+      const zoom = byId("zoom").value;
+      const scale = zoom === "auto" ? Math.min(2, (stage.clientWidth - 24 - 6 * (columns - 1)) / columns / widest) : Number(zoom);
+      views.style.gridTemplateColumns = `repeat(${columns}, ${Math.floor(widest * scale)}px)`;
+      loaded.forEach((one, index) => {
+        if (shown === block) sprites.set(index, one);
+        const canvas = () => { const node = make("canvas"); node.style.cssText = `width:${one.hd_w * scale}px;height:${one.hd_h * scale}px`; return node; };
+        const entry = { one, before: shown === block ? canvas() : null, after: canvas() };
+        const view = make("button", { title: `Sprite ${index + 1}`, ariaLabel: `Sprite ${index + 1}` }, ...[entry.before, entry.after].filter(Boolean));
+        view.onclick = () => {
+          if (shown !== block) return openBlock(shown);
+          stopTimer();
+          setMode("side");
+          showSprite(index);
+        };
+        views.append(make("div", {}, view));
+        overviewCanvases.push(entry);
+      });
+      draw();
+    }
+  }
+
+  function setMode(wanted) {
+    mode = wanted;
+    press(byId("modes"), [...byId("modes").children].find((button) => button.dataset.mode === wanted));
+    if (mode === "overview") stopTimer();
+    refit();
+  }
+
+  function openBlock(block) {
+    const index = blocks.indexOf(block);
+    if (index >= 0) return goTo(index);
+    byId("status").value = byId("category").value = byId("search").value = ""; // the filters hide it
+    if (!block.changed_in_branch) byId("scope").value = "all";
+    applyFilters(block.uid);
+  }
+
   function buildStage() {
     const stage = byId("stage");
     stage.replaceChildren();
+    stage.classList.toggle("overview", mode === "overview");
+    if (mode === "overview") return void buildOverview();
     if (!sprite) return;
     const scale = displayScale();
     const width = Math.round(sprite.hd_w * scale), height = Math.round(sprite.hd_h * scale);
@@ -369,7 +450,7 @@
   // ---- Blocks --------------------------------------------------------------
   const statusOf = (block) => (block.review && block.review.status) || "pending";
   const markOf = (block) => (block.needs_rereview ? "fixed" : statusOf(block));
-  const STATUS_LABELS = { pending: "To review", approved: "Approved", rejected: "Rejected", fixed: "Fixed, to recheck" };
+  const STATUS_LABELS = { pending: "To review", approved: "Approved", rejected: "Rejected", fixed: "Changed since review" };
   const titleOf = (block) => block.description || block.block_id;
 
   function applyFilters(wanted) {
@@ -483,7 +564,7 @@
     byId("play").disabled = block.sprite_count < 2;
     showVerdict();
     showSprite(0);
-    if (playing) startTimer();
+    if (playing && mode !== "overview") startTimer();
   }
 
   // ---- Sprites -------------------------------------------------------------
@@ -514,8 +595,9 @@
       const loaded = sprites.get(spriteIndex) || await loadSprite(block, spriteIndex);
       if (own !== request) return;
       sprites.set(spriteIndex, loaded);
+      const first = !sprite;
       sprite = loaded;
-      buildStage();
+      if (mode !== "overview" || first) buildStage();
       showFacts(block);
     } catch (error) {
       if (own !== request) return;
@@ -573,14 +655,15 @@
     try {
       const response = await fetch("/api/review", {
         ...JSON_POST,
-        body: JSON.stringify({ uid: block.uid, status, tags, note, sprite_idx: spriteIndex }),
+        body: JSON.stringify({ uid: block.uid, status, tags, note, sprite_idx: spriteIndex, image: sprite ? sprite.image : undefined }),
       });
       const answer = await response.json();
       if (!answer.ok) throw new Error(answer.error);
       block.review = answer.review;
-      block.needs_rereview = false;
+      block.needs_rereview = answer.needs_rereview;
+      if (block.needs_rereview) showWarning("The files of this block changed while it was open. Look at it again.");
       if (blocks[position] === block) showVerdict();
-      if (position < blocks.length - 1) goTo(position + 1);
+      if (!block.needs_rereview && position < blocks.length - 1) goTo(position + 1);
       return true;
     } catch (error) {
       showWarning("The review was not saved: " + error.message);
@@ -654,7 +737,7 @@
     for (const id of ["secondColour", "structure", "animatePalette"]) byId(id).onchange = () => draw();
     byId("zoom").onchange = refit;
     byId("highlights").onchange = ({ target }) => { highlighted[target.checked ? "add" : "delete"](target.value); draw(); };
-    for (const button of byId("modes").children) button.onclick = () => { mode = button.dataset.mode; press(byId("modes"), button); refit(); };
+    for (const button of byId("modes").children) button.onclick = () => setMode(button.dataset.mode);
     byId("spriteSlider").oninput = (event) => { stopTimer(); showSprite(Number(event.target.value)); };
     byId("play").onclick = togglePlaying;
     byId("previousBlock").onclick = () => goTo(position - 1);

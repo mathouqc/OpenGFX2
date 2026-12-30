@@ -19,6 +19,7 @@ import argparse
 import base64
 import concurrent.futures
 import functools
+import hashlib
 import io
 import ipaddress
 import json
@@ -415,6 +416,11 @@ def measure_colour_gap(old_rgb: np.ndarray, old_opaque: np.ndarray, new_rgb: np.
     return {"colour_gap": round(float(np.abs(difference).mean()), 1), "lightness_gap": round(float(difference.mean()), 1)}
 
 
+def source_sheet(finished: str) -> str:
+    """The sheet that a generated one is made from: .._rm32bpp.png -> .._32bpp.png."""
+    return re.sub(r"_(rm32bpp|bt32bpp|8bpp)\.png$", "_32bpp.png", finished)
+
+
 class SpriteCatalog:
     def __init__(self, reviews_path: Path):
         self.reviews_path = reviews_path
@@ -428,6 +434,7 @@ class SpriteCatalog:
         self.measures_done = False
         self.measuring = threading.Lock()
         self.saving = threading.Lock()
+        self.fingerprints: Dict[str, tuple] = {}
         self.index_all()
 
     def _load_reviews(self) -> Dict[str, dict]:
@@ -448,6 +455,60 @@ class SpriteCatalog:
                 reviews[uid] = review
             write_json(self.reviews_path, reviews)
             self.reviews = reviews
+
+    def _sheets_to_fingerprint(self, uid: str) -> List[str]:
+        """Source sheets of a block: they do not change when only the build runs again."""
+        item = self.items[uid]
+        finished = {item["hd_png"], *(self._resolve_png(box["png"]) for box in item["boxes_4x"] if box.get("png"))}
+        sheets = []
+        for sheet in sorted(finished):
+            source = source_sheet(sheet)
+            mask = source.replace("_32bpp.png", "_palmask.png")
+            sheets += [name for name in (source, mask) if (ROOT / name).is_file()] or [sheet]
+        return sheets
+
+    def image_of(self, uid: str) -> str:
+        """Fingerprint of the 4x pixels of a block: it changes with them, but not with the other blocks of the sheet."""
+        sheets = self._sheets_to_fingerprint(uid)
+        version = [(sheet, (ROOT / sheet).stat().st_mtime_ns if (ROOT / sheet).is_file() else 0) for sheet in sheets]
+        boxes = self.items[uid]["boxes_4x"]
+        version.append([(box["x"], box["y"], box["w"], box["h"]) for box in boxes])
+        known = self.fingerprints.get(uid)
+        if known and known[0] == version:
+            return known[1]
+        digest = hashlib.sha1()
+        for sheet in sheets:
+            picture = self._open_image_cached(sheet)
+            if picture is None:
+                continue
+            stem = re.sub(r"_[^_]*$", "", sheet)
+            for box in boxes:
+                if box.get("png") and re.sub(r"_[^_]*$", "", self._resolve_png(box["png"])) != stem:
+                    continue
+                cell = picture.crop((box["x"], box["y"], box["x"] + box["w"], box["y"] + box["h"]))
+                digest.update(f"{cell.size}{cell.mode}".encode() + cell.tobytes())
+        self.fingerprints[uid] = (version, digest.hexdigest()[:16])
+        return self.fingerprints[uid][1]
+
+    def review_of(self, uid: str) -> Tuple[dict, bool]:
+        """The review of a block, and whether its pixels changed since. An approval is only worth something for the
+        pixels that were approved: once they change, the block waits for a review again."""
+        review = self.reviews.get(uid) or {}
+        status = review.get("status")
+        if status not in ("approved", "rejected"):
+            return review, False
+        if review.get("image"):
+            changed = review["image"] != self.image_of(uid)
+        else:  # reviews from before the fingerprints
+            item = self.items[uid]
+            changed = status == "rejected" and _files_newer_than(ROOT, [item["hd_png"], item["hd_mask_png"]], _parse_iso_ts(review.get("updated_at")))[0]
+        if changed and status == "approved":
+            return {**review, "status": "pending"}, True
+        return review, changed
+
+    def to_look_at(self, uid: str) -> bool:
+        """Blocks of the current work, and any other whose pixels changed since its review."""
+        return self.items[uid]["changed_in_branch"] or self.review_of(uid)[1]
 
     def _open_image_cached(self, rel_from_root: str) -> Optional[Image.Image]:
         p = ROOT / rel_from_root
@@ -712,12 +773,8 @@ class SpriteCatalog:
         cats = set()
         for uid in self.ordered_uids:
             it = self.items[uid]
-            rev = self.reviews.get(uid, {})
             cats.add(it["category"])
-            needs_rereview = False
-            if rev.get("status") == "rejected":
-                rev_ts = _parse_iso_ts(rev.get("updated_at"))
-                needs_rereview, _ = _files_newer_than(ROOT, [it["hd_png"], it["hd_mask_png"]], rev_ts)
+            rev, needs_rereview = self.review_of(uid)
             blocks_out.append(
                 {
                     "uid": uid,
@@ -727,7 +784,7 @@ class SpriteCatalog:
                     "description": it.get("description", ""),
                     "category": it["category"],
                     "is_param_variant": it["is_param_variant"],
-                    "changed_in_branch": it["changed_in_branch"],
+                    "changed_in_branch": self.to_look_at(uid),
                     "is_staging_ai": it["is_staging_ai"],
                     "mode": it["mode"],
                     "sprite_count": it["sprite_count"],
@@ -873,7 +930,8 @@ class SpriteCatalog:
 
         diag.update(measure_colour_gap(self.palette_rgb[idx1_arr], idx1_arr != 0, hd_rgb, hd_fg))
         payload["diagnostics"] = diag
-        payload["review"] = self.reviews.get(uid, {})
+        payload["review"] = self.review_of(uid)[0]
+        payload["image"] = self.image_of(uid)
         return payload
 
     def _measure_block(self, uid: str) -> dict:
@@ -1178,22 +1236,20 @@ def build_server_meta(catalog: SpriteCatalog, own_port: int) -> dict:
     rereview_blocks: List[str] = []
     for uid in catalog.ordered_uids:
         it = catalog.items[uid]
-        if not it["changed_in_branch"]:
+        if not catalog.to_look_at(uid):
             continue
         changed_blocks += 1
-        rev = catalog.reviews.get(uid) or {}
+        rev, changed_since = catalog.review_of(uid)
         st = rev.get("status", "pending")
+        if changed_since:
+            changed_rereview += 1
+            rereview_blocks.append(it["block_id"])
+            _, modified = _files_newer_than(ROOT, [it["hd_png"], it["hd_mask_png"]], 1.0)
+            rereview_mtime_max = max(rereview_mtime_max, modified)
         if st == "approved":
             changed_approved += 1
         elif st == "rejected":
             changed_rejected += 1
-            rev_ts = _parse_iso_ts(rev.get("updated_at"))
-            newer, fm = _files_newer_than(ROOT, [it["hd_png"], it["hd_mask_png"]], rev_ts)
-            if newer:
-                changed_rereview += 1
-                rereview_blocks.append(it["block_id"])
-                if fm > rereview_mtime_max:
-                    rereview_mtime_max = fm
         else:
             changed_pending += 1
     return {
@@ -1295,7 +1351,11 @@ def checked_review(body: Any, catalog: SpriteCatalog) -> Tuple[str, dict]:
     note.encode("utf-8")  # half of a surrogate pair cannot be saved: UnicodeEncodeError is a ValueError
     if sprite_index is not None and type(sprite_index) is not int:
         raise ValueError("The sprite must be a number")
-    return body["uid"], {"status": status, "tags": tags, "note": note, "sprite_idx": sprite_index}
+    # The page sends the fingerprint of what it showed: if the files changed meanwhile, the review is for the old picture.
+    image = body.get("image") or catalog.image_of(body["uid"])
+    if not isinstance(image, str) or not re.fullmatch(r"[0-9a-f]{16}", image):
+        raise ValueError("Unknown image")
+    return body["uid"], {"status": status, "tags": tags, "note": note, "sprite_idx": sprite_index, "image": image}
 
 
 def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
@@ -1414,9 +1474,9 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                     blocks_payload = []
                     for uid in catalog.ordered_uids:
                         it = catalog.items[uid]
-                        if not it["changed_in_branch"]:
+                        if not catalog.to_look_at(uid):
                             continue
-                        rev = catalog.reviews.get(uid) or {}
+                        rev, _ = catalog.review_of(uid)
                         blocks_payload.append({
                             "uid": uid,
                             "block_id": it["block_id"],
@@ -1456,7 +1516,7 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                     catalog.set_review(uid, None)
                 else:
                     catalog.set_review(uid, {**review, "updated_at": datetime.now(timezone.utc).isoformat()})
-                self._send_json({"ok": True, "review": catalog.reviews.get(uid, {})})
+                self._send_json({"ok": True, "review": catalog.review_of(uid)[0], "needs_rereview": catalog.review_of(uid)[1]})
             except Exception as exc:
                 self._send_json({"error": str(exc)}, status=400)
 
