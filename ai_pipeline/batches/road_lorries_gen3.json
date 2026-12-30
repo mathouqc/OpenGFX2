@@ -1,0 +1,62 @@
+{
+  "source": "baseset/nml/base/base-3092-road-vehicles.pnml",
+  "sheet_1x": "graphics/vehicles/64/road_lorries_thirdgeneration",
+  "sheet_4x": "graphics/vehicles/256/road_lorries_thirdgeneration",
+  "grid": [
+    4,
+    2
+  ],
+  "prompt": "road_lorries_gen3.txt",
+  "style": "spr3572",
+  "like": "Image 3 = the approved-to-be EMPTY version of this very lorry. The vehicle (cab, chassis, deck, wheels, colours, size, position) must be identical to image 3 in every view; only the cargo is added.",
+  "blocks": {
+    "spr3532": {
+      "subject": "Grain lorry, 3rd generation: open-topped tipper hopper body with light silver-grey metal walls and rim, a ROYAL BLUE horizontal band along the lower part of both body sides with the silver-grey wall below and above it, plain silver-grey tailgate. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside of the hopper is a clean dark grey metal cavity, no cargo at all."
+    },
+    "spr3540": {
+      "subject": "Timber lorry, 3rd generation: flat deck of warm BROWN-ORANGE wooden planks with a low dark edge, thin royal blue side rail under the deck, slim light grey steel upright posts (stakes) standing along both edges of the deck: three per side, evenly spaced. Blue cab, dark grey chassis. CARGO STATE: EMPTY. Bare deck, no logs.",
+      "fill_underbody": [
+        3,
+        7
+      ]
+    },
+    "spr3548": {
+      "subject": "Flatbed lorry, 3rd generation: flat deck of REDDISH-BROWN planks, thin royal blue side rail under the deck, short thin light grey posts (three per side) at the deck edges, no side walls. Blue cab, dark grey chassis. CARGO STATE: EMPTY. Bare deck, no cargo.",
+      "fill_underbody": [
+        3,
+        7
+      ]
+    },
+    "spr3628": {
+      "subject": "Water tanker lorry, 3rd generation: one long horizontal cylindrical tank, WHITE / very light grey, with rounded ends, ONE narrow royal blue horizontal stripe along the middle of both sides and across the rear end, and TWO small dark grey round filler hatches on top. Blue cab, dark grey chassis."
+    },
+    "spr3580": {
+      "subject": "Grain lorry, 3rd generation: open-topped tipper hopper body with light silver-grey metal walls and rim, a ROYAL BLUE horizontal band along the lower part of both body sides with the silver-grey wall below and above it, plain silver-grey tailgate. Blue cab, dark grey chassis. CARGO STATE: FULL of golden yellow grain, a gently heaped fine-grained surface rising slightly above the rim over the whole length.",
+      "like": "spr3532"
+    },
+    "spr3588": {
+      "subject": "Timber lorry, 3rd generation: flat deck of warm BROWN-ORANGE wooden planks with a low dark edge, thin royal blue side rail under the deck, slim light grey steel upright posts (stakes) standing along both edges of the deck: three per side, evenly spaced. Blue cab, dark grey chassis. CARGO STATE: LOADED with a big pile of long brown tree trunks lying lengthwise between the posts, pale cream round cut ends visible at the rear (views 1, 2, 8), held by TWO wide royal blue straps around the pile. The pile is almost as high as the cab.",
+      "like": "spr3540",
+      "fill_underbody": [
+        3,
+        7
+      ]
+    },
+    "spr3596": {
+      "subject": "Flatbed lorry, 3rd generation: flat deck of REDDISH-BROWN planks, thin royal blue side rail under the deck, short thin light grey posts (three per side) at the deck edges, no side walls. Blue cab, dark grey chassis. CARGO STATE: LOADED with exactly TWO large steel coils standing upright on the deck one behind the other (axis vertical, dark round hole on top), shiny neutral grey steel with no blue tint, nearly as high as the cab.",
+      "like": "spr3548",
+      "fill_underbody": [
+        3,
+        7
+      ]
+    },
+    "spr3612": {
+      "subject": "Flatbed lorry, 3rd generation: flat deck of REDDISH-BROWN planks, thin royal blue side rail under the deck, short thin light grey posts (three per side) at the deck edges, no side walls. Blue cab, dark grey chassis. CARGO STATE: LOADED with exactly TWO large white paper rolls standing upright on the deck one behind the other (axis vertical, small dark grey round core hole on top), matte off-white paper with light grey shading, nearly as high as the cab.",
+      "like": "spr3548",
+      "fill_underbody": [
+        3,
+        7
+      ]
+    }
+  }
+}

@@ -100,7 +100,13 @@ For every `base_graphics`, `replace`, `replacenew`, or `spriteset` block using a
 
 ## 5. AI Graphics Production Pipeline (`ai_pipeline/sprite_pipeline.py`)
 
-Always follow this full cycle (details in [docs/ai-pipeline.md](docs/ai-pipeline.md)):
+**Vehicles and buildings: use `ai_pipeline/batch.py`, do not write scripts for one batch.** Describe the batch in `ai_pipeline/batches/<batch>.json` (sheet, style reference, subject of every block; `"like"` names the empty version of a loaded vehicle) with its prompt template next to it, both in git. Then `generate` -> `ingest` -> `wire` -> `build.py --target all --skip-graphics` -> `check_sprites.py <blocks> --pictures <folder>` -> QA agent -> review. Set `"company": false` where blue never recolours (houses, water). If a batch needs something new, add it to the tool. `ingest` keeps the width of the 1x sprite in every view, so posts or cargo never shrink a vehicle.
+
+**`ai_pipeline/check_sprites.py` must pass before any review.** Use `--accept <block>:<kind>` only after looking at the picture, and tell the user. Vehicles must reach IoU 0.78 and the width of the 1x; everything else is judged by what lies more than one 1x pixel away from the outline, because thin things overlap badly even when they are right. Bridges, signals and selectors still give false alarms. No measure tells whether wheels or style are right: look. Run `ai_pipeline/test_tools.py` after changing a tool.
+
+**An approval belongs to the pixels that were approved** (`image` in the reviews file): when they change, the block goes back to "To review" by itself.
+
+For everything else follow this full cycle (details in [docs/ai-pipeline.md](docs/ai-pipeline.md)):
 
 1. **Extraction (`extract`)**: slices the 1x spritesheet into individual cells, generates 4x nearest-neighbor references and visual guides, detects 1CC/2CC/animated indices, automatically extracts the exact PNML block descriptions (`ai_pipeline/pnml_descriptions.py`) into `manifest.json`, and writes ready-to-use prompts.
 2. **AI Generation (`image-generator` or Codex)**:

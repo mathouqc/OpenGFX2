@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Tests of the sprite tools: each known defect must be found, and an approval must end when the pixels change.
+
+    python -X utf8 ai_pipeline/test_tools.py      (after a build; writes only to a temporary folder)
+"""
+import copy
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(ROOT / "ai_pipeline")]
+import batch as batch_tool  # noqa: E402
+import check_sprites  # noqa: E402
+
+LORRY = "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3492"
+
+
+class PlacingTest(unittest.TestCase):
+    def setUp(self):
+        self.small_cell = np.full((20, 30, 3), (0, 0, 255), np.uint8)
+        self.small_cell[8:18, 2:28] = (90, 90, 90)
+
+    def vehicle(self, posts: int) -> np.ndarray:
+        picture = np.zeros((100 + posts, 260, 4), np.uint8)
+        picture[posts:] = (90, 90, 90, 255)
+        picture[:posts, 100:110] = (200, 200, 200, 255)
+        return picture
+
+    def outline(self, posts: int) -> tuple:
+        vehicle = self.vehicle(posts)
+        cell = batch_tool.place(vehicle, self.small_cell, batch_tool.height_correction(self.vehicle(0), self.small_cell), False)
+        return batch_tool.ingest_turnaround.tight_bbox((cell != (0, 0, 255)).any(2))
+
+    def test_posts_do_not_shrink_the_vehicle(self):
+        for posts in (0, 30, 60):
+            left, _, right, bottom = self.outline(posts)
+            self.assertEqual((left, right, bottom), (8, 112, 72), f"posts of {posts} pixels")
+
+    def test_height_is_corrected_by_ten_percent_at_most(self):
+        self.assertAlmostEqual(batch_tool.height_correction(np.zeros((300, 260, 4)), self.small_cell), 0.9)
+        self.assertAlmostEqual(batch_tool.height_correction(np.zeros((50, 260, 4)), self.small_cell), 1.1)
+
+
+class MaskTest(unittest.TestCase):
+    def test_paint_recolours_but_glass_and_steel_do_not(self):
+        colours = {(42, 91, 184): True, (130, 185, 235): True, (20, 45, 95): True, (70, 74, 84): False, (190, 196, 205): False, (0, 0, 255): False}
+        cell = np.array([list(colours)], np.uint8)
+        mask = batch_tool.company_mask(cell)[0]
+        self.assertEqual([index == batch_tool.COMPANY_INDEX for index in mask], list(colours.values()))
+
+
+    def test_blue_stays_blue_where_nothing_recolours(self):
+        paper = np.full((4, 4, 3), (42, 91, 184), np.uint8)
+        self.assertTrue((batch_tool.company_mask(paper) == batch_tool.COMPANY_INDEX).all())
+        self.assertFalse((batch_tool.company_mask(paper, company=False) == batch_tool.COMPANY_INDEX).any())
+
+
+class GuideTest(unittest.TestCase):
+    def test_sprites_larger_than_a_cell_are_reduced(self):
+        batch = mock.Mock(columns=1, rows=1)
+        guide = batch_tool.on_grid(batch, [np.full((300, 700, 3), (90, 90, 90), np.uint8)], (0, 0, 255))
+        self.assertEqual(guide.size, (batch_tool.CELL_WIDTH, batch_tool.CELL_HEIGHT))
+        self.assertTrue((np.array(guide) == 90).all(2).any())
+
+
+class OutlineTest(unittest.TestCase):
+    def test_one_pixel_is_allowed_but_not_three(self):
+        """A post two pixels wide: moved by one pixel of the 1x it overlaps by a third only, and is still right."""
+        post = np.zeros((80, 80), bool)
+        post[8:72, 36:44] = True
+        for pixels, right in ((1, True), (3, False)):
+            sprite = mock.Mock(solid=np.roll(post, pixels * 4, 1), old_solid=post[::4, ::4])
+            self.assertEqual(check_sprites.stray_share(sprite) <= check_sprites.STRAY_SHARE, right)
+
+    def test_only_a_hole_inside_counts(self):
+        empty = np.ones((9, 9), bool)
+        empty[2:7, 2:7] = False
+        empty[4, 4] = True
+        self.assertEqual(np.argwhere(check_sprites.enclosed(empty)).tolist(), [[4, 4]])
+
+
+class WiringTest(unittest.TestCase):
+    def test_zoom_is_found_wherever_the_template_has_it(self):
+        batch = batch_tool.Batch("road_lorries_gen3")
+        batch.base_line = lambda block: ("", "", " template_house_1x1(0,150, 1, 74)\n template_house_1x1(0, 75, 1, 74) // roof ")
+        self.assertEqual(batch.enlarged_body("house"), "\n\ttemplate_house_1x1(0, 150, 4, 74)\n\ttemplate_house_1x1(0, 75, 4, 74)\n")
+
+    def test_lines_are_those_of_the_approved_blocks(self):
+        """Take the 4x lines of an approved block away: `wire` must write the very same ones."""
+        batch = batch_tool.Batch("road_lorries_gen3")
+        original = batch.source.read_bytes()
+        kept = [line for line in original.splitlines(keepends=True) if b"alternative_sprites(spr3492," not in line]
+        with tempfile.TemporaryDirectory() as folder:
+            batch.source = Path(folder) / "blocks.pnml"
+            batch.source.write_bytes(b"".join(kept))
+            batch_tool.wire(batch, ["spr3492"])
+            self.assertEqual(batch.source.read_bytes(), original)
+
+
+class CatalogTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        cls.catalog = check_sprites.SpriteCatalog(Path(cls.folder.name) / "reviews.json")
+        cls.sprites = [check_sprites.Sprite(cls.catalog, LORRY, number) for number in range(8)]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.folder.cleanup()
+
+    def kinds(self, sprite) -> set:
+        return {kind for kind, _ in check_sprites.check_sprite(sprite)}
+
+    def test_good_sprites_pass(self):
+        for sprite in self.sprites:
+            self.assertEqual(self.kinds(sprite), set())
+
+    def test_each_defect_is_found(self):
+        def changed(**values):
+            sprite = copy.copy(self.sprites[2])
+            for name, value in values.items():
+                setattr(sprite, name, value)
+            return self.kinds(sprite)
+
+        sprite = self.sprites[2]
+        nothing = np.zeros_like(sprite.solid)
+        self.assertIn("empty", changed(solid=nothing))
+        narrow = sprite.solid.copy()
+        narrow[:, :20] = False
+        self.assertIn("size", changed(solid=narrow))
+        self.assertIn("outline", changed(overlap=0.7))
+        leak = sprite.indices.copy()
+        leak[np.nonzero(sprite.solid)[0][:60], np.nonzero(sprite.solid)[1][:60]] = 82
+        self.assertIn("second", changed(indices=leak))
+        self.assertIn("company", changed(indices=np.where(sprite.solid, 5, 0)))
+        ones = np.ones((4, 4), bool)
+        self.assertIn("enlarged", changed(solid=np.kron(sprite.old_solid, ones), colours=np.kron(sprite.old_colours, ones[..., None])))
+
+    def test_swapped_views_are_found(self):
+        self.assertNotIn("direction", check_sprites.check_block(self.catalog, LORRY)[1])
+        swapped = copy.deepcopy(self.catalog.items[LORRY])
+        boxes = swapped["boxes_4x"]
+        boxes[3], boxes[7] = boxes[7], boxes[3]
+        with mock.patch.dict(self.catalog.items, {LORRY: swapped}):
+            self.assertIn("direction", check_sprites.check_block(self.catalog, LORRY)[1])
+
+    def test_an_approval_ends_when_the_pixels_change(self):
+        image = self.catalog.image_of(LORRY)
+        neighbour = LORRY.replace("spr3492", "spr3508")
+        self.assertNotEqual(image, self.catalog.image_of(neighbour))
+        for status, after in (("approved", "pending"), ("rejected", "rejected")):
+            self.catalog.set_review(LORRY, {"status": status, "image": image})
+            self.assertEqual(self.catalog.review_of(LORRY), ({"status": status, "image": image}, False))
+            self.catalog.set_review(LORRY, {"status": status, "image": "0" * 16})
+            review, changed = self.catalog.review_of(LORRY)
+            self.assertEqual((review["status"], changed), (after, True))
+            with mock.patch.dict(self.catalog.items[LORRY], changed_in_branch=False):  # work on another batch must not hide it
+                self.assertTrue(self.catalog.to_look_at(LORRY))
+
+    def test_only_the_changed_block_loses_its_approval(self):
+        before = {block: self.catalog.image_of(LORRY.replace("spr3492", block)) for block in ("spr3492", "spr3508")}
+        sheet = check_sprites.source_sheet(self.catalog.items[LORRY]["hd_png"])
+        real = self.catalog._open_image_cached
+        box = self.catalog.items[LORRY]["boxes_4x"][0]
+
+        def repainted(name):
+            picture = real(name)
+            if name == sheet:
+                picture = picture.copy()
+                picture.putpixel((box["x"] + 9, box["y"] + 60), (1, 2, 3))
+            return picture
+
+        with mock.patch.object(self.catalog, "_open_image_cached", repainted), mock.patch.dict(self.catalog.fingerprints, clear=True):
+            self.assertNotEqual(self.catalog.image_of(LORRY), before["spr3492"])
+            self.assertEqual(self.catalog.image_of(LORRY.replace("spr3492", "spr3508")), before["spr3508"])
+
+
+if __name__ == "__main__":
+    unittest.main()
