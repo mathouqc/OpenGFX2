@@ -1,0 +1,27 @@
+{
+  "source": "baseset/nml/base/base-3092-road-vehicles.pnml",
+  "sheet_1x": "graphics/vehicles/64/road_lorries_secondgeneration",
+  "sheet_4x": "graphics/vehicles/256/road_lorries_secondgeneration",
+  "prompt": "road_lorries_gen2.txt",
+  "style": "spr3132",
+  "like": "Image 3 = the approved-to-be EMPTY version of this very lorry. The vehicle (cab, chassis, box, wheels, colours, size, position) must be identical to image 3 in every view; only the cargo is added.",
+  "blocks": {
+    "spr3252": {
+      "green_rims": 3,
+      "subject": "Fruit lorry, 2nd generation: open box with low ROYAL BLUE ribbed side walls and tailgate. The upper rim of the box is the same ROYAL BLUE, only slightly lighter: never white, never cyan, no white line anywhere on the body. Blue cab, dark grey chassis. CARGO STATE: EMPTY, the inside of the box is dark navy-blue painted metal.",
+      "axles": "exactly ONE front axle and ONE single rear axle, as in images 1 and 2: TWO wheels in total are visible in every side view (3 and 7) and in every diagonal view, never three. No tandem."
+    },
+    "spr3268": {
+      "green_rims": 3,
+      "subject": "Fruit lorry, 2nd generation: open box with low ROYAL BLUE ribbed side walls and tailgate. The upper rim of the box is the same ROYAL BLUE, only slightly lighter: never white, never cyan, no white line anywhere on the body. Blue cab, dark grey chassis. CARGO STATE: LOADED with a heap of fruit in light orange and yellow with a few green ones, nearly flush with the rim.",
+      "axles": "exactly ONE front axle and ONE single rear axle, as in images 1 and 2: TWO wheels in total are visible in every side view (3 and 7) and in every diagonal view, never three. No tandem.",
+      "like": "spr3252"
+    },
+    "spr3164": {
+      "green_rims": 3,
+      "subject": "Flatbed lorry, 2nd generation, for steel and paper: flat reddish-brown plank deck without walls, thin grey deck edge, a narrow royal blue frame under the deck. Image 2 is this very lorry: keep its cab, deck, colours and wheels, but ADD the stakes that it lacks: short upright square light-grey metal posts standing on both long edges of the deck, THREE per side (rear corner, middle, near the cab), about a fifth of the cab height, clearly visible in all eight views exactly where image 1 has its grey pixels above the deck edge, and two thin vertical light-grey bars on the back wall of the cab (views 1, 2, 8). CARGO STATE: EMPTY. View 5: the cab is as wide as the deck and as wide as in view 1.",
+      "style": "spr3164",
+      "axles": "one front axle and TWO rear axles close together (tandem), as in images 1 and 2."
+    }
+  }
+}

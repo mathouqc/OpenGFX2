@@ -2279,9 +2279,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "image": "9e690d099a93bf45",
-    "updated_at": "2026-12-30T05:29:01.661383+00:00"
+    "sprite_idx": 3,
+    "image": "2f4fce96d15d6f08",
+    "updated_at": "2026-12-31T05:33:52.771056+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3685": {
     "status": "approved",
@@ -2295,9 +2295,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 3,
-    "image": "5aa70769a71cb989",
-    "updated_at": "2026-12-30T05:29:07.747874+00:00"
+    "sprite_idx": 6,
+    "image": "b60e392610955059",
+    "updated_at": "2026-12-31T05:33:57.734695+00:00"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0401-ships.pnml:spr401": {
     "status": "approved",
@@ -2807,9 +2807,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.320880+00:00",
-    "image": "d0e1f26a7bac5f59"
+    "sprite_idx": 7,
+    "image": "ac16309cc63b0a44",
+    "updated_at": "2026-12-31T05:33:29.427072+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3172": {
     "status": "approved",
@@ -2895,9 +2895,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.532794+00:00",
-    "image": "9b59a5b7c0fb3da0"
+    "sprite_idx": 6,
+    "image": "0c37919838fdd7bf",
+    "updated_at": "2026-12-31T05:33:34.711461+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3260": {
     "status": "approved",
@@ -2911,9 +2911,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.941532+00:00",
-    "image": "ac45b75baab552c9"
+    "sprite_idx": 4,
+    "image": "645f5921ce47d8bb",
+    "updated_at": "2026-12-31T05:33:44.000183+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3276": {
     "status": "approved",
@@ -3383,9 +3383,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:14.810936+00:00",
-    "image": "48e4f8faabf0851d"
+    "sprite_idx": 6,
+    "image": "974b2148e49c17ce",
+    "updated_at": "2026-12-31T05:34:02.585151+00:00"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3140": {
     "status": "approved",

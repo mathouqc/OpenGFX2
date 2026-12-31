@@ -1,0 +1,28 @@
+Create ONE new image: a turnaround sprite sheet of a single lorry, for the open source game OpenGFX2. Use your built-in image generation tool, then save the PNG at the exact path given at the end.
+
+INPUT IMAGES
+Image 1 = pose guide: a 4 column x 2 row grid with a very low resolution picture of the lorry in each cell. Copy its layout, cell order, facing direction, proportions, size and position of the lorry in every cell exactly. Do not copy its coarse pixels.
+Image 2 = approved style reference from the same lorry family (the body may differ). Copy its rendering style, level of detail, scale, wheels, and above all the SAME 1960s BLUE cab: rounded box with a slightly ribbed roof, dark grey glass, small grey grille, white round headlamps.
+{like}
+
+SUBJECT
+{subject}
+
+VIEWS (the same vehicle in all 8, left to right, top to bottom)
+Row 1: (1) driving straight away from the viewer: narrow, REAR at the bottom, cab roof at the top. (2) driving to the UPPER RIGHT: cab at the upper right, rear face visible at the lower left, right-hand side visible. (3) exact side profile, cab at the RIGHT end. (4) driving to the LOWER RIGHT: cab front visible at the lower right, cargo behind at the upper left.
+Row 2: (5) driving straight toward the viewer: narrow, FRONT at the bottom, cargo area above it. (6) driving to the LOWER LEFT: cab front visible at the lower left, cargo behind at the upper right. (7) exact side profile, cab at the LEFT end. (8) driving to the UPPER LEFT: cab at the upper left, rear face visible at the lower right.
+Diagonal views use the 2:1 dimetric game projection of the guide.
+
+RULES
+- 1774x887 landscape image, 8 equal cells, plain white dividers about 8 px wide between cells (one horizontal, three vertical), as in image 2.
+- Background of every cell: perfectly flat pure green #00FF00. No shadow, no ground, no glow, no text.
+- No green pixels anywhere inside the vehicle: windows, grilles and gaps under the chassis are opaque dark grey.
+- Company paint is saturated royal blue (about #2A5BB8) only where stated. Glass is neutral dark grey, never blue. Everything else must not be blue.
+- View 5 must be exactly left/right symmetric: cab, windscreen, both headlamps, bumper, no single mirror, no diagonal glare on the glass.
+- View 1 rear end must also be symmetric.
+- REAR LIGHTS (views 1, 2, 8): two small bright red lamps, each inside a thin dark grey frame, so that they stay readable when the blue paint is recoloured red.
+- Same number of axles, wheel size and wheel rims in every view: {axles}
+- Crisp clean miniature / scale-model look, self-coloured shaded edges, light from the upper right. No black ink outline, no painterly blur, no photographic noise.
+
+OUTPUT: save the PNG as {output}
+Do not modify, create or delete any other file. Do not run git.
