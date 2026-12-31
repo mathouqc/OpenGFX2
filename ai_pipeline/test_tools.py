@@ -60,6 +60,30 @@ class MaskTest(unittest.TestCase):
         self.assertFalse((batch_tool.company_mask(paper, company=False) == batch_tool.COMPANY_INDEX).any())
 
 
+class KeepBlueTest(unittest.TestCase):
+    def setUp(self):
+        self.mask = np.zeros((40, 40), np.uint8)
+        self.mask[2:8, 2:8] = self.mask[20:26, 10:36] = batch_tool.COMPANY_INDEX
+
+    def test_a_point_takes_the_whole_part_and_nothing_else(self):
+        self.assertTrue(batch_tool.unpaint(self.mask, [4, 4]))
+        self.assertEqual((self.mask > 0).sum(), 6 * 26)
+
+    def test_a_rectangle_cuts_a_part(self):
+        self.assertTrue(batch_tool.unpaint(self.mask, [8, 18, 6, 10]))
+        self.assertEqual((self.mask > 0).sum(), 6 * 6 + 6 * 22)
+
+    def test_a_wrong_place_is_reported(self):
+        self.assertFalse(batch_tool.unpaint(self.mask, [30, 5]))
+
+    def test_free_blue_never_gets_a_company_colour(self):
+        cell = np.full((4, 4, 3), (40, 100, 180), np.uint8)
+        mask = np.zeros((4, 4), np.uint8)
+        batch_tool.keep_off_company_colour(cell, mask)
+        self.assertTrue((mask > 0).all())
+        self.assertFalse((((mask >= 198) & (mask <= 205)) | ((mask >= 80) & (mask <= 87)) | (mask >= 227)).any())
+
+
 class GuideTest(unittest.TestCase):
     def test_sprites_larger_than_a_cell_are_reduced(self):
         batch = mock.Mock(columns=1, rows=1)

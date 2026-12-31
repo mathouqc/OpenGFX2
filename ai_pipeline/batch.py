@@ -11,7 +11,9 @@ next to it. Working files go to ai_pipeline/tmp/<batch>/. Every command takes bl
     python ai_pipeline/batch.py paint    ships spr3677               only correct the company colour of finished sprites
 
 "company": false in the batch or in a block keeps blue things blue: water, glass, wrapping paper, whatever never takes the
-company colour. "style" is an approved block of the same sheet, or the path of a picture.
+company colour. "blue_details": true does so for parts that are far from the company colour of the 1x, such as eyes and windows, and
+"keep_blue": {"3": [[151, 180]]} for the part at x 151, y 180 of view 3
+([x, y, width, height] for a rectangle, where the part touches the paint). "style" is an approved block of the same sheet, or the path of a picture.
 
 Then build.py, check_sprites.py, and only then the review.
 """
@@ -108,9 +110,21 @@ class Batch:
         return self.work / "raw" / (f"{block}_{number}.png" if number else f"{block}.png")
 
 
+def without_margin(cell: np.ndarray, background: tuple) -> np.ndarray:
+    solid = (cell != background).any(2)
+    if not solid.any():
+        return cell
+    left, top, right, bottom = ingest_turnaround.tight_bbox(solid)
+    return cell[top:bottom, left:right]
+
+
 def on_grid(batch: Batch, cells: list, background: tuple, largest_scale: int = 8) -> Image.Image:
-    """Cells on green, enlarged alike without smoothing, centred between white dividers."""
-    fitting = min(min(CELL_WIDTH / cell.shape[1], CELL_HEIGHT / cell.shape[0]) for cell in cells)
+    """Sprites on green, enlarged alike without smoothing, centred between white dividers.
+
+    They fill their cells, whatever room they have in the sheet: a small guide gives a small drawing, blurred in the end.
+    """
+    cells = [without_margin(cell, background) for cell in cells]
+    fitting = 0.94 * min(min(CELL_WIDTH / cell.shape[1], CELL_HEIGHT / cell.shape[0]) for cell in cells)
     scale = min(int(fitting), largest_scale) or fitting  # sprites larger than a cell are reduced
     canvas = Image.new("RGB", (batch.columns * (CELL_WIDTH + DIVIDER) - DIVIDER, batch.rows * (CELL_HEIGHT + DIVIDER) - DIVIDER), WHITE)
     for number, cell in enumerate(cells):
@@ -123,9 +137,9 @@ def on_grid(batch: Batch, cells: list, background: tuple, largest_scale: int = 8
     return canvas
 
 
-def style_picture(batch: Batch) -> Path:
+def style_picture(batch: Batch, for_block: str) -> Path:
     """An approved block of the family: its first drawing if this computer still has it, or its sprites of the 4x sheet."""
-    block = batch.settings["style"]
+    block = batch.blocks[for_block].get("style") or batch.settings["style"]
     if block.endswith(".png"):
         return ROOT / block
     drawing = batch.work / "raw" / f"{block}.png"
@@ -173,7 +187,7 @@ def draw(batch: Batch, block: str, output: Path, style: Path) -> str:
 
 def generate(batch: Batch, blocks: list, tries: int, jobs: int) -> None:
     prepare(batch, blocks)
-    style = style_picture(batch)
+    styles = {block: style_picture(batch, block) for block in blocks}
     failed = 0
     # A loaded vehicle is drawn from its empty version, which must exist first.
     for wave in ([block for block in blocks if not batch.blocks[block].get("like")], [block for block in blocks if batch.blocks[block].get("like")]):
@@ -191,7 +205,7 @@ def generate(batch: Batch, blocks: list, tries: int, jobs: int) -> None:
                 print(f"{block}: {output.name} exists already, kept. Move it away to draw it again.")
                 tasks.remove((block, output))
         with ThreadPoolExecutor(jobs) as pool:
-            for (block, output), problem in zip(tasks, pool.map(lambda task: draw(batch, *task, style), tasks)):
+            for (block, output), problem in zip(tasks, pool.map(lambda task: draw(batch, *task, styles[task[0]]), tasks)):
                 failed += bool(problem)
                 print(f"{block}: {problem or output.name}", flush=True)
     sys.exit(1 if failed else 0)
@@ -284,6 +298,9 @@ def cells_of(batch: Batch, block: str) -> list:
     description = batch.blocks[block]
     vehicles = vehicles_of(batch, block)
     small_cells = [batch.small_cell(box) for box in batch.boxes(block)]
+    enlarged = max((right - left) / vehicle.shape[1] for vehicle, (left, _, right, _) in zip(vehicles, map(small_outline, small_cells)))
+    if enlarged > 1.05:
+        print(f"{block}: a view of the drawing must be enlarged {enlarged:.2f} times, it will be blurred")
     corrections = [height_correction(*pair) for pair in zip(vehicles, small_cells)]
     empty = description.get("like")
     if empty and batch.raw_path(empty).is_file():  # loaded and empty: the same cab, so the same correction
@@ -300,6 +317,39 @@ def cells_of(batch: Batch, block: str) -> list:
     return cells
 
 
+def unpaint(mask: np.ndarray, place: list[int]) -> bool:
+    """Take the company colour off the part at [x, y], or off the rectangle [x, y, width, height]. False if there is none."""
+    x, y = place[:2]
+    painted = mask == COMPANY_INDEX
+    chosen = np.zeros_like(painted)
+    if len(place) == 4:
+        chosen[y:y + place[3], x:x + place[2]] = True
+    else:
+        parts, _ = ndimage.label(painted, np.ones((3, 3)))
+        here = parts[max(0, y - 4):y + 5, max(0, x - 4):x + 5]
+        chosen = np.isin(parts, here[here > 0])
+    chosen &= painted
+    mask[chosen] = 0
+    return bool(chosen.any())
+
+
+def keep_off_company_colour(cell: np.ndarray, mask: np.ndarray) -> None:
+    """Free blue pixels, such as eyes, would be dithered to the company colours: bind them to the nearest other colours."""
+    red, green, blue = (cell[..., channel].astype(int) for channel in range(3))
+    free = (mask == 0) & (blue > red + 10) & (blue >= green) & (cell != BLUE).any(2)
+    if not free.any():
+        return
+    others = [index for index in range(1, 227) if not 198 <= index <= 205 and not 80 <= index <= 87]
+    palette = np.array(graphics_tools.openttd_palette_image().getpalette(), int).reshape(-1, 3)[others]
+    colours = cell[free].astype(int)
+    mask[free] = np.array(others)[((colours[:, None] - palette[None]) ** 2).sum(2).argmin(1)]
+
+
+def company_area(small_indices: np.ndarray) -> np.ndarray:
+    """Where the 1x sprite has the company colour, at the size of the 4x, give or take one pixel of the 1x."""
+    return grown(np.kron((small_indices >= 198) & (small_indices <= 205), np.ones((4, 4), bool)), 4)
+
+
 def paint(batch: Batch, blocks: list) -> None:
     """Give the company colour to the light and dark blue edges of the paint in finished sprites; eyes and windows keep theirs."""
     sheet_path, mask_path = Path(f"{batch.large_stem}_32bpp.png"), Path(f"{batch.large_stem}_palmask.png")
@@ -309,8 +359,7 @@ def paint(batch: Batch, blocks: list) -> None:
         for left, top, width, height in batch.boxes(block):
             area = slice(top * 4, (top + height) * 4), slice(left * 4, (left + width) * 4)
             blue, painted = blue_paint(sheet[area]), (mask[area] >= 198) & (mask[area] <= 205)
-            small = small_indices[top:top + height, left:left + width]
-            near = grown(np.kron((small >= 198) & (small <= 205), np.ones((4, 4), bool)), 4)
+            near = company_area(small_indices[top:top + height, left:left + width])
             touching = ndimage.binary_propagation(painted, np.ones((3, 3)), mask=painted | blue)
             mask[area][(touching | (blue & near)) & ~painted] = COMPANY_INDEX
     finished = Image.fromarray(mask)
@@ -343,11 +392,21 @@ def ingest(batch: Batch, blocks: list) -> None:
             sys.exit(f"{sheet_path.name} is not 4 times as large as the 1x sheet")
     else:
         sheet, mask = np.full((*size, 3), 255, np.uint8), np.full(size, 255, np.uint8)
+    small_indices = np.array(Image.open(ROOT / f"{batch.settings['sheet_1x']}_8bpp.png"))
     for block, cells in finished.items():
-        for (left, top, width, height), cell in zip(batch.boxes(block), cells):
+        for number, ((left, top, width, height), cell) in enumerate(zip(batch.boxes(block), cells), 1):
             area = slice(top * 4, (top + height) * 4), slice(left * 4, (left + width) * 4)
             sheet[area] = cell
             mask[area] = company_mask(cell, batch.takes_company_colour(block))
+            if batch.blocks[block].get("blue_details"):
+                near = company_area(small_indices[top:top + height, left:left + width])
+                parts, _ = ndimage.label(mask[area] == COMPANY_INDEX, np.ones((3, 3)))
+                mask[area][(parts > 0) & ~np.isin(parts, parts[near])] = 0
+            for place in batch.blocks[block].get("keep_blue", {}).get(str(number), []):
+                if not unpaint(mask[area], place):
+                    sys.exit(f"{block}, view {number}: no blue at {place}")
+            if batch.takes_company_colour(block):
+                keep_off_company_colour(cell, mask[area])
     Image.fromarray(sheet).save(sheet_path)
     mask_picture = Image.fromarray(mask)
     mask_picture.putpalette(graphics_tools.openttd_palette_image().getpalette())
