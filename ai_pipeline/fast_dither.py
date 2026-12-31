@@ -395,6 +395,9 @@ def fast_make_8bpp(src32bpp: Image.Image, palmask: Optional[Image.Image]) -> Ima
 
             res[y] = out_row
 
+    # Unlike custom_dither.py: errors that spread into the background must not turn its pixels into solid blue ones
+    res[(r0 == 0) & (g0 == 0) & (b0 == 255)] = 0
+
     # Overlay animated palette indices from palmask identically to custom_dither.py
     anim_mask = _IS_ANIM[pal_idx]
     if anim_mask.any():
