@@ -1,0 +1,18 @@
+{
+  "subject": "Ploddyphut 100 — aircraft",
+  "category": "Vehicles - Aircraft",
+  "origin": "confirmed and corrected later",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "company",
+        "fidelity",
+        "size",
+        "edges"
+      ],
+      "note": "Too narrow, white patches and blue dots on the belly"
+    }
+  ],
+  "sprites": 8
+}

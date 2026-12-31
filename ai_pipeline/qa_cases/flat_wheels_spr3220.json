@@ -1,0 +1,18 @@
+{
+  "subject": "iron ore loaded — 2nd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose",
+  "defects": [
+    {
+      "views": [
+        7
+      ],
+      "kinds": [
+        "wheels",
+        "size"
+      ],
+      "note": "Wheels cut off at the bottom in view 7"
+    }
+  ],
+  "sprites": 8
+}

@@ -1,0 +1,22 @@
+{
+  "subject": "cargo — ships",
+  "category": "Vehicles - Ships",
+  "origin": "approved by the user, defect found later by the QA agent",
+  "defects": [
+    {
+      "views": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "kinds": [
+        "company"
+      ],
+      "note": "The side windows of the bridge turn red"
+    }
+  ],
+  "sprites": 8
+}

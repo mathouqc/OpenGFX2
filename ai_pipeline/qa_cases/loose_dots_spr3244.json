@@ -1,0 +1,17 @@
+{
+  "subject": "water — 2nd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose, hard to see",
+  "defects": [
+    {
+      "views": [
+        2
+      ],
+      "kinds": [
+        "edges"
+      ],
+      "note": "Seven loose white dots around view 2"
+    }
+  ],
+  "sprites": 8
+}

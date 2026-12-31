@@ -1,0 +1,15 @@
+{
+  "subject": "Coleman Count — aircraft",
+  "category": "Vehicles - Aircraft",
+  "origin": "made on purpose",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "edges"
+      ],
+      "note": "Black outline around every view"
+    }
+  ],
+  "sprites": 8
+}

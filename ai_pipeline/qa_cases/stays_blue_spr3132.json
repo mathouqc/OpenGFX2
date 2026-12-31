@@ -1,0 +1,17 @@
+{
+  "subject": "goods — second generation",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose, hard to see",
+  "defects": [
+    {
+      "views": [
+        3
+      ],
+      "kinds": [
+        "company"
+      ],
+      "note": "The light parts of the paint stay blue in view 3"
+    }
+  ],
+  "sprites": 8
+}

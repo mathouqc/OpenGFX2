@@ -1,0 +1,16 @@
+{
+  "subject": "passenger — ships",
+  "category": "Vehicles - Ships",
+  "origin": "confirmed and corrected before the review",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "company",
+        "fidelity"
+      ],
+      "note": "The dark lower half of the hull recolours too; it is black in the 1x"
+    }
+  ],
+  "sprites": 8
+}

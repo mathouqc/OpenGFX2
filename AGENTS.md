@@ -104,6 +104,12 @@ For every `base_graphics`, `replace`, `replacenew`, or `spriteset` block using a
 
 **`ai_pipeline/check_sprites.py` must pass before any review.** Use `--accept <block>:<kind>` only after looking at the picture, and tell the user. Vehicles must reach IoU 0.78 and the width of the 1x; everything else is judged by what lies more than one 1x pixel away from the outline, because thin things overlap badly even when they are right. Bridges, signals and selectors still give false alarms. No measure tells whether wheels or style are right: look. Run `ai_pipeline/test_tools.py` after changing a tool.
 
+**The QA agent sees what the script cannot** (wheels, axles, eyes and windows that recolour, missing parts): run it on every batch, at most 12 blocks per agent. Look at what it reports before you correct anything.
+
+**Measure the QA agent after changing its instructions or its pictures**: `ai_pipeline/qa.py exam DIR --seed N`, let a fresh agent follow `DIR/exam.txt`, then `qa.py score DIR --seed N`. Never show an agent under test the known cases. Look at "false alarms" too: several were real defects of approved sprites.
+
+**Rejected sprites are kept** in `ai_pipeline/qa_cases` (pixels, tags, note), one case per rejection, written by the review server and never deleted. Commit new cases with the correction.
+
 **An approval belongs to the pixels that were approved** (`image` in the reviews file): when they change, the block goes back to "To review" by itself.
 
 For everything else follow this full cycle (details in [docs/ai-pipeline.md](docs/ai-pipeline.md)):

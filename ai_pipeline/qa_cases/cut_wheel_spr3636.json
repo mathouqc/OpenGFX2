@@ -1,0 +1,18 @@
+{
+  "subject": "fruit unloaded — 3rd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose, hard to see",
+  "defects": [
+    {
+      "views": [
+        6
+      ],
+      "kinds": [
+        "wheels",
+        "size"
+      ],
+      "note": "The front wheel is cut off flat at the bottom in view 6"
+    }
+  ],
+  "sprites": 8
+}

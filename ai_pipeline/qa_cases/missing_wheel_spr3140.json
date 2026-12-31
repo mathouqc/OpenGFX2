@@ -1,0 +1,17 @@
+{
+  "subject": "food — 2nd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose",
+  "defects": [
+    {
+      "views": [
+        3
+      ],
+      "kinds": [
+        "wheels"
+      ],
+      "note": "Front wheel missing in view 3"
+    }
+  ],
+  "sprites": 8
+}

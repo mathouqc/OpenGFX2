@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "ai_pipeline")]
 import batch as batch_tool  # noqa: E402
 import check_sprites  # noqa: E402
+from ai_pipeline import qa  # noqa: E402
 
 LORRY = "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3492"
 
@@ -205,6 +206,43 @@ class CatalogTest(unittest.TestCase):
         with mock.patch.object(self.catalog, "_open_image_cached", repainted), mock.patch.dict(self.catalog.fingerprints, clear=True):
             self.assertNotEqual(self.catalog.image_of(LORRY), before["spr3492"])
             self.assertEqual(self.catalog.image_of(LORRY.replace("spr3492", "spr3508")), before["spr3508"])
+
+
+class QaTest(unittest.TestCase):
+    def test_every_block_needs_a_readable_answer(self):
+        good = {"case_01": [], "case_02": [{"view": None, "kind": "wheels", "what": "cut off"}]}
+        self.assertEqual(qa.wrong_answers(["case_01", "case_02"], good), [])
+        self.assertEqual(len(qa.wrong_answers(["case_01", "case_03"], good)), 1)
+        self.assertEqual(len(qa.wrong_answers(["case_01"], {"case_01": [{"view": 1, "kind": "ugly", "what": "ugly"}]})), 1)
+
+    def test_a_defect_is_found_in_its_view_only(self):
+        defect = {"views": [2], "kinds": ["wheels"], "note": ""}
+        self.assertTrue(qa.is_found(defect, [(2, "wheels", "")]))
+        self.assertTrue(qa.is_found(defect, [(None, "wheels", "")]))
+        self.assertFalse(qa.is_found(defect, [(1, "wheels", ""), (2, "edges", "")]))
+
+    def test_the_parts_of_an_exam_cover_it_once(self):
+        cases = {f"case{number}": {} for number in range(10)}
+        shares = [list(qa.exam_names(cases, 3, f"{part}/3").values()) for part in (1, 2, 3)]
+        self.assertEqual(sorted(sum(shares, [])), sorted(cases))
+
+    def test_a_rejected_block_is_kept_as_a_case(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            catalog = check_sprites.SpriteCatalog(folder / "reviews.json")
+            review = {"status": "rejected", "tags": ["recolour"], "note": "Red windows", "sprite_idx": 2, "image": catalog.image_of(LORRY)}
+            qa.remember_review(catalog, LORRY, review, folder / "cases")
+            (name, facts), = qa.load_cases(folder / "cases").items()
+            self.assertEqual(facts["defects"], [{"views": [3], "kinds": ["company"], "note": "Red windows"}])
+            stored, live = qa.case_sprites(name, facts, catalog.palette_rgb, folder / "cases")[2], check_sprites.Sprite(catalog, LORRY, 2)
+            self.assertTrue(np.array_equal(stored.solid, live.solid))
+            self.assertTrue(np.array_equal(stored.colours[stored.solid], live.colours[live.solid]))
+            self.assertAlmostEqual(stored.overlap, live.overlap, 2)
+            qa.remember_review(catalog, LORRY, {**review, "status": "approved"}, folder / "cases")
+            kept = qa.load_cases(folder / "cases")[name]
+            self.assertFalse(kept["counted"])
+            self.assertEqual(kept["defects"], facts["defects"])
+            self.assertTrue((folder / "cases" / f"{name}.npz").is_file())
 
 
 if __name__ == "__main__":

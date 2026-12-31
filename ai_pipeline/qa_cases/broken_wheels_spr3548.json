@@ -1,0 +1,14 @@
+{
+  "subject": "steel/paper unloaded — 3rd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user, 2026-12-29 (pixels saved minutes later)",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [],
+      "note": "The user rejected it for broken wheels; these pixels were saved after a first repair, so any defect counts"
+    }
+  ],
+  "sprites": 8,
+  "counted": false
+}

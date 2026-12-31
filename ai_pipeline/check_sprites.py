@@ -222,11 +222,10 @@ def enlarged_outline(sprite: Sprite) -> np.ndarray:
     return np.array(Image.fromarray(sprite.old_solid).resize((width, height), Image.Resampling.NEAREST))
 
 
-def draw_block(catalog: SpriteCatalog, uid: str, sprites: list, folder: Path) -> None:
+def draw_block(name: str, subject: str, sprites: list, palette_rgb: np.ndarray, red_ramp: list, folder: Path) -> None:
     """1x above 4x, in the default blue and in red, twice as large as in the game. Large blocks take several pictures."""
     red = np.arange(256)
-    red[198:206] = catalog.palette_meta["cc_ramps"]["Red"]
-    name = catalog.items[uid]["block_id"]
+    red[198:206] = red_ramp
     outlines = [tight_bbox(sprite.solid | enlarged_outline(sprite)) for sprite in sprites]
     width = max(right - left for left, _, right, _ in outlines) * 2 + 8
     height = max(bottom - top for _, top, _, bottom in outlines) * 2 + 8
@@ -239,13 +238,13 @@ def draw_block(catalog: SpriteCatalog, uid: str, sprites: list, folder: Path) ->
         shown = list(zip(sprites, outlines))[first:first + columns * lines]
         board = Image.new("RGB", (columns * width, -(-len(shown) // columns) * (height * 4 + 14) + 20), GROUND)
         pencil = ImageDraw.Draw(board)
-        pencil.text((6, 4), f"{name}  {catalog.items[uid].get('description', '').replace(chr(0x2014), '-')}", fill="white")
+        pencil.text((6, 4), f"{name}  {subject.replace(chr(0x2014), '-')}", fill="white")
         for number, (sprite, outline) in enumerate(shown):
             left, top = number % columns * width + 4, 20 + number // columns * (height * 4 + 14)
             pencil.text((left, top), str(first + number + 1), fill="white")
             size = (sprite.solid.shape[1] * 2, sprite.solid.shape[0] * 2)
             for place, mapping in enumerate((np.arange(256), red)):
-                palette = catalog.palette_rgb[mapping]
+                palette = palette_rgb[mapping]
                 colours = sprite.colours if sprite.indices is None else sprite.recoloured(palette)
                 old, new = palette[sprite.old].copy(), colours.copy()
                 old[~sprite.old_solid] = new[~sprite.solid] = GROUND
@@ -280,7 +279,8 @@ def main() -> None:
         except Exception as error:
             return [], {"broken": [str(error)]}
         if options.pictures:
-            draw_block(catalog, uid, sprites, options.pictures)
+            item = catalog.items[uid]
+            draw_block(item["block_id"], item.get("description", ""), sprites, catalog.palette_rgb, catalog.palette_meta["cc_ramps"]["Red"], options.pictures)
         return sprites, problems
 
     with ThreadPoolExecutor(8) as pool:

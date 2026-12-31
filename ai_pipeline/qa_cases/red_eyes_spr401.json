@@ -1,0 +1,21 @@
+{
+  "subject": "cargo — ships",
+  "category": "Vehicles - Ships",
+  "origin": "confirmed and corrected before the review",
+  "defects": [
+    {
+      "views": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "kinds": [
+        "company"
+      ],
+      "note": "The eyes take the company colour"
+    }
+  ],
+  "sprites": 8
+}

@@ -1,0 +1,20 @@
+{
+  "subject": "coal loaded — 2nd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose",
+  "defects": [
+    {
+      "views": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "kinds": [
+        "edges"
+      ],
+      "note": "Green dots left around the diagonal views"
+    }
+  ],
+  "sprites": 8
+}

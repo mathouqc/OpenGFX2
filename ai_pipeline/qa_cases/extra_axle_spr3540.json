@@ -1,0 +1,16 @@
+{
+  "subject": "wood unloaded — 3rd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "confirmed and corrected before the review",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "wheels",
+        "fidelity"
+      ],
+      "note": "Two rear axles, the 1x has one"
+    }
+  ],
+  "sprites": 8
+}

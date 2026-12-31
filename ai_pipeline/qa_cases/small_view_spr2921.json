@@ -1,0 +1,18 @@
+{
+  "subject": "Kirby Paul (Steam) — temperate rail engines",
+  "category": "Vehicles - Rail",
+  "origin": "made on purpose",
+  "defects": [
+    {
+      "views": [
+        4
+      ],
+      "kinds": [
+        "size",
+        "consistency"
+      ],
+      "note": "View 4 is smaller than the others"
+    }
+  ],
+  "sprites": 8
+}

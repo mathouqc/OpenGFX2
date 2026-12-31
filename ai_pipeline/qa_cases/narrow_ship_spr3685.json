@@ -1,0 +1,16 @@
+{
+  "subject": "passenger — ships",
+  "category": "Vehicles - Ships",
+  "origin": "confirmed and corrected later",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "size",
+        "company"
+      ],
+      "note": "Hull too narrow in views 1 and 5, light edge does not recolour"
+    }
+  ],
+  "sprites": 8
+}

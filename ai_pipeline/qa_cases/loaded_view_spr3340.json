@@ -1,0 +1,18 @@
+{
+  "subject": "grain unloaded — 1st generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose",
+  "defects": [
+    {
+      "views": [
+        6
+      ],
+      "kinds": [
+        "consistency",
+        "fidelity"
+      ],
+      "note": "Loaded in view 6, empty in the others and in the 1x"
+    }
+  ],
+  "sprites": 8
+}

@@ -1,0 +1,18 @@
+{
+  "subject": "grain unloaded — 3rd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "approved by the user, defect found later by the QA agent",
+  "defects": [
+    {
+      "views": [
+        3
+      ],
+      "kinds": [
+        "edges",
+        "company"
+      ],
+      "note": "Two blue dots under the front bumper stay blue"
+    }
+  ],
+  "sprites": 8
+}

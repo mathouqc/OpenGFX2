@@ -1,0 +1,15 @@
+{
+  "subject": "cargo — ships",
+  "category": "Vehicles - Ships",
+  "origin": "confirmed and corrected later",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "company"
+      ],
+      "note": "The light edge of the hull does not take the company colour"
+    }
+  ],
+  "sprites": 8
+}

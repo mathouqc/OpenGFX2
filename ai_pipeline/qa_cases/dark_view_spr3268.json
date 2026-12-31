@@ -1,0 +1,18 @@
+{
+  "subject": "fruit loaded — 2nd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose, hard to see; the third axle is in the approved sprite, the 1x has two (found later by the QA agent)",
+  "defects": [
+    {
+      "views": [
+        4
+      ],
+      "kinds": [
+        "consistency",
+        "fidelity"
+      ],
+      "note": "View 4 is darker than the others"
+    }
+  ],
+  "sprites": 8
+}

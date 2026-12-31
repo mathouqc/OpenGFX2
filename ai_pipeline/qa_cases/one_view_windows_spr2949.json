@@ -1,0 +1,17 @@
+{
+  "subject": "Manley-Morel VT (Diesel) — temperate rail engines",
+  "category": "Vehicles - Rail",
+  "origin": "made on purpose, hard to see",
+  "defects": [
+    {
+      "views": [
+        8
+      ],
+      "kinds": [
+        "company"
+      ],
+      "note": "Windows take the company colour in view 8 only"
+    }
+  ],
+  "sprites": 8
+}

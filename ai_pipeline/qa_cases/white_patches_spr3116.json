@@ -1,0 +1,18 @@
+{
+  "subject": "oil — second generation",
+  "category": "Vehicles - Road",
+  "origin": "confirmed and corrected later",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "company",
+        "fidelity",
+        "edges",
+        "size"
+      ],
+      "note": "White patches, edges that stay blue"
+    }
+  ],
+  "sprites": 8
+}

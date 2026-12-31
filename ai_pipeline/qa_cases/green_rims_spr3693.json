@@ -1,0 +1,21 @@
+{
+  "subject": "hovercraft — ships",
+  "category": "Vehicles - Ships",
+  "origin": "approved by the user, defect found later by the QA agent",
+  "defects": [
+    {
+      "views": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "kinds": [
+        "edges",
+        "holes"
+      ],
+      "note": "Dark green rims around the far propellers and life rafts"
+    }
+  ],
+  "sprites": 8
+}

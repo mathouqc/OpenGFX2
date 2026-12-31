@@ -1,0 +1,15 @@
+{
+  "subject": "bus — 3rd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "made on purpose",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "company"
+      ],
+      "note": "The windows take the company colour"
+    }
+  ],
+  "sprites": 8
+}

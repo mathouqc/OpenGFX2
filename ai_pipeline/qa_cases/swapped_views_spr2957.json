@@ -1,0 +1,18 @@
+{
+  "subject": "Dash (Diesel) — temperate rail engines",
+  "category": "Vehicles - Rail",
+  "origin": "made on purpose",
+  "defects": [
+    {
+      "views": [
+        2,
+        6
+      ],
+      "kinds": [
+        "direction"
+      ],
+      "note": "Views 2 and 6 swapped"
+    }
+  ],
+  "sprites": 8
+}

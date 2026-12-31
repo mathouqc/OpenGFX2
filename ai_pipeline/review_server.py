@@ -1358,6 +1358,15 @@ def checked_review(body: Any, catalog: SpriteCatalog) -> Tuple[str, dict]:
     return body["uid"], {"status": status, "tags": tags, "note": note, "sprite_idx": sprite_index, "image": image}
 
 
+def remember_for_exams(catalog: SpriteCatalog, uid: str, review: dict) -> None:
+    """Keep the pixels of a rejected block for the exams of the QA agent. A review counts even if this fails."""
+    try:
+        from ai_pipeline import qa
+        qa.remember_review(catalog, uid, review)
+    except Exception as error:
+        print(f"[review] {uid} not kept as a case for qa.py: {error}", flush=True)
+
+
 def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
     class ReviewHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args) -> None:
@@ -1516,6 +1525,7 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                     catalog.set_review(uid, None)
                 else:
                     catalog.set_review(uid, {**review, "updated_at": datetime.now(timezone.utc).isoformat()})
+                remember_for_exams(catalog, uid, review)
                 self._send_json({"ok": True, "review": catalog.review_of(uid)[0], "needs_rereview": catalog.review_of(uid)[1]})
             except Exception as exc:
                 self._send_json({"error": str(exc)}, status=400)

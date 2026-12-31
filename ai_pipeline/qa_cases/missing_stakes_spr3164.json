@@ -1,0 +1,24 @@
+{
+  "subject": "steel/paper unloaded — 2nd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "approved by the user, defect found later by the QA agent",
+  "defects": [
+    {
+      "views": [],
+      "kinds": [
+        "fidelity"
+      ],
+      "note": "The grey stakes of the 1x are missing"
+    },
+    {
+      "views": [
+        5
+      ],
+      "kinds": [
+        "size"
+      ],
+      "note": "View 5 is too narrow"
+    }
+  ],
+  "sprites": 8
+}
