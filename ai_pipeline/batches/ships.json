@@ -3,15 +3,24 @@
   "sheet_1x": "graphics/vehicles/64/water",
   "sheet_4x": "graphics/vehicles/256/water",
   "centred": true,
+  "prompt": "ships.txt",
+  "style": "",
+  "like": "",
   "blocks": {
     "spr3669": {
-      "subject": "Oil tanker"
+      "subject": "Oil tanker: long low royal blue hull with rounded bow and a dark underside, flat olive-brown deck with thin pipes, three round grey tank hatches amidships plus single ones fore and aft, two small royal blue boxes on the deck, a slim grey mast near the bow, and a white deckhouse with rows of small dark windows, orange-red lifeboats and a small dark funnel at the stern.",
+      "style": "spr3669",
+      "blue_details": true,
+      "drawing": 1
     },
     "spr3677": {
       "subject": "Cargo ship"
     },
     "spr3685": {
-      "subject": "Passenger ship"
+      "subject": "Passenger ferry: short hull painted in TWO bands: only the upper half is royal blue, a narrow band, and the lower half down to the waterline is matte BLACK-GREY (about #202020), neutral, never navy blue, in every view exactly as in images 1 and 2; and a twin-ended open stern, dark grey deck, long white superstructure with rows of small dark windows, orange-red lifeboats along both sides, one short royal blue funnel with a dark top, small white masts.",
+      "style": "spr3685",
+      "blue_details": true,
+      "drawing": 3
     },
     "spr3693": {
       "subject": "Hovercraft"

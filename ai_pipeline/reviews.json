@@ -2271,9 +2271,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 7,
-    "image": "59edeb7d04b8f5b4",
-    "updated_at": "2026-12-30T05:28:55.573071+00:00"
+    "sprite_idx": 2,
+    "image": "69f6065454781a5a",
+    "updated_at": "2026-12-30T05:48:10.403744+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3677": {
     "status": "approved",
@@ -2287,9 +2287,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 4,
-    "image": "78a9eaa6a6ea6031",
-    "updated_at": "2026-12-30T05:29:04.938025+00:00"
+    "sprite_idx": 1,
+    "image": "6a4c47d2e57a572b",
+    "updated_at": "2026-12-30T05:48:17.291907+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3668-ships.pnml:spr3693": {
     "status": "approved",
@@ -2303,9 +2303,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 7,
-    "image": "4a10aeb48c7dc886",
-    "updated_at": "2026-12-30T05:29:25.906721+00:00"
+    "sprite_idx": 4,
+    "image": "fedc14a79288f505",
+    "updated_at": "2026-12-30T05:48:20.862942+00:00"
   },
   "ogfx2t_toyland:baseset/nml/toyland/toyland-0401-ships.pnml:spr409": {
     "status": "approved",

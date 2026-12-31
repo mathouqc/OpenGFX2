@@ -1,0 +1,26 @@
+Create ONE new image: a turnaround sprite sheet of a single ship, for the open source game OpenGFX2. Use your built-in image generation tool, then save the PNG at the exact path given at the end.
+
+INPUT IMAGES
+Image 1 = pose guide: a 4 column x 2 row grid with a very low resolution picture of the ship in each cell. It decides the PROPORTIONS: copy its layout, cell order, direction, and the length AND WIDTH of the hull in every cell exactly. Do not copy its coarse pixels.
+Image 2 = the present finished version of this very ship. Copy its design, colours, details and rendering style. Its fault is that the hull is too NARROW in some views, above all 1 and 5. Make the ship as broad as in image 1: same length, broader hull, broader deck and broader deckhouse.
+{like}
+
+SUBJECT
+{subject}
+
+VIEWS (the same ship in all 8, left to right, top to bottom)
+Row 1: (1) sailing straight away from the viewer: bow at the top, stern at the bottom. (2) sailing to the UPPER RIGHT. (3) exact side view, bow at the RIGHT end. (4) sailing to the LOWER RIGHT.
+Row 2: (5) sailing straight toward the viewer: bow at the bottom, stern at the top. (6) sailing to the LOWER LEFT. (7) exact side view, bow at the LEFT end. (8) sailing to the UPPER LEFT.
+Diagonal views use the 2:1 dimetric game projection of the guide. The deckhouse stays at the stern in every view.
+
+RULES
+- 1774x887 landscape image, 8 equal cells, plain white dividers about 8 px wide between cells (one horizontal, three vertical).
+- Background of every cell: perfectly flat pure green #00FF00. No water, no waves, no shadow, no glow, no text.
+- No green pixels anywhere inside the ship.
+- The painted hull is saturated royal blue (about #2A5BB8) with a slightly lighter blue edge along the top. Nothing else is blue unless the subject says so.
+- Views 1 and 5 are left/right symmetric.
+- The same ship with the same details in all 8 views.
+- Crisp clean miniature / scale-model look, self-coloured shaded edges, light from the upper right. No black ink outline, no painterly blur, no photographic noise.
+
+OUTPUT: save the PNG as {output}
+Do not modify, create or delete any other file. Do not run git.

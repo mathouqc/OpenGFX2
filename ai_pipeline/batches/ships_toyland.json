@@ -3,9 +3,53 @@
   "sheet_1x": "graphics/vehicles/64/water_toyland",
   "sheet_4x": "graphics/vehicles/256/water_toyland",
   "centred": true,
+  "prompt": "ships.txt",
+  "style": "",
+  "like": "",
   "blocks": {
     "spr401": {
-      "subject": "Cargo ship"
+      "subject": "Toy cargo ship with a face: long royal blue hull with a dark underside, open hold of olive-brown planks; at the stern a small white cabin with small red round windows and a tiny dark blue funnel, and in front of it a thick white cylindrical tower with a friendly smiling face (two sky-blue eyes, a simple smile) that looks toward the BOW, wearing a dark grey captain's cap with a gold band. The face shows only in views where the bow points toward the viewer or sideways.",
+      "style": "spr401",
+      "blue_details": true,
+      "drawing": 2,
+      "keep_blue": {
+        "3": [
+          [
+            151,
+            180
+          ]
+        ],
+        "4": [
+          [
+            148,
+            149
+          ],
+          [
+            157,
+            141,
+            6,
+            10
+          ]
+        ],
+        "6": [
+          [
+            265,
+            142
+          ],
+          [
+            251,
+            133,
+            4,
+            12
+          ]
+        ],
+        "7": [
+          [
+            234,
+            176
+          ]
+        ]
+      }
     },
     "spr409": {
       "subject": "Passenger ship"
