@@ -8,12 +8,16 @@ next to it. Working files go to ai_pipeline/tmp/<batch>/. Every command takes bl
     python ai_pipeline/batch.py generate road_lorries_gen3 spr3532   have Codex draw them (--tries 3: three drawings to choose from)
     python ai_pipeline/batch.py ingest   road_lorries_gen3 spr3532   put them in the 4x sheet, the other blocks stay as they are
     python ai_pipeline/batch.py wire     road_lorries_gen3 spr3532   add the 4x lines to the .pnml
-    python ai_pipeline/batch.py paint    ships spr3677               only correct the company colour of finished sprites
+    python ai_pipeline/batch.py paint    ships spr3677               only correct the colours of finished sprites
 
 "company": false in the batch or in a block keeps blue things blue: water, glass, wrapping paper, whatever never takes the
 company colour. "blue_details": true does so for parts that are far from the company colour of the 1x, such as eyes and windows, and
 "keep_blue": {"3": [[151, 180]]} for the part at x 151, y 180 of view 3
-([x, y, width, height] for a rectangle, where the part touches the paint). "style" is an approved block of the same sheet, or the path of a picture.
+([x, y, width, height] for a rectangle, where the part touches the paint). "green_rims": 3 takes
+leftovers of the green background off, up to 3 pixels from the edges. In `paint` only: "dark_windows": {} makes blue windows dark
+where the 1x has windows between white walls, and in the rectangles named like those of "keep_blue"; "gaps": {"4": [[[x, y], ...]]}
+makes polygons transparent.
+"style" is an approved block of the same sheet, or the path of a picture.
 
 Then build.py, check_sprites.py, and only then the review.
 """
@@ -27,7 +31,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -350,18 +354,73 @@ def company_area(small_indices: np.ndarray) -> np.ndarray:
     return grown(np.kron((small_indices >= 198) & (small_indices <= 205), np.ones((4, 4), bool)), 4)
 
 
+def window_area(small_indices: np.ndarray) -> np.ndarray:
+    """The windows of the 1x sprite, dark pixels between light ones, at the size of the 4x and with some room around them."""
+    colours = np.array(graphics_tools.openttd_palette_image().getpalette(), int).reshape(-1, 3)[small_indices]
+    company = (small_indices >= 198) & (small_indices <= 205)
+    light, dark = (colours.min(2) >= 180) & (small_indices != 255), (colours.max(2) <= 110) & (small_indices != 0) & ~company
+    windows = np.zeros_like(dark)
+    windows[:, 1:-1] = dark[:, 1:-1] & light[:, :-2] & light[:, 2:]
+    large = np.ones((4, 4), bool)
+    return grown(np.kron(windows, large), 2) & ~np.kron(company, large)
+
+
+def darken_windows(cell: np.ndarray, mask: np.ndarray, area: np.ndarray) -> None:
+    """Blue glass becomes nearly neutral dark glass, which never takes the company colour."""
+    glass = area & (blue_paint(cell) | ((mask >= 198) & (mask <= 205)))
+    grey = cell[glass].mean(1)
+    cell[glass] = np.clip(grey[:, None] * (0.55, 0.6, 0.75), 0, 254).astype(np.uint8)
+    mask[glass] = 0
+
+
+def open_gap(cell: np.ndarray, mask: np.ndarray, corners: list) -> None:
+    """Make a polygon transparent, given by its corners [x, y]."""
+    picture = Image.new("1", cell.shape[1::-1])
+    ImageDraw.Draw(picture).polygon([tuple(corner) for corner in corners], fill=1)
+    gap = np.array(picture)
+    cell[gap], mask[gap] = BLUE, 0
+
+
+def without_green(cell: np.ndarray, mask: np.ndarray, distance: int) -> None:
+    """Give greenish pixels, at most this far from the background, the tint and the company colour of the nearest clean ones; their brightness stays."""
+    red, green, blue = (cell[..., channel].astype(int) for channel in range(3))
+    solid = (cell != BLUE).any(2)
+    leftover = ((green > red + 12) & (green >= blue - 25)) | ((green > blue + 15) & (green > red + 5))
+    turquoise = (green > red + 25) & (blue > red + 15) & (green >= blue - 15)  # nothing of the 1x has it, wherever it is
+    greenish = solid & (turquoise | (leftover & grown(~solid, distance)))
+    if not greenish.any() or not (solid & ~greenish).any():
+        return
+    rows, columns = ndimage.distance_transform_edt(~solid | greenish, return_distances=False, return_indices=True)[:, greenish]
+    clean = cell[rows, columns].astype(float)
+    brightness = cell[greenish].max(1) / np.maximum(clean.max(1), 1)
+    cell[greenish] = np.clip(clean * np.minimum(brightness, 1.3)[:, None], 0, 254).astype(np.uint8)
+    mask[greenish] = mask[rows, columns]
+
+
 def paint(batch: Batch, blocks: list) -> None:
-    """Give the company colour to the light and dark blue edges of the paint in finished sprites; eyes and windows keep theirs."""
+    """Correct finished sprites: the light and dark blue edges of the paint take the company colour; eyes and windows keep theirs."""
     sheet_path, mask_path = Path(f"{batch.large_stem}_32bpp.png"), Path(f"{batch.large_stem}_palmask.png")
     sheet, mask_picture = np.array(Image.open(sheet_path).convert("RGB")), Image.open(mask_path)
     mask, small_indices = np.array(mask_picture), np.array(Image.open(ROOT / f"{batch.settings['sheet_1x']}_8bpp.png"))
     for block in blocks:
-        for left, top, width, height in batch.boxes(block):
+        for number, (left, top, width, height) in enumerate(batch.boxes(block), 1):
             area = slice(top * 4, (top + height) * 4), slice(left * 4, (left + width) * 4)
+            for corners in batch.blocks[block].get("gaps", {}).get(str(number), []):
+                open_gap(sheet[area], mask[area], corners)
+            if batch.blocks[block].get("green_rims"):
+                without_green(sheet[area], mask[area], batch.blocks[block]["green_rims"])
             blue, painted = blue_paint(sheet[area]), (mask[area] >= 198) & (mask[area] <= 205)
             near = company_area(small_indices[top:top + height, left:left + width])
             touching = ndimage.binary_propagation(painted, np.ones((3, 3)), mask=painted | blue)
             mask[area][(touching | (blue & near)) & ~painted] = COMPANY_INDEX
+            if "dark_windows" in batch.blocks[block]:
+                windows = window_area(small_indices[top:top + height, left:left + width])
+                for x, y, window_width, window_height in batch.blocks[block]["dark_windows"].get(str(number), []):
+                    windows[y:y + window_height, x:x + window_width] = True
+                darken_windows(sheet[area], mask[area], windows)
+                keep_off_company_colour(sheet[area], mask[area])
+    if any(word in batch.blocks[block] for block in blocks for word in ("gaps", "green_rims", "dark_windows")):
+        Image.fromarray(sheet).save(sheet_path)
     finished = Image.fromarray(mask)
     finished.putpalette(mask_picture.getpalette())
     finished.save(mask_path)
@@ -398,6 +457,8 @@ def ingest(batch: Batch, blocks: list) -> None:
             area = slice(top * 4, (top + height) * 4), slice(left * 4, (left + width) * 4)
             sheet[area] = cell
             mask[area] = company_mask(cell, batch.takes_company_colour(block))
+            if batch.blocks[block].get("green_rims"):
+                without_green(sheet[area], mask[area], batch.blocks[block]["green_rims"])
             if batch.blocks[block].get("blue_details"):
                 near = company_area(small_indices[top:top + height, left:left + width])
                 parts, _ = ndimage.label(mask[area] == COMPANY_INDEX, np.ones((3, 3)))
@@ -406,7 +467,7 @@ def ingest(batch: Batch, blocks: list) -> None:
                 if not unpaint(mask[area], place):
                     sys.exit(f"{block}, view {number}: no blue at {place}")
             if batch.takes_company_colour(block):
-                keep_off_company_colour(cell, mask[area])
+                keep_off_company_colour(sheet[area], mask[area])
     Image.fromarray(sheet).save(sheet_path)
     mask_picture = Image.fromarray(mask)
     mask_picture.putpalette(graphics_tools.openttd_palette_image().getpalette())

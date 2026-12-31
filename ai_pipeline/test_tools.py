@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "ai_pipeline")]
@@ -83,6 +84,24 @@ class KeepBlueTest(unittest.TestCase):
         batch_tool.keep_off_company_colour(cell, mask)
         self.assertTrue((mask > 0).all())
         self.assertFalse((((mask >= 198) & (mask <= 205)) | ((mask >= 80) & (mask <= 87)) | (mask >= 227)).any())
+
+
+class CorrectionTest(unittest.TestCase):
+    def test_green_leftovers_take_the_tint_next_to_them(self):
+        cell, mask = np.full((6, 6, 3), (0, 0, 255), np.uint8), np.zeros((6, 6), np.uint8)
+        cell[1:5, 1:4], mask[1:5, 1:4] = (40, 90, 180), batch_tool.COMPANY_INDEX
+        cell[1:5, 4] = (20, 120, 110)
+        batch_tool.without_green(cell, mask, 3)
+        self.assertTrue((cell[1:5, 4, 2] > cell[1:5, 4, 1]).all())
+        self.assertTrue((mask[1:5, 4] == batch_tool.COMPANY_INDEX).all())
+        self.assertTrue((cell[0] == (0, 0, 255)).all())
+
+    def test_the_background_stays_transparent(self):
+        random = np.random.default_rng(1)
+        cell = random.integers(0, 255, (60, 60, 3)).astype(np.uint8)
+        background = random.random((60, 60)) < 0.4
+        cell[background] = (0, 0, 255)
+        self.assertTrue((np.array(batch_tool.fast_dither.fast_make_8bpp(Image.fromarray(cell), None))[background] == 0).all())
 
 
 class GuideTest(unittest.TestCase):
