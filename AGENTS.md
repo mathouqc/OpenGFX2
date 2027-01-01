@@ -24,6 +24,7 @@ Complete **100% of 32bpp 4x zoom sprites** (`ZOOM_LEVEL_IN_4X`, `BIT_DEPTH_32BPP
 - **Isolate fork-specific tooling and docs**:
   - Place all fork-specific scripts in `ai_pipeline/` and fork-specific documentation in `docs/` (`AGENTS.md`, `docs/hd-inventory.*`, `docs/ai-pipeline.md`, `docs/roadmap-ai-highdef.md`).
   - **Do not modify** `makefile`, `graphics/generate_graphics.py`, `graphics/custom_dither.py`, `templates/nml_preprocessor.py`, or other upstream scripts unless strictly necessary and documented (prefer wrappers in `ai_pipeline/`).
+  - Allowed exception: the 4x `flatten_list` and `mask_list` of buildings in `graphics/generate_graphics.py` (and the zoom in `templates/zoom-sensitive.pnml`). A new 4x building that is glued on its ground or cut in tiles must be named there, as upstream does for its own. Only add names, in a commit of their own, and keep both sides when a merge conflicts.
 - **Do not modify existing 1x graphics** (`graphics/*/64/`, `graphics/*/1/`, etc.). HD additions belong exclusively in `256/` (or `4/` for GUI/icons) directories and in `#32 #ez` / `#ez` lines inside `.pnml` files.
 - **Git LFS**: `.gitattributes` tracks `*.png`, `*.pdn`, `*.gif`, `*.ase`, `*.blend` via Git LFS. Any newly committed source `.png` is automatically stored in LFS.
 - **Generated files that must never be committed** (already covered by `.gitignore` and `baseset/.gitignore`):

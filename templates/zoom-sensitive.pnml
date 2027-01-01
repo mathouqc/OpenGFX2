@@ -48,35 +48,35 @@ template template_house_1x1_nocrop(x, y, z, h) {
 //TODO: Fix tile masking and check behaviour at higher zoom levels
 //Template for 2x2 house, 4 sprite layout
 template template_house_2x2_4sprite(x, y, z, h) {
-	template_house_1x1(x, y, 1, h) //Top
-	template_house_1x1(x + 65, y, 1, h) //Right
-	template_house_1x1(x + 130, y, 1, h,) //Left
-	template_house_1x1(x + 195, y, 1, h) //Bottom
+	template_house_1x1(x, y, z, h) //Top
+	template_house_1x1(x + 65, y, z, h) //Right
+	template_house_1x1(x + 130, y, z, h,) //Left
+	template_house_1x1(x + 195, y, z, h) //Bottom
 }
 //Template for 2x2 house, 7 sprite layout
 template template_house_2x2_7sprite(x, y, z, h) {
-	template_house_1x1(x, y, 1, h) //Top ground tile
-	template_house_1x1_addoffs(x + 65, y, 1, h, 0, -16) //Top upper extension
-	template_house_1x1(x + 130, y, 1, h) //Right ground tile
-	template_house_1x1_addoffs(x + 195, y, 1, h, 0, -16) //Right upper extension
-	template_house_1x1(x + 260, y, 1, h,) //Left ground tile
-	template_house_1x1_addoffs(x + 325, y, 1, h, 0, -16) //Left upper extension
-	template_house_1x1(x + 390, y, 1, h) //Bottom ground tile
+	template_house_1x1(x, y, z, h) //Top ground tile
+	template_house_1x1_addoffs(x + 65, y, z, h, 0, -16) //Top upper extension
+	template_house_1x1(x + 130, y, z, h) //Right ground tile
+	template_house_1x1_addoffs(x + 195, y, z, h, 0, -16) //Right upper extension
+	template_house_1x1(x + 260, y, z, h,) //Left ground tile
+	template_house_1x1_addoffs(x + 325, y, z, h, 0, -16) //Left upper extension
+	template_house_1x1(x + 390, y, z, h) //Bottom ground tile
 }
 //Template for 2x2 house, 7 minus 2 sprite layout
 template template_house_2x2_7m2sprite(x, y, z, h) {
-	template_house_1x1(x, y, 1, h) //Top ground tile
-	template_house_1x1_addoffs(x + 65, y, 1, h, 0, -16) //Top upper extension
-	template_house_1x1(x + 130, y, 1, h) //Right ground tile
-	template_house_1x1(x + 260, y, 1, h,) //Left ground tile
-	template_house_1x1(x + 390, y, 1, h) //Bottom ground tile
+	template_house_1x1(x, y, z, h) //Top ground tile
+	template_house_1x1_addoffs(x + 65, y, z, h, 0, -16) //Top upper extension
+	template_house_1x1(x + 130, y, z, h) //Right ground tile
+	template_house_1x1(x + 260, y, z, h,) //Left ground tile
+	template_house_1x1(x + 390, y, z, h) //Bottom ground tile
 }
 //Template for 1x2 house, 4 sprite layout
 template template_house_1x2_4sprite(x, y, z, h) {
-	template_house_1x1(x, y, 1, h) //Top-right ground tile
-	template_house_1x1_addoffs(x + 65, y, 1, h, 0, -16) //Top-right upper extension
-	template_house_1x1(x + 130, y, 1, h) //Bottom-left ground tile
-	template_house_1x1_addoffs(x + 195, y, 1, h, 0, -16) //Bottom-left upper extension
+	template_house_1x1(x, y, z, h) //Top-right ground tile
+	template_house_1x1_addoffs(x + 65, y, z, h, 0, -16) //Top-right upper extension
+	template_house_1x1(x + 130, y, z, h) //Bottom-left ground tile
+	template_house_1x1_addoffs(x + 195, y, z, h, 0, -16) //Bottom-left upper extension
 }
 
 //Template for standard short house sprite
