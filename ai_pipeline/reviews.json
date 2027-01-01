@@ -3607,9 +3607,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 7,
-    "image": "d81e68004406ba12",
-    "updated_at": "2026-12-30T05:27:28.111494+00:00"
+    "sprite_idx": 3,
+    "image": "2b2accd283d5c033",
+    "updated_at": "2027-01-01T23:03:21.612233+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3588": {
     "status": "approved",
@@ -3647,9 +3647,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 6,
-    "image": "175e25a6911c7e10",
-    "updated_at": "2026-12-30T05:28:31.279491+00:00"
+    "sprite_idx": 7,
+    "image": "8207c855a4e03da8",
+    "updated_at": "2027-01-01T22:52:02.053626+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3628": {
     "status": "approved",
@@ -3690,5 +3690,117 @@
     "sprite_idx": 4,
     "image": "528a5033d4ab842c",
     "updated_at": "2026-12-30T05:28:49.584231+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3484": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 7,
+    "image": "961c5e82213aaca3",
+    "updated_at": "2027-01-01T02:18:01.036760+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3516": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 6,
+    "image": "76df4f706452b4ad",
+    "updated_at": "2027-01-01T18:58:26.138009+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3548": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "bbb19edb54f67a96",
+    "updated_at": "2027-01-01T02:18:37.967812+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3572": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "cd474b5a072bf8bd",
+    "updated_at": "2027-01-01T02:18:45.334680+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3612": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 2,
+    "image": "0968a3a6e6866c7d",
+    "updated_at": "2027-01-01T02:18:53.401583+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3500": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 6,
+    "image": "82e1c96d2a1b22c8",
+    "updated_at": "2027-01-01T02:18:58.670919+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3516": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "da23bc812288df66",
+    "updated_at": "2027-01-01T18:58:32.957046+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3524": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "d9f22fedf9640dcf",
+    "updated_at": "2027-01-01T02:19:37.534543+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3540": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 5,
+    "image": "2c4067538410c7e3",
+    "updated_at": "2027-01-01T02:19:46.831328+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3556": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 3,
+    "image": "7338845e9d90a37e",
+    "updated_at": "2027-01-01T02:19:49.562337+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3588": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "9a3f2c78aeab5ab0",
+    "updated_at": "2027-01-01T02:25:00.228023+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3620": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 2,
+    "image": "dee4645175fb587c",
+    "updated_at": "2027-01-01T02:25:08.028364+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3532": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 4,
+    "image": "e2c300485bf3d3d9",
+    "updated_at": "2027-01-01T22:59:00.395198+00:00"
+  },
+  "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3580": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 2,
+    "image": "c8f2aa5718e02646",
+    "updated_at": "2027-01-01T23:03:25.731415+00:00"
   }
 }

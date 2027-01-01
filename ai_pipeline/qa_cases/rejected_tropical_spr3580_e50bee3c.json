@@ -1,0 +1,19 @@
+{
+  "subject": "grain loaded — third generation",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3580",
+  "image": "e50bee3ce084c0ec",
+  "tags": [],
+  "date": "2027-01-01",
+  "defects": [
+    {
+      "views": [
+        7
+      ],
+      "kinds": [],
+      "note": "Le grain ne remplis pas le trailer au complet"
+    }
+  ],
+  "sprites": 8
+}

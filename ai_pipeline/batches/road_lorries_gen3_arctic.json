@@ -1,0 +1,49 @@
+{
+  "source": "baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml",
+  "sheet_1x": "graphics/vehicles/64/road_lorries_thirdgeneration_arctic",
+  "sheet_4x": "graphics/vehicles/256/road_lorries_thirdgeneration_arctic",
+  "grid": [
+    4,
+    2
+  ],
+  "prompt": "road_lorries_gen3.txt",
+  "style": "road_lorries_gen3:spr3484",
+  "like": "Image 3 = the approved-to-be EMPTY version of this very lorry. The vehicle (cab, chassis, deck, wheels, colours, size, position) must be identical to image 3 in every view; only the cargo is added.",
+  "defaults": {
+    "axles": "one front axle and TWO rear axles close together (tandem)."
+  },
+  "blocks": {
+    "arctic_spr3484": {
+      "subject": "Coal lorry, 3rd generation: open-topped body of COPPER-BROWN metal (about #A8603C), straight vertical walls with a lighter copper rim and a few vertical copper ribs, copper-brown tailgate. On each long side exactly ONE big flat royal blue SQUARE panel, like a painted locker door: as tall as the whole visible wall below the rim zone (from the middle of the wall down to the top of the wheels) and just as wide, placed right above the two rear axles. It is large and clearly readable, as in image 1, not a thin strip and not a mudguard. Nothing else of the body is blue. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside is a clean dark brown cavity, no cargo at all.",
+      "drawing": 2,
+      "green_rims": 2
+    },
+    "arctic_spr3516": {
+      "subject": "Goods lorry, 3rd generation: closed box body, its sides and rear painted ROYAL BLUE each side with five wide light blue vertical ribs, three behind and two in front of a small flat panel (a third of the side) with two short light horizontal bars, and a light blue rail along the top, blue rear doors, and a flat matte BLACK-GREY roof whose dark edge is visible along the top of the sides. Blue cab, dark grey chassis. ROOF SEEN FROM ABOVE, as in image 1: the camera looks down steeply, so in view 1 the dark roof fills the upper 60 percent of the body, and only the lower 40 percent shows the rear face. In view 5 the dark roof starts at the top of the cell and reaches down almost to the blue cab roof.",
+      "style": "road_lorries_gen3:spr3540",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. TWO wheels in total are visible in a side view, never three.",
+      "drawing": 3,
+      "green_rims": 2
+    },
+    "arctic_spr3548": {
+      "subject": "Steel and paper lorry, 3rd generation: flat deck of REDDISH-BROWN planks without side walls, and above it a long flat-topped matte BLACK-GREY canvas roof as high as the cab, a shallow box as long as the deck, carried by slim light grey vertical posts: three per side, at the rear corner, the middle and near the cab. Between deck and roof the lorry is OPEN: the background shows through between the posts in the side views and, as far as image 1 shows it, in the diagonal views. The roof has the same height and thickness in every view. Thin royal blue side rail under the deck. Blue cab, dark grey chassis. ROOF SEEN FROM ABOVE, as in image 1: the camera looks down steeply, so in view 1 the dark roof fills the upper 60 percent of the body, and only the lower 40 percent shows the rear face. In view 5 the dark roof starts at the top of the cell and reaches down almost to the blue cab roof. Of the deck only a narrow strip is visible between roof and cab in view 5. CARGO STATE: EMPTY. Bare deck, no cargo.",
+      "style": "road_lorries_gen3:spr3548",
+      "drawing": 2,
+      "green_rims": 2
+    },
+    "arctic_spr3572": {
+      "subject": "Coal lorry, 3rd generation: open-topped body of COPPER-BROWN metal (about #A8603C), straight vertical walls with a lighter copper rim and a few vertical copper ribs, copper-brown tailgate. On each long side exactly ONE big flat royal blue SQUARE panel, like a painted locker door: as tall as the whole visible wall below the rim zone (from the middle of the wall down to the top of the wheels) and just as wide, placed right above the two rear axles. It is large and clearly readable, as in image 1, not a thin strip and not a mudguard. Nothing else of the body is blue. Blue cab, dark grey chassis. CARGO STATE: FULL of matte black coal lumps, gently heaped a little above the rim over the whole length.",
+      "load_of": "arctic_spr3484",
+      "drawing": 1,
+      "heap": true,
+      "green_rims": 2
+    },
+    "arctic_spr3612": {
+      "subject": "Steel and paper lorry, 3rd generation: flat deck of REDDISH-BROWN planks without side walls, and above it a long flat-topped matte BLACK-GREY canvas roof as high as the cab, a shallow box as long as the deck, carried by slim light grey vertical posts: three per side, at the rear corner, the middle and near the cab. Between deck and roof the lorry is OPEN: the background shows through between the posts in the side views and, as far as image 1 shows it, in the diagonal views. The roof has the same height and thickness in every view. Thin royal blue side rail under the deck. Blue cab, dark grey chassis. ROOF SEEN FROM ABOVE, as in image 1: the camera looks down steeply, so in view 1 the dark roof fills the upper 60 percent of the body, and only the lower 40 percent shows the rear face. In view 5 the dark roof starts at the top of the cell and reaches down almost to the blue cab roof. Of the deck only a narrow strip is visible between roof and cab in view 5. CARGO STATE: LOADED with exactly TWO very large white paper rolls standing upright on the deck one behind the other, their tops touching the underside of the roof (the tops are hidden by it), NEUTRAL WHITE paper (about #E8E8E8) with soft neutral grey shading, never cream or beige. The rolls are as wide as the deck and together fill nearly its whole length, with only a small gap between them, as in image 1. The posts stand in front of the rolls.",
+      "load_of": "arctic_spr3548",
+      "style": "road_lorries_gen3:spr3548",
+      "drawing": 3,
+      "green_rims": 2
+    }
+  }
+}

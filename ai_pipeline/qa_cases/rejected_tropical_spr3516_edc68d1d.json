@@ -1,0 +1,19 @@
+{
+  "subject": "goods — third generation",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3516",
+  "image": "edc68d1d6fcbec72",
+  "tags": [],
+  "date": "2026-12-31",
+  "defects": [
+    {
+      "views": [
+        6
+      ],
+      "kinds": [],
+      "note": "Les côtés ne ressemblent pas à l'original"
+    }
+  ],
+  "sprites": 8
+}

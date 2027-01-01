@@ -1,0 +1,19 @@
+{
+  "subject": "goods — third generation",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3516",
+  "image": "79a97fb4048f54d1",
+  "tags": [],
+  "date": "2026-12-31",
+  "defects": [
+    {
+      "views": [
+        3
+      ],
+      "kinds": [],
+      "note": "Loin de l'original, il devrait y avoir plus de lignes verticales"
+    }
+  ],
+  "sprites": 8
+}

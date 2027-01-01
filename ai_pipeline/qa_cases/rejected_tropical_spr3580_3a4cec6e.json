@@ -1,0 +1,19 @@
+{
+  "subject": "grain loaded — third generation",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3580",
+  "image": "3a4cec6e69f201df",
+  "tags": [],
+  "date": "2027-01-01",
+  "defects": [
+    {
+      "views": [
+        6
+      ],
+      "kinds": [],
+      "note": "Should be the temperate grain lorry with other colours, as in the 1x"
+    }
+  ],
+  "sprites": 8
+}

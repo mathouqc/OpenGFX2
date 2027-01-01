@@ -1,0 +1,19 @@
+{
+  "subject": "grain loaded — third generation",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3580",
+  "image": "1c3bcaef940636fe",
+  "tags": [],
+  "date": "2026-12-31",
+  "defects": [
+    {
+      "views": [
+        7
+      ],
+      "kinds": [],
+      "note": "Vue de l'arrière, la cargaison est vis à vis avec l'arrière, alors que dans les autres vues il y a un espace"
+    }
+  ],
+  "sprites": 8
+}

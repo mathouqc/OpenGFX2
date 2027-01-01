@@ -59,11 +59,29 @@ replace tropical_spr3236(3236, "../graphics/vehicles/64/road_lorries_secondgener
 
 // third generation
 replace tropical_spr3500(3500, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 2, 1) } //oil
+#ez alternative_sprites(tropical_spr3500, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 2, 4) }
+#32 #ez alternative_sprites(tropical_spr3500, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 2, 4) }
 replace tropical_spr3516(3516, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 4, 1) } //goods
+#ez alternative_sprites(tropical_spr3516, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 4, 4) }
+#32 #ez alternative_sprites(tropical_spr3516, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 4, 4) }
 replace tropical_spr3524(3524, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 5, 1) } //food
+#ez alternative_sprites(tropical_spr3524, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 5, 4) }
+#32 #ez alternative_sprites(tropical_spr3524, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 5, 4) }
 replace tropical_spr3532(3532, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 6, 1) } //grain unloaded
+#ez alternative_sprites(tropical_spr3532, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 6, 4) }
+#32 #ez alternative_sprites(tropical_spr3532, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 6, 4) }
 replace tropical_spr3540(3540, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 7, 1) } //wood unloaded
+#ez alternative_sprites(tropical_spr3540, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 7, 4) }
+#32 #ez alternative_sprites(tropical_spr3540, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 7, 4) }
 replace tropical_spr3556(3556, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 9, 1) } //iron/copper ore unloaded
+#ez alternative_sprites(tropical_spr3556, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 9, 4) }
+#32 #ez alternative_sprites(tropical_spr3556, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(0, 9, 4) }
 replace tropical_spr3580(3580, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(1, 6, 1) } //grain loaded
+#ez alternative_sprites(tropical_spr3580, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(1, 6, 4) }
+#32 #ez alternative_sprites(tropical_spr3580, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(1, 6, 4) }
 replace tropical_spr3588(3588, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(1, 7, 1) } //wood loaded
+#ez alternative_sprites(tropical_spr3588, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(1, 7, 4) }
+#32 #ez alternative_sprites(tropical_spr3588, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(1, 7, 4) }
 replace tropical_spr3620(3620, "../graphics/vehicles/64/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(2, 9, 1) } //copper ore loaded
+#ez alternative_sprites(tropical_spr3620, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(2, 9, 4) }
+#32 #ez alternative_sprites(tropical_spr3620, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_tropical_8bpp.png") { template_vehicle_road_8view(2, 9, 4) }

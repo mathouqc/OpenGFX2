@@ -1,0 +1,94 @@
+{
+  "source": "baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml",
+  "sheet_1x": "graphics/vehicles/64/road_lorries_thirdgeneration_tropical",
+  "sheet_4x": "graphics/vehicles/256/road_lorries_thirdgeneration_tropical",
+  "grid": [
+    4,
+    2
+  ],
+  "prompt": "road_lorries_gen3.txt",
+  "style": "road_lorries_gen3:spr3484",
+  "like": "Image 3 = the approved-to-be EMPTY version of this very lorry. The vehicle (cab, chassis, deck, wheels, colours, size, position) must be identical to image 3 in every view; only the cargo is added.",
+  "defaults": {
+    "axles": "one front axle and TWO rear axles close together (tandem)."
+  },
+  "blocks": {
+    "tropical_spr3500": {
+      "subject": "Oil tanker lorry, 3rd generation: one long horizontal cylindrical tank with rounded ends, painted entirely ROYAL BLUE, with two thin slightly darker blue rings near its ends. No hatch sticking out on top, no white or grey band. On each side of the tank, a little in front of the middle, one small square hazard sign in yellow and black. Dark grey underside. Blue cab, dark grey chassis.",
+      "style": "road_lorries_gen3:spr3540",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. TWO wheels in total are visible in a side view, never three.",
+      "drawing": 1,
+      "green_rims": 2
+    },
+    "tropical_spr3516": {
+      "subject": "Goods lorry, 3rd generation: closed body with a flat matte DARK BROWN canvas roof as high as the cab, the brown canvas reaching only a little over the sides. Below it a light tan rail and seven evenly spaced ribs from the rail to the bottom: light TAN wood with dark brown between them in the upper half, LIGHT BLUE with royal blue between them in the lower half, and a brown sill. Rear: tan boards above, royal blue tailgate below, tan sill. Blue cab, dark grey chassis.",
+      "style": "road_lorries_gen3:spr3540",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. TWO wheels in total are visible in a side view, never three.",
+      "drawing": 3,
+      "green_rims": 2
+    },
+    "tropical_spr3524": {
+      "subject": "Food lorry, 3rd generation: closed box body with a flat matte BLACK-GREY roof whose dark edge is visible along the top of the sides. Long sides WHITE / very light grey with VERTICAL ribs along their whole length, exactly the ribs of image 2 but white with light grey grooves, and in the middle a flat white panel with two short horizontal bars. No horizontal planks. The rear doors are ROYAL BLUE, and so is a narrow vertical strip at the rear end of each long side. Blue cab, dark grey chassis. ROOF SEEN FROM ABOVE, as in image 1: the camera looks down steeply, so in view 1 the dark roof fills the upper 60 percent of the body, and only the lower 40 percent shows the rear face. In view 5 the dark roof starts at the top of the cell and reaches down almost to the blue cab roof.",
+      "style": "road_lorries_gen3_arctic:arctic_spr3516",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. TWO wheels in total are visible in a side view, never three.",
+      "drawing": 1,
+      "green_rims": 2
+    },
+    "tropical_spr3532": {
+      "subject": "Grain lorry, 3rd generation: exactly the temperate grain lorry (road_lorries_gen3, spr3532 and spr3580), but the whole lower half of its body sides is ROYAL BLUE. Tailgate silver-grey above, royal blue below. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside of the hopper is a clean dark grey metal cavity, no cargo at all.",
+      "drawing": 3
+    },
+    "tropical_spr3540": {
+      "subject": "Timber lorry, 3rd generation: flat deck of warm GOLDEN-BROWN wooden planks with a low dark edge, thin royal blue side rail under the deck, slim light grey steel upright posts standing along both edges of the deck: three per side, evenly spaced, TALL: their tops reach almost the height of the cab roof, as in image 1. Blue cab, dark grey chassis. CARGO STATE: EMPTY. Bare deck, no logs.",
+      "style": "road_lorries_gen3:spr3540",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. TWO wheels in total are visible in a side view, never three.",
+      "fill_underbody": [
+        3,
+        7
+      ],
+      "drawing": 1,
+      "green_rims": 2
+    },
+    "tropical_spr3556": {
+      "subject": "Ore lorry, 3rd generation: high-sided open tipper body of matte EARTH-BROWN metal (about #7A4E20), straight vertical walls with closely spaced lighter brown vertical ribs along both sides and a lighter brown top rim, plain brown tailgate. No blue anywhere on the body. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside is a clean dark grey metal cavity.",
+      "style": "road_lorries_gen3:spr3556",
+      "drawing": 1,
+      "green_rims": 2
+    },
+    "tropical_spr3580": {
+      "subject": "Grain lorry, 3rd generation: exactly the temperate grain lorry (road_lorries_gen3, spr3532 and spr3580), but the whole lower half of its body sides is ROYAL BLUE. Tailgate silver-grey above, royal blue below. Blue cab, dark grey chassis. CARGO STATE: FULL of golden yellow grain, a gently heaped fine-grained surface rising slightly above the rim over the whole length.",
+      "load_of": "tropical_spr3532",
+      "drawing": 7,
+      "heap": true
+    },
+    "tropical_spr3588": {
+      "subject": "Timber lorry, 3rd generation: flat deck of warm GOLDEN-BROWN wooden planks with a low dark edge, thin royal blue side rail under the deck, slim light grey steel upright posts standing along both edges of the deck: three per side, evenly spaced, TALL: their tops reach almost the height of the cab roof, as in image 1. Blue cab, dark grey chassis. CARGO STATE: LOADED with a big pile of long, thick tropical tree trunks with PALE GREYISH-TAN bark (about #A08A62) lying lengthwise between the posts, pale cream round cut ends visible at the rear (views 1, 2, 8), held by TWO wide royal blue straps around the pile. The pile is rounded on top and almost as high as the cab.",
+      "load_of": "tropical_spr3540",
+      "style": "road_lorries_gen3:spr3540",
+      "axles": "one front axle and only ONE rear axle, a single wheel on each side at the rear. TWO wheels in total are visible in a side view, never three.",
+      "fill_underbody": [
+        3,
+        7
+      ],
+      "drawing": 2,
+      "green_rims": 2,
+      "also_cargo": {
+        "3": [
+          [
+            43,
+            26,
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    "tropical_spr3620": {
+      "subject": "Ore lorry, 3rd generation: high-sided open tipper body of matte EARTH-BROWN metal (about #7A4E20), straight vertical walls with closely spaced lighter brown vertical ribs along both sides and a lighter brown top rim, plain brown tailgate. No blue anywhere on the body. Blue cab, dark grey chassis. CARGO STATE: FULL of copper ore: matte dark OLIVE-BROWN lumps (about #5A5514), gently heaped a little above the rim over the whole length. Not green, not metallic.",
+      "load_of": "tropical_spr3556",
+      "style": "road_lorries_gen3:spr3556",
+      "drawing": 2,
+      "heap": true
+    }
+  }
+}

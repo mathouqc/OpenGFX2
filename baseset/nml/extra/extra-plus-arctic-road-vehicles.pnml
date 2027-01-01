@@ -35,7 +35,17 @@ replace arctic_spr3228(3228, "../graphics/vehicles/64/road_lorries_secondgenerat
 
 // third generation
 replace arctic_spr3484(3484, "../graphics/vehicles/64/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 0, 1) } //coal unloaded
+#ez alternative_sprites(arctic_spr3484, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 0, 4) }
+#32 #ez alternative_sprites(arctic_spr3484, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 0, 4) }
 replace arctic_spr3516(3516, "../graphics/vehicles/64/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 4, 1) } //goods
+#ez alternative_sprites(arctic_spr3516, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 4, 4) }
+#32 #ez alternative_sprites(arctic_spr3516, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 4, 4) }
 replace arctic_spr3548(3548, "../graphics/vehicles/64/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 8, 1) } //steel/paper unloaded
+#ez alternative_sprites(arctic_spr3548, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 8, 4) }
+#32 #ez alternative_sprites(arctic_spr3548, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(0, 8, 4) }
 replace arctic_spr3572(3572, "../graphics/vehicles/64/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(1, 0, 1) } //coal loaded
+#ez alternative_sprites(arctic_spr3572, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(1, 0, 4) }
+#32 #ez alternative_sprites(arctic_spr3572, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(1, 0, 4) }
 replace arctic_spr3612(3612, "../graphics/vehicles/64/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(2, 8, 1) } //paper loaded
+#ez alternative_sprites(arctic_spr3612, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(2, 8, 4) }
+#32 #ez alternative_sprites(arctic_spr3612, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_rm32bpp.png", "../graphics/vehicles/256/road_lorries_thirdgeneration_arctic_8bpp.png") { template_vehicle_road_8view(2, 8, 4) }

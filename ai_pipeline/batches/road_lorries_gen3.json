@@ -47,7 +47,8 @@
     },
     "spr3580": {
       "subject": "Grain lorry, 3rd generation: open-topped tipper hopper body with light silver-grey metal walls and rim, a ROYAL BLUE horizontal band along the lower part of both body sides with the silver-grey wall below and above it, plain silver-grey tailgate. Blue cab, dark grey chassis. CARGO STATE: FULL of golden yellow grain, a gently heaped fine-grained surface rising slightly above the rim over the whole length.",
-      "like": "spr3532"
+      "load_of": "spr3532",
+      "heap": true
     },
     "spr3588": {
       "subject": "Timber lorry, 3rd generation: flat deck of warm BROWN-ORANGE wooden planks with a low dark edge, royal blue side rail under the deck, slim light grey steel upright posts (stakes) standing along both edges of the deck: three per side, evenly spaced, TALL: their tops reach almost the height of the cab roof, as in image 1. Blue cab, dark grey chassis. CARGO STATE: LOADED with a big pile of long brown tree trunks lying lengthwise between the posts, pale cream round cut ends visible at the rear (views 1, 2, 8), held by TWO wide royal blue straps around the pile. The pile is almost as high as the cab.",
@@ -83,7 +84,9 @@
     },
     "spr3620": {
       "subject": "Ore lorry, 3rd generation: high-sided open tipper body painted entirely ROYAL BLUE, straight vertical walls with closely spaced vertical reinforcing ribs along both sides and a slightly lighter blue top rim, plain blue tailgate. Blue cab, dark grey chassis. CARGO STATE: FULL of copper ore: matte dark OLIVE-BROWN lumps (about #5A5514), gently heaped a little above the rim over the whole length. Not green, not metallic.",
-      "like": "spr3556"
+      "load_of": "spr3556",
+      "drawing": 2,
+      "heap": true
     },
     "spr3636": {
       "subject": "Fruit lorry, 3rd generation: LOW-sided open body painted entirely ROYAL BLUE, its walls only about half as high as the cab, with a few horizontal and vertical blue frame bars along both sides, plain blue tailgate. Blue cab, dark grey chassis. CARGO STATE: EMPTY. The inside, walls and floor, is painted dark ROYAL BLUE as well.",

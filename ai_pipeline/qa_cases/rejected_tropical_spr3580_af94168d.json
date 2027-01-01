@@ -1,0 +1,19 @@
+{
+  "subject": "grain loaded — third generation",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-road-vehicles.pnml:tropical_spr3580",
+  "image": "af94168d0688af1f",
+  "tags": [],
+  "date": "2027-01-01",
+  "defects": [
+    {
+      "views": [
+        5
+      ],
+      "kinds": [],
+      "note": "2 and 8 still without a gap"
+    }
+  ],
+  "sprites": 8
+}
