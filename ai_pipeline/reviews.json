@@ -2799,9 +2799,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.127755+00:00",
-    "image": "c08accb0dee2a90f"
+    "sprite_idx": 6,
+    "image": "cf6bd8eaab00805f",
+    "updated_at": "2026-12-31T07:11:10.568334+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3164": {
     "status": "approved",
@@ -2815,17 +2815,17 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.509539+00:00",
-    "image": "712ae809763dcced"
+    "sprite_idx": 5,
+    "image": "712ae809763dcced",
+    "updated_at": "2026-12-31T07:11:26.381204+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3180": {
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:41.713006+00:00",
-    "image": "7ed570033a28b79e"
+    "sprite_idx": 3,
+    "image": "7ed570033a28b79e",
+    "updated_at": "2026-12-31T07:11:47.096189+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3188": {
     "status": "approved",
@@ -2847,33 +2847,33 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.291980+00:00",
-    "image": "2789ddc613e5184e"
+    "sprite_idx": 3,
+    "image": "56bd451ffa3b7590",
+    "updated_at": "2026-12-31T07:28:03.664634+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3212": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.505591+00:00",
-    "image": "7a8d5544e8b7e242"
+    "image": "b424bf9c81262a0f",
+    "updated_at": "2026-12-31T07:28:10.488299+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3220": {
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.708712+00:00",
-    "image": "de2abba94505a128"
+    "sprite_idx": 6,
+    "image": "de2abba94505a128",
+    "updated_at": "2026-12-31T07:28:33.285647+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3228": {
     "status": "approved",
     "tags": [],
     "note": "",
     "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:42.908745+00:00",
-    "image": "84d5a3d4fd700469"
+    "image": "81ab82d72cfe19f9",
+    "updated_at": "2026-12-31T07:28:39.709389+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3236": {
     "status": "approved",
@@ -2887,9 +2887,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.315547+00:00",
-    "image": "ca9774c8641d1eba"
+    "sprite_idx": 4,
+    "image": "ca9774c8641d1eba",
+    "updated_at": "2026-12-31T07:28:49.352827+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3252": {
     "status": "approved",
@@ -2903,9 +2903,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:43.742978+00:00",
-    "image": "5ca8ddeec5081a7a"
+    "sprite_idx": 4,
+    "image": "33f9ed4d44f13071",
+    "updated_at": "2027-01-01T00:00:13.292291+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3268": {
     "status": "approved",
@@ -2919,9 +2919,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:04:44.146556+00:00",
-    "image": "a4b1a09acacbad27"
+    "sprite_idx": 5,
+    "image": "7439fb4eef061b6e",
+    "updated_at": "2027-01-01T00:00:23.600470+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3484": {
     "status": "approved",
@@ -3311,9 +3311,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:12.904541+00:00",
-    "image": "859799b82cb49b36"
+    "sprite_idx": 6,
+    "image": "cddc24dfa79de6b5",
+    "updated_at": "2026-12-31T07:30:09.057386+00:00"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-tropic-rail-vehicles.pnml:tropical_spr3017": {
     "status": "approved",
@@ -3551,9 +3551,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 0,
-    "updated_at": "2026-12-29T07:05:27.512513+00:00",
-    "image": "762741ec75cb3589"
+    "sprite_idx": 2,
+    "image": "a8758a6ef7f1526f",
+    "updated_at": "2027-01-01T00:00:31.723877+00:00"
   },
   "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3188": {
     "status": "approved",
@@ -3567,9 +3567,9 @@
     "status": "approved",
     "tags": [],
     "note": "",
-    "sprite_idx": 1,
-    "updated_at": "2026-12-29T07:05:29.234778+00:00",
-    "image": "fd88dfacb2f6847d"
+    "sprite_idx": 6,
+    "image": "b4f0e7c9ebebc214",
+    "updated_at": "2027-01-01T00:00:36.256591+00:00"
   },
   "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3532": {
     "status": "approved",

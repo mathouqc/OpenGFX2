@@ -22,6 +22,76 @@
       "subject": "Flatbed lorry, 2nd generation, for steel and paper: flat reddish-brown plank deck without walls, thin grey deck edge, a narrow royal blue frame under the deck. Image 2 is this very lorry: keep its cab, deck, colours and wheels, but ADD the stakes that it lacks: short upright square light-grey metal posts standing on both long edges of the deck, THREE per side (rear corner, middle, near the cab), about a fifth of the cab height, clearly visible in all eight views exactly where image 1 has its grey pixels above the deck edge, and two thin vertical light-grey bars on the back wall of the cab (views 1, 2, 8). CARGO STATE: EMPTY. View 5: the cab is as wide as the deck and as wide as in view 1.",
       "style": "spr3164",
       "axles": "one front axle and TWO rear axles close together (tandem), as in images 1 and 2."
+    },
+    "spr3260": {
+      "green_rims": 3,
+      "subject": "Rubber lorry, 2nd generation: open box with plain reddish-brown wooden plank side walls and tailgate, upper rim a slightly lighter brown, never white. The lower corners of the box are cut away towards the wheels: at the rear and just behind the cab a ROYAL BLUE sloping frame strut shows on each side, exactly where image 1 has blue pixels. Blue cab, dark grey chassis. CARGO STATE: EMPTY, the inside of the box is dark brown wood.",
+      "axles": "exactly ONE front axle and ONE single rear axle, as in images 1 and 2: TWO wheels in total are visible in every side view (3 and 7) and in every diagonal view, never three. No tandem."
+    },
+    "spr3276": {
+      "green_rims": 3,
+      "subject": "Rubber lorry, 2nd generation: open box with plain reddish-brown wooden plank side walls and tailgate, upper rim a slightly lighter brown, never white. The lower corners of the box are cut away towards the wheels: at the rear and just behind the cab a ROYAL BLUE sloping frame strut shows on each side, exactly where image 1 has blue pixels. Blue cab, dark grey chassis. CARGO STATE: LOADED with pale cream-white raw rubber: a flat, slightly uneven surface just below the rim.",
+      "axles": "exactly ONE front axle and ONE single rear axle, as in images 1 and 2: TWO wheels in total are visible in every side view (3 and 7) and in every diagonal view, never three. No tandem.",
+      "load_of": "spr3260"
+    },
+    "spr3156": {
+      "green_rims": 3,
+      "subject": "Timber lorry, 2nd generation: flat wooden plank deck (warm ochre brown) without walls, a narrow royal blue frame under the deck, dark grey chassis, and tall upright square light-grey metal stakes on both long edges of the deck, THREE per side (rear corner, middle, near the cab), nearly as high as the cab roof, exactly where image 1 has its grey pixels. Blue cab. CARGO STATE: EMPTY.",
+      "axles": "exactly ONE front axle and ONE single rear axle, as in images 1 and 2: TWO wheels in total are visible in every side view (3 and 7) and in every diagonal view, never three. No tandem."
+    },
+    "spr3204": {
+      "green_rims": 3,
+      "subject": "Timber lorry, 2nd generation: flat wooden plank deck (warm ochre brown) without walls, a narrow royal blue frame under the deck, dark grey chassis, and tall upright square light-grey metal stakes on both long edges of the deck, THREE per side (rear corner, middle, near the cab), nearly as high as the cab roof, exactly where image 1 has its grey pixels. Blue cab. CARGO STATE: LOADED with a stack of thick brown tree trunks lying lengthwise between the stakes, light cut ends visible at the rear, held by TWO wide ROYAL BLUE straps across the stack.",
+      "axles": "exactly ONE front axle and ONE single rear axle, as in images 1 and 2: TWO wheels in total are visible in every side view (3 and 7) and in every diagonal view, never three. No tandem.",
+      "load_of": "spr3156",
+      "also_cargo": {
+        "1": [[5, 41, 21, 11]],
+        "2": [[39, 38, 5, 8], [43, 40, 2, 5], [57, 38, 5, 8]],
+        "4": [[39, 41, 3, 6]],
+        "5": [[7, 32, 18, 4]],
+        "6": [[55, 36, 3, 4], [62, 32, 4, 10]],
+        "8": [[25, 39, 2, 5], [42, 40, 6, 6]]
+      }
+    },
+    "spr3212": {
+      "green_rims": 3,
+      "load_of": "spr3164",
+      "subject": "Flatbed lorry, 2nd generation: exactly the lorry of image 3, with its reddish-brown plank deck and its short light-grey metal stakes. CARGO STATE: LOADED with TWO big coils of shiny neutral grey steel strip standing upright on the deck one behind the other, wide and tall as in image 1: together they fill most of the deck and are almost as wide as it. The near stakes stand in front of them, the far ones behind. Where the cab is in front of the load (views 4, 5, 6) it hides part of it. Each coil has a dark round hole in its top.",
+      "axles": "one front axle and TWO rear axles close together (tandem), as in images 1 and 3.",
+      "not_cargo": {
+        "5": [
+          [
+            0,
+            57,
+            32,
+            3
+          ]
+        ]
+      }
+    },
+    "spr3228": {
+      "green_rims": 3,
+      "load_of": "spr3164",
+      "subject": "Flatbed lorry, 2nd generation: exactly the lorry of image 3, with its reddish-brown plank deck and its short light-grey metal stakes. CARGO STATE: LOADED with TWO big rolls of plain white paper standing upright on the deck one behind the other, wide and tall as in image 1: together they fill most of the deck and are almost as wide as it. The near stakes stand in front of them, the far ones behind. Where the cab is in front of the load (views 4, 5, 6) it hides part of it. Each roll has a small grey round hole in its top. The paper is neutral white and light grey, never pure white, never pink.",
+      "axles": "one front axle and TWO rear axles close together (tandem), as in images 1 and 3.",
+      "not_cargo": {
+        "3": [
+          [
+            16,
+            44,
+            42,
+            8
+          ]
+        ],
+        "5": [
+          [
+            0,
+            57,
+            32,
+            3
+          ]
+        ]
+      }
     }
   }
 }

@@ -1,0 +1,19 @@
+{
+  "subject": "rubber unloaded — 2nd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3260",
+  "image": "e48dbbc189a0a415",
+  "tags": [],
+  "date": "2026-12-31",
+  "defects": [
+    {
+      "views": [
+        5
+      ],
+      "kinds": [],
+      "note": "Blue lines on the cargo are inconsistent. Is this an issue with the original cargo drawing?"
+    }
+  ],
+  "sprites": 8
+}

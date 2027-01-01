@@ -1,0 +1,19 @@
+{
+  "subject": "steel/paper unloaded — second generation",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3164",
+  "image": "6b3c218b9d8055da",
+  "tags": [],
+  "date": "2026-12-31",
+  "defects": [
+    {
+      "views": [
+        7
+      ],
+      "kinds": [],
+      "note": "Inconsistent cargo top height, way to high on sprite 5"
+    }
+  ],
+  "sprites": 8
+}

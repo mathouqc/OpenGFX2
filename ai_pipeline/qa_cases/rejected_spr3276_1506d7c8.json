@@ -1,0 +1,19 @@
+{
+  "subject": "rubber loaded — 2nd generation road vehicles",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3276",
+  "image": "1506d7c87ea85fd8",
+  "tags": [],
+  "date": "2026-12-31",
+  "defects": [
+    {
+      "views": [
+        5
+      ],
+      "kinds": [],
+      "note": "Same invonsistent blue lines"
+    }
+  ],
+  "sprites": 8
+}

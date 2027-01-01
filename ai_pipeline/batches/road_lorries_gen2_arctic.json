@@ -1,0 +1,24 @@
+{
+  "source": "baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml",
+  "sheet_1x": "graphics/vehicles/64/road_lorries_secondgeneration_arctic",
+  "sheet_4x": "graphics/vehicles/256/road_lorries_secondgeneration_arctic",
+  "blocks": {
+    "arctic_spr3132": {
+      "subject": "Goods lorry, 2nd generation: black canvas roof over royal blue ribbed walls"
+    },
+    "arctic_spr3164": {
+      "subject": "Steel and paper lorry, 2nd generation: flat reddish-brown deck under a black roof on light-grey posts, empty"
+    },
+    "arctic_spr3228": {
+      "subject": "Paper lorry, 2nd generation: the lorry of arctic_spr3164 loaded with two large white paper rolls",
+      "load_of": "arctic_spr3164",
+      "not_cargo": {"5": [[0, 50, 32, 1]]},
+      "also_cargo": {
+        "2": [[36, 40, 4, 4], [38, 41, 2, 10]],
+        "4": [[19, 24, 1, 1], [35, 32, 1, 1], [49, 39, 1, 1]],
+        "6": [[54, 28, 6, 5], [66, 25, 1, 1]],
+        "8": [[48, 39, 1, 1]]
+      }
+    }
+  }
+}

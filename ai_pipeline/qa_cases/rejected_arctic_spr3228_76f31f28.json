@@ -1,0 +1,19 @@
+{
+  "subject": "paper loaded — second generation",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-plus-arctic-road-vehicles.pnml:arctic_spr3228",
+  "image": "76f31f288a65ee1e",
+  "tags": [],
+  "date": "2026-12-31",
+  "defects": [
+    {
+      "views": [
+        7
+      ],
+      "kinds": [],
+      "note": "Same inconsistent cargo height on sprite 5"
+    }
+  ],
+  "sprites": 8
+}
