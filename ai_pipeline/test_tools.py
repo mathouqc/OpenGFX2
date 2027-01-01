@@ -148,6 +148,13 @@ class CargoTest(unittest.TestCase):
         self.assertFalse(cargo.cut_cargo(self.empty, self.loaded, nothing, self.area)[2][21:23, 46:50].any())
         self.assertTrue(cargo.cut_cargo(self.empty, self.loaded, nothing, self.area, (), [[44, 20, 8, 4]])[2][20:24, 44:52].all())
 
+    def test_a_heap_has_no_holes(self):
+        self.loaded[21:23, 30:36] = (118, 50, 35)  # a dark lump, nearly the colour of the wall behind it
+        nothing = np.zeros((40, 80), np.uint8)
+        self.assertFalse(cargo.cut_cargo(self.empty, self.loaded, nothing, self.area)[2][21:23, 31:35].any())
+        found = cargo.cut_cargo(self.empty, self.loaded, nothing, self.area, heap=True)[2]
+        self.assertTrue(found[21:23, 30:36].all() and not found[:, :18].any() and not found[28:].any())
+
     def test_a_correction_of_the_vehicle_reaches_the_loaded_one(self):
         view = self.view(self.loaded)
         self.empty[32:36, 10:16] = (20, 20, 20)
@@ -189,6 +196,11 @@ class GuideTest(unittest.TestCase):
         guide = batch_tool.on_grid(batch, [np.full((300, 700, 3), (90, 90, 90), np.uint8)], (0, 0, 255))
         self.assertEqual(guide.size, (batch_tool.CELL_WIDTH, batch_tool.CELL_HEIGHT))
         self.assertTrue((np.array(guide) == 90).all(2).any())
+
+    def test_the_style_can_come_from_another_batch(self):
+        arctic, temperate = batch_tool.Batch("road_lorries_gen3_arctic"), batch_tool.Batch("road_lorries_gen3")
+        picture = batch_tool.style_picture(arctic, "arctic_spr3484")
+        self.assertTrue(picture.is_file() and picture.is_relative_to(temperate.work) and "spr3484" in picture.name)
 
 
 class OutlineTest(unittest.TestCase):
@@ -287,6 +299,12 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual((review["status"], changed), (after, True))
             with mock.patch.dict(self.catalog.items[LORRY], changed_in_branch=False):  # work on another batch must not hide it
                 self.assertTrue(self.catalog.to_look_at(LORRY))
+
+    def test_a_corrected_block_put_back_to_review_is_shown(self):
+        with mock.patch.dict(self.catalog.items[LORRY], changed_in_branch=False):
+            for status, shown in (("pending", True), ("approved", False)):
+                self.catalog.set_review(LORRY, {"status": status, "image": self.catalog.image_of(LORRY)})
+                self.assertEqual(self.catalog.to_look_at(LORRY), shown)
 
     def test_only_the_changed_block_loses_its_approval(self):
         before = {block: self.catalog.image_of(LORRY.replace("spr3492", block)) for block in ("spr3492", "spr3508")}

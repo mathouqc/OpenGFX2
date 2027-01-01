@@ -16,6 +16,7 @@ FOLDER = ROOT / "ai_pipeline/cargo"
 BATCHES = ROOT / "ai_pipeline/batches"
 BACKGROUND = (0, 0, 255)
 VISIBLE_DIFFERENCE = 40      # of one colour channel, between the empty and the loaded drawing
+SLIGHT_DIFFERENCE = 8        # the same inside a heap: black coal in front of a dark wall
 LARGEST_SHIFT = 4            # 4x pixels, between the two drawings
 CARGO_REACH = 12             # 4x pixels: how far the drawn cargo may stick out of that of the 1x
 SMALLEST_PART = 40           # 4x pixels: smaller differences are noise of the drawing
@@ -33,8 +34,8 @@ def loads() -> dict:
     return blocks
 
 
-def differs(one: np.ndarray, other: np.ndarray) -> np.ndarray:
-    return np.abs(one.astype(int) - other.astype(int)).max(-1) > VISIBLE_DIFFERENCE
+def differs(one: np.ndarray, other: np.ndarray, least: int = VISIBLE_DIFFERENCE) -> np.ndarray:
+    return np.abs(one.astype(int) - other.astype(int)).max(-1) > least
 
 
 def shifted(picture: np.ndarray, down: int, right: int, filling) -> np.ndarray:
@@ -46,9 +47,10 @@ def shifted(picture: np.ndarray, down: int, right: int, filling) -> np.ndarray:
     return result
 
 
-def cut_cargo(empty: np.ndarray, loaded: np.ndarray, mask: np.ndarray, area: np.ndarray, left_out: list = (), added: list = ()) -> tuple:
+def cut_cargo(empty: np.ndarray, loaded: np.ndarray, mask: np.ndarray, area: np.ndarray, left_out: list = (), added: list = (), heap: bool = False) -> tuple:
     """The cargo of a loaded drawing: (colours, palette mask, where it is). `area` is where the 1x has its cargo, at the size of the 4x;
-    `left_out` are rectangles [x, y, width, height] that belong to the vehicle, `added` are rectangles that are all cargo."""
+    `left_out` are rectangles [x, y, width, height] that belong to the vehicle, `added` are rectangles that are all cargo.
+    A `heap` (coal, ore, grain) has no holes, and slight differences are cargo too."""
     allowed = ndimage.binary_dilation(area, np.ones((3, 3)), iterations=CARGO_REACH)
     steps = range(-LARGEST_SHIFT, LARGEST_SHIFT + 1)
     down, right = min(  # the drawings may lie a little apart. Compare all of them: outside a large cargo hardly any vehicle is left
@@ -57,7 +59,7 @@ def cut_cargo(empty: np.ndarray, loaded: np.ndarray, mask: np.ndarray, area: np.
     )
     loaded, mask = shifted(loaded, down, right, BACKGROUND), shifted(mask, down, right, 0)
     solid = (loaded != BACKGROUND).any(2)
-    found = differs(empty, loaded) & allowed & solid
+    found = differs(empty, loaded, SLIGHT_DIFFERENCE if heap else VISIBLE_DIFFERENCE) & allowed & solid
     for left, top, width, height in left_out:
         found[top:top + height, left:left + width] = False
     found = ndimage.binary_opening(found, np.ones((2, 2)))
@@ -65,6 +67,8 @@ def cut_cargo(empty: np.ndarray, loaded: np.ndarray, mask: np.ndarray, area: np.
     sizes = ndimage.sum_labels(found, parts, range(count + 1))
     kept = [part for part in range(1, count + 1) if sizes[part] >= SMALLEST_PART and (parts == part)[area].any()]
     cargo = ndimage.binary_closing(np.pad(np.isin(parts, kept), 2), np.ones((3, 3)))[2:-2, 2:-2] & solid
+    if heap:
+        cargo = ndimage.binary_fill_holes(ndimage.binary_closing(np.pad(cargo, 4), np.ones((3, 3)), iterations=2))[4:-4, 4:-4] & solid
     for left, top, width, height in added:
         cargo[top:top + height, left:left + width] = solid[top:top + height, left:left + width]
     return loaded, mask, cargo

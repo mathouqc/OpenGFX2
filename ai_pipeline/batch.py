@@ -20,8 +20,8 @@ makes polygons transparent.
 "load_of": "spr3164" says that a block is the loaded version of spr3164. Codex draws it from that one, and `ingest` keeps only the
 cargo of the drawing and puts it on the empty vehicle (see cargo.py). Whenever `ingest` or `paint` changes an empty vehicle, all its
 loaded versions are put together again. Look at the layer: "not_cargo": {"3": [[x, y, width, height]]} leaves out an edge of the
-vehicle that was cut out with the cargo of view 3, and "also_cargo" fills holes where the cargo has the colour of the deck. "like" only shows the other block to Codex.
-"style" is an approved block of the same sheet, or the path of a picture.
+vehicle that was cut out with the cargo of view 3, and "also_cargo" fills holes where the cargo has the colour of the deck. "heap": true does so for loose cargo (coal, ore, grain). "like" only shows the other block to Codex.
+"style" is an approved block of the same sheet, of another batch ("road_lorries_gen3:spr3484"), or the path of a picture.
 
 Then build.py, check_sprites.py, and only then the review.
 """
@@ -162,6 +162,10 @@ def style_picture(batch: Batch, for_block: str) -> Path:
     block = batch.blocks[for_block].get("style") or batch.settings["style"]
     if block.endswith(".png"):
         return ROOT / block
+    if ":" in block:
+        family, block = block.split(":")
+        batch = Batch(family)
+        (batch.work / "guides").mkdir(parents=True, exist_ok=True)
     drawing = batch.work / "raw" / f"{block}.png"
     if drawing.is_file():
         return drawing
@@ -425,7 +429,7 @@ def cut_loads(batch: Batch, blocks: list, sheet: np.ndarray, mask: np.ndarray) -
             if one.shape != other.shape:
                 sys.exit(f"{block}: its sprites do not have the size of those of {empty}")
             where = np.kron(one != other, np.ones((4, 4), bool))
-            views.append((*cargo.cut_cargo(sheet[empty_area], sheet[area], mask[area], where, left_out.get(str(number), []), added.get(str(number), [])), sheet[empty_area]))
+            views.append((*cargo.cut_cargo(sheet[empty_area], sheet[area], mask[area], where, left_out.get(str(number), []), added.get(str(number), []), batch.blocks[block].get("heap", False)), sheet[empty_area]))
         cargo.save_layer(cargo.FOLDER / f"{block}.png", views)
 
 
