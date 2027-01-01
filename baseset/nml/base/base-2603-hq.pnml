@@ -8,7 +8,11 @@ template template_spr2603(z) {
 }
 base_graphics spr2603(2603, "../graphics/towns/temperate/64/pygen/hqs_combo_tiles_8bpp.png") { template_spr2603(1) }
 #32 alternative_sprites(spr2603, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/hqs_combo_tiles_rm32bpp.png", "../graphics/towns/temperate/64/pygen/hqs_combo_tiles_8bpp.png") { template_spr2603(1) }
+#ez alternative_sprites(spr2603, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/hqs_combo_tiles_8bpp.png") { template_spr2603(4) }
+#32 #ez alternative_sprites(spr2603, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/hqs_combo_tiles_rm32bpp.png", "../graphics/towns/temperate/256/pygen/hqs_combo_tiles_8bpp.png") { template_spr2603(4) }
 
 //2632 company statue
 base_graphics spr2632(2632, "../graphics/towns/temperate/64/pygen/statues_8bpp.png") { template_house_short(130,0, 1) }
 #32 alternative_sprites(spr2632, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/statues_rm32bpp.png", "../graphics/towns/temperate/64/pygen/statues_8bpp.png") { template_house_short(130,0, 1) }
+#ez alternative_sprites(spr2632, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/statues_8bpp.png") { template_house_short(130,0, 4) }
+#32 #ez alternative_sprites(spr2632, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/statues_rm32bpp.png", "../graphics/towns/temperate/256/pygen/statues_8bpp.png") { template_house_short(130,0, 4) }

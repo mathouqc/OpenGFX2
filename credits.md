@@ -79,5 +79,7 @@ The following 4x sprites come from [SLOPenGFX 2 High Res](https://github.com/Siu
 | Left-side block and pre-signal semaphores  | None                                          |
 | Path (PBS) semaphores, both sides          | One-way sign plates centred, some widened     |
 | Toyland trees                              | Small colour changes to isolated pixels       |
+| Temperate offices, tower, mall and stadium | None                                          |
+| Temperate statues, park, headquarters      | None                                          |
 
 `ai_pipeline/check_frames.py` and the in-game test in `ai_pipeline/ingame/` are adapted from the same project.
