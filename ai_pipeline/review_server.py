@@ -507,8 +507,9 @@ class SpriteCatalog:
         return review, changed
 
     def to_look_at(self, uid: str) -> bool:
-        """Blocks of the current work, and any other whose pixels changed since its review."""
-        return self.items[uid]["changed_in_branch"] or self.review_of(uid)[1]
+        """Blocks of the current work, and any other that was put back to review or whose pixels changed since its review."""
+        review, changed = self.review_of(uid)
+        return self.items[uid]["changed_in_branch"] or changed or review.get("status") == "pending"
 
     def _open_image_cached(self, rel_from_root: str) -> Optional[Image.Image]:
         p = ROOT / rel_from_root
