@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "ai_pipeline")]
 import batch as batch_tool  # noqa: E402
 import check_sprites  # noqa: E402
-from ai_pipeline import qa  # noqa: E402
+from ai_pipeline import cargo, qa  # noqa: E402
 
 LORRY = "ogfx21_base:baseset/nml/base/base-3092-road-vehicles.pnml:spr3492"
 
@@ -102,6 +102,85 @@ class CorrectionTest(unittest.TestCase):
         background = random.random((60, 60)) < 0.4
         cell[background] = (0, 0, 255)
         self.assertTrue((np.array(batch_tool.fast_dither.fast_make_8bpp(Image.fromarray(cell), None))[background] == 0).all())
+
+
+class CargoTest(unittest.TestCase):
+    def setUp(self):
+        self.empty = np.full((40, 80, 3), (0, 0, 255), np.uint8)
+        self.empty[20:36, 4:76] = (130, 60, 40)
+        self.empty[14:26, 38:41] = (200, 200, 200)  # a post in front of the cargo
+        self.empty_mask = np.zeros((40, 80), np.uint8)
+        self.empty_mask[20:36, 60:76] = batch_tool.COMPANY_INDEX
+        self.loaded = self.empty.copy()
+        self.loaded[8:24, 20:56] = (90, 90, 95)
+        self.loaded[14:26, 38:41] = (200, 200, 200)
+        self.area = np.zeros((40, 80), bool)
+        self.area[12:24, 24:52] = True
+
+    def view(self, loaded: np.ndarray) -> tuple:
+        return *cargo.cut_cargo(self.empty, loaded, np.zeros((40, 80), np.uint8), self.area), self.empty
+
+    def test_only_the_cargo_is_kept(self):
+        drawing = self.loaded.copy()
+        drawing[30:36, 4:76] = (30, 30, 30)  # the drawing has another chassis
+        view = self.view(drawing)
+        self.assertTrue(view[2][10, 22] and not view[2][20, 39] and not view[2][30:].any())
+        self.assertTrue((cargo.put_on(self.empty, self.empty_mask, view)[0] == self.loaded).all())
+
+    def test_a_strip_of_the_vehicle_next_to_the_cargo_is_left_out(self):
+        drawing = self.loaded.copy()
+        drawing[24:26, 20:70] = (200, 200, 200)  # the drawing has the edge of the deck a little lower
+        view = cargo.cut_cargo(self.empty, drawing, np.zeros((40, 80), np.uint8), self.area, [[16, 24, 64, 3]])
+        self.assertTrue(view[2][22, 30] and not view[2][25].any() and not view[2][24:26, 58:].any())
+
+    def test_a_drawing_a_little_aside_is_moved_back(self):
+        view = self.view(cargo.shifted(self.loaded, 2, -3, (0, 0, 255)))
+        self.assertTrue((cargo.put_on(self.empty, self.empty_mask, view)[0] == self.loaded).all())
+
+    def test_a_cargo_that_hides_nearly_all_the_vehicle_stays_in_place(self):
+        self.area[:, 8:72] = True  # hardly anything of the vehicle is left outside
+        self.loaded[36:38, 74:76] = (130, 60, 40)
+        self.assertTrue((self.view(self.loaded)[0] == self.loaded).all())
+
+    def test_a_hole_in_the_cargo_can_be_filled(self):
+        self.loaded[20:24, 44:52] = (140, 70, 45)  # nearly the colour of the deck
+        nothing = np.zeros((40, 80), np.uint8)
+        self.assertFalse(cargo.cut_cargo(self.empty, self.loaded, nothing, self.area)[2][21:23, 46:50].any())
+        self.assertTrue(cargo.cut_cargo(self.empty, self.loaded, nothing, self.area, (), [[44, 20, 8, 4]])[2][20:24, 44:52].all())
+
+    def test_a_correction_of_the_vehicle_reaches_the_loaded_one(self):
+        view = self.view(self.loaded)
+        self.empty[32:36, 10:16] = (20, 20, 20)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "block.png"
+            cargo.save_layer(path, [view])
+            view = cargo.load_layer(path, [(80, 40)])[0]
+        colours, mask = cargo.put_on(self.empty, self.empty_mask, view)
+        self.assertTrue((colours[32:36, 10:16] == 20).all() and (colours[10, 22] == (90, 90, 95)).all())
+        self.assertTrue((mask[20:36, 60:76] == batch_tool.COMPANY_INDEX).all())
+        self.assertFalse(cargo.moved_away(self.empty, view))
+        self.assertTrue(cargo.moved_away(cargo.shifted(self.empty, 6, 0, (0, 0, 255)), view))
+
+
+class LoadedBlocksTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = check_sprites.SpriteCatalog(ROOT / "ai_pipeline/reviews.json")
+
+    def uid(self, block: str) -> str:
+        return next(uid for uid, item in self.catalog.items.items() if item["block_id"] == block)
+
+    def test_a_vehicle_changed_alone_is_found(self):
+        self.assertEqual(check_sprites.check_load(self.catalog, self.uid("spr3212")), [])
+        cells = check_sprites.source_cells
+
+        def with_other_wheels(catalog, uid):
+            found = cells(catalog, uid)
+            if uid == self.uid("spr3164"):
+                found[2][0][52:56, 30:40] = (20, 20, 20)
+            return found
+        with mock.patch.object(check_sprites, "source_cells", with_other_wheels):
+            self.assertIn("sprite 3: not the vehicle of spr3164", check_sprites.check_load(self.catalog, self.uid("spr3212"))[0])
 
 
 class GuideTest(unittest.TestCase):

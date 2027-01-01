@@ -17,6 +17,10 @@ company colour. "blue_details": true does so for parts that are far from the com
 leftovers of the green background off, up to 3 pixels from the edges. In `paint` only: "dark_windows": {} makes blue windows dark
 where the 1x has windows between white walls, and in the rectangles named like those of "keep_blue"; "gaps": {"4": [[[x, y], ...]]}
 makes polygons transparent.
+"load_of": "spr3164" says that a block is the loaded version of spr3164. Codex draws it from that one, and `ingest` keeps only the
+cargo of the drawing and puts it on the empty vehicle (see cargo.py). Whenever `ingest` or `paint` changes an empty vehicle, all its
+loaded versions are put together again. Look at the layer: "not_cargo": {"3": [[x, y, width, height]]} leaves out an edge of the
+vehicle that was cut out with the cargo of view 3, and "also_cargo" fills holes where the cargo has the colour of the deck. "like" only shows the other block to Codex.
 "style" is an approved block of the same sheet, or the path of a picture.
 
 Then build.py, check_sprites.py, and only then the review.
@@ -38,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "graphics"), str(ROOT / "ai_pipeline")]
 import custom_dither  # noqa: E402
 import tools as graphics_tools  # noqa: E402
-from ai_pipeline import check_frames, fast_dither, ingest_turnaround  # noqa: E402
+from ai_pipeline import cargo, check_frames, fast_dither, ingest_turnaround  # noqa: E402
 from ai_pipeline.check_sprites import blue_paint, grown  # noqa: E402
 
 BLUE, GREEN, WHITE = (0, 0, 255), (0, 255, 0), (255, 255, 255)
@@ -88,6 +92,18 @@ class Batch:
         if len(boxes) != self.columns * self.rows:
             sys.exit(f"{block}: {len(boxes)} sprites, but the grid of the batch holds {self.columns * self.rows}")
         return boxes
+
+    def drawn_from(self, block: str) -> str | None:
+        """The empty version of a loaded vehicle."""
+        return self.blocks[block].get("load_of") or self.blocks[block].get("like")
+
+    def loads_of(self, blocks: list) -> list:
+        """The loaded versions of these blocks that have their cargo already."""
+        return [block for block, description in self.blocks.items() if description.get("load_of") in blocks and (cargo.FOLDER / f"{block}.png").is_file()]
+
+    def areas(self, block: str) -> list:
+        """Where its sprites are in the 4x sheet."""
+        return [(slice(top * 4, (top + height) * 4), slice(left * 4, (left + width) * 4)) for left, top, width, height in self.boxes(block)]
 
     def takes_company_colour(self, block: str) -> bool:
         return self.blocks[block].get("company", self.settings.get("company", True))
@@ -163,7 +179,7 @@ def prepare(batch: Batch, blocks: list) -> None:
     for block in blocks:
         on_grid(batch, [batch.small_cell(box) for box in batch.boxes(block)], BLUE).save(batch.work / "guides" / f"{block}.png")
         description = batch.blocks[block]
-        like = batch.settings["like"] if description.get("like") else ""
+        like = batch.settings["like"] if batch.drawn_from(block) else ""
         text = template.replace("{like}", like)
         for name, words in {**batch.settings.get("defaults", {}), **description}.items():  # {subject} and whatever else the prompt asks for
             text = text.replace(f"{{{name}}}", str(words))
@@ -174,7 +190,7 @@ def prepare(batch: Batch, blocks: list) -> None:
 def draw(batch: Batch, block: str, output: Path, style: Path) -> str:
     """Have Codex draw one block; returns what went wrong, or nothing."""
     pictures = [batch.work / "guides" / f"{block}.png", style]
-    like = batch.blocks[block].get("like")
+    like = batch.drawn_from(block)
     if like:
         pictures.append(batch.raw_path(like))
     prompt = (batch.work / "prompts" / f"{block}.txt").read_text(encoding="utf-8").replace("{output}", output.as_posix())
@@ -194,10 +210,10 @@ def generate(batch: Batch, blocks: list, tries: int, jobs: int) -> None:
     styles = {block: style_picture(batch, block) for block in blocks}
     failed = 0
     # A loaded vehicle is drawn from its empty version, which must exist first.
-    for wave in ([block for block in blocks if not batch.blocks[block].get("like")], [block for block in blocks if batch.blocks[block].get("like")]):
+    for wave in ([block for block in blocks if not batch.drawn_from(block)], [block for block in blocks if batch.drawn_from(block)]):
         tasks = []
         for block in wave:
-            like = batch.blocks[block].get("like")
+            like = batch.drawn_from(block)
             if like and not batch.raw_path(like).is_file():
                 print(f"{block}: the drawing of {like} is missing")
                 failed += 1
@@ -306,7 +322,7 @@ def cells_of(batch: Batch, block: str) -> list:
     if enlarged > 1.05:
         print(f"{block}: a view of the drawing must be enlarged {enlarged:.2f} times, it will be blurred")
     corrections = [height_correction(*pair) for pair in zip(vehicles, small_cells)]
-    empty = description.get("like")
+    empty = batch.drawn_from(block)
     if empty and batch.raw_path(empty).is_file():  # loaded and empty: the same cab, so the same correction
         empty_cells = [batch.small_cell(box) for box in batch.boxes(empty)]
         corrections = [height_correction(*pair) for pair in zip(vehicles_of(batch, empty), empty_cells)]
@@ -397,8 +413,38 @@ def without_green(cell: np.ndarray, mask: np.ndarray, distance: int) -> None:
     mask[greenish] = mask[rows, columns]
 
 
+def cut_loads(batch: Batch, blocks: list, sheet: np.ndarray, mask: np.ndarray) -> None:
+    """Keep the cargo of freshly ingested loaded vehicles as a layer."""
+    small_indices = np.array(Image.open(ROOT / f"{batch.settings['sheet_1x']}_8bpp.png"))
+    for block in blocks:
+        empty = batch.blocks[block]["load_of"]
+        views = []
+        left_out, added = (batch.blocks[block].get(word, {}) for word in ("not_cargo", "also_cargo"))
+        for number, (small_empty, small_loaded, empty_area, area) in enumerate(zip(batch.boxes(empty), batch.boxes(block), batch.areas(empty), batch.areas(block)), 1):
+            one, other = (small_indices[top:top + height, left:left + width] for left, top, width, height in (small_empty, small_loaded))
+            if one.shape != other.shape:
+                sys.exit(f"{block}: its sprites do not have the size of those of {empty}")
+            where = np.kron(one != other, np.ones((4, 4), bool))
+            views.append((*cargo.cut_cargo(sheet[empty_area], sheet[area], mask[area], where, left_out.get(str(number), []), added.get(str(number), [])), sheet[empty_area]))
+        cargo.save_layer(cargo.FOLDER / f"{block}.png", views)
+
+
+def put_loads_on(batch: Batch, blocks: list, sheet: np.ndarray, mask: np.ndarray) -> None:
+    """Make loaded vehicles from the empty ones and their cargo."""
+    for block in blocks:
+        empty_areas, areas = batch.areas(batch.blocks[block]["load_of"]), batch.areas(block)
+        views = cargo.load_layer(cargo.FOLDER / f"{block}.png", [(width * 4, height * 4) for _, _, width, height in batch.boxes(block)])
+        moved = [str(number) for number, (area, view) in enumerate(zip(empty_areas, views), 1) if cargo.moved_away(sheet[area], view)]
+        for empty_area, area, view in zip(empty_areas, areas, views):
+            sheet[area], mask[area] = cargo.put_on(sheet[empty_area], mask[empty_area], view)
+        print(f"{block}: put together from {batch.blocks[block]['load_of']} and its cargo" + (f". LOOK at views {', '.join(moved)}: the vehicle changed next to the cargo" if moved else ""))
+
+
 def paint(batch: Batch, blocks: list) -> None:
     """Correct finished sprites: the light and dark blue edges of the paint take the company colour; eyes and windows keep theirs."""
+    loaded = [block for block in blocks if "load_of" in batch.blocks[block]]
+    if loaded:
+        sys.exit(f"{', '.join(loaded)}: paint the empty vehicle, its loaded versions follow")
     sheet_path, mask_path = Path(f"{batch.large_stem}_32bpp.png"), Path(f"{batch.large_stem}_palmask.png")
     sheet, mask_picture = np.array(Image.open(sheet_path).convert("RGB")), Image.open(mask_path)
     mask, small_indices = np.array(mask_picture), np.array(Image.open(ROOT / f"{batch.settings['sheet_1x']}_8bpp.png"))
@@ -419,7 +465,9 @@ def paint(batch: Batch, blocks: list) -> None:
                     windows[y:y + window_height, x:x + window_width] = True
                 darken_windows(sheet[area], mask[area], windows)
                 keep_off_company_colour(sheet[area], mask[area])
-    if any(word in batch.blocks[block] for block in blocks for word in ("gaps", "green_rims", "dark_windows")):
+    loads = batch.loads_of(blocks)
+    put_loads_on(batch, loads, sheet, mask)
+    if loads or any(word in batch.blocks[block] for block in blocks for word in ("gaps", "green_rims", "dark_windows")):
         Image.fromarray(sheet).save(sheet_path)
     finished = Image.fromarray(mask)
     finished.putpalette(mask_picture.getpalette())
@@ -468,6 +516,9 @@ def ingest(batch: Batch, blocks: list) -> None:
                     sys.exit(f"{block}, view {number}: no blue at {place}")
             if batch.takes_company_colour(block):
                 keep_off_company_colour(sheet[area], mask[area])
+    drawn_loads = [block for block in blocks if "load_of" in batch.blocks[block]]
+    cut_loads(batch, drawn_loads, sheet, mask)
+    put_loads_on(batch, [block for block in batch.blocks if block in drawn_loads or block in batch.loads_of(blocks)], sheet, mask)
     Image.fromarray(sheet).save(sheet_path)
     mask_picture = Image.fromarray(mask)
     mask_picture.putpalette(graphics_tools.openttd_palette_image().getpalette())

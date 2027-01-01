@@ -21,6 +21,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "graphics")]
+from ai_pipeline import cargo  # noqa: E402
 from ai_pipeline.check_frames import WHITE_SHARE  # noqa: E402
 from ai_pipeline.ingest_turnaround import tight_bbox  # noqa: E402
 from ai_pipeline.review_server import SpriteCatalog, source_sheet  # noqa: E402
@@ -199,6 +200,40 @@ def check_source(catalog: SpriteCatalog, item: dict, number: int, sprite: Sprite
     return found
 
 
+def source_cells(catalog: SpriteCatalog, uid: str) -> list:
+    """(colours, palette mask) of every sprite of a block in its source sheets."""
+    item = catalog.items[uid]
+    source = source_sheet(item["hd_png"])
+    sheet, mask = np.array(catalog._open_image_cached(source).convert("RGB")), np.array(catalog._open_image_cached(source.replace("_32bpp.png", "_palmask.png")))
+    areas = [(slice(box["y"], box["y"] + box["h"]), slice(box["x"], box["x"] + box["w"])) for box in item["boxes_4x"]]
+    return [(sheet[area], mask[area]) for area in areas]
+
+
+def check_load(catalog: SpriteCatalog, uid: str) -> list:
+    """A loaded vehicle must be exactly its empty version with the cargo on top."""
+    block = catalog.items[uid]["block_id"]
+    empty = cargo.loads().get(block)
+    path = cargo.FOLDER / f"{block}.png"
+    if empty is None:
+        return []
+    if not path.is_file():
+        return [f"no {path.name} in ai_pipeline/cargo: ingest the block"]
+    empty_uid = next(other for other, item in catalog.items.items() if item["block_id"] == empty)
+    loaded_cells, empty_cells = source_cells(catalog, uid), source_cells(catalog, empty_uid)
+    try:
+        views = cargo.load_layer(path, [(mask.shape[1], mask.shape[0]) for _, mask in loaded_cells])
+    except ValueError as error:
+        return [str(error)]
+    found = []
+    for number, ((colours, mask), (empty_colours, empty_mask), view) in enumerate(zip(loaded_cells, empty_cells, views), 1):
+        wanted_colours, wanted_mask = cargo.put_on(empty_colours, empty_mask, view)
+        if (wanted_colours != colours).any() or (wanted_mask != mask).any():
+            found.append(f"sprite {number}: not the vehicle of {empty}, ingest or paint that one again")
+        elif cargo.moved_away(empty_colours, view):
+            found.append(f"sprite {number}: {empty} changed next to the cargo, look whether it still fits")
+    return found
+
+
 def check_block(catalog: SpriteCatalog, uid: str) -> tuple:
     """(sprites, {kind: messages}) of one block."""
     item = catalog.items[uid]
@@ -207,6 +242,9 @@ def check_block(catalog: SpriteCatalog, uid: str) -> tuple:
     for number, sprite in enumerate(sprites):
         for kind, message in check_sprite(sprite, item["category"]) + check_source(catalog, item, number, sprite):
             problems.setdefault(kind, []).append(f"sprite {number + 1}: {message}")
+    wrong_load = check_load(catalog, uid)
+    if wrong_load:
+        problems["cargo"] = wrong_load
     if item["category"].startswith("Vehicles") and len(sprites) == 8:
         for number in range(4):
             one, other = sprites[number], sprites[number + 4]
