@@ -306,6 +306,16 @@ class CatalogTest(unittest.TestCase):
                 self.catalog.set_review(LORRY, {"status": status, "image": self.catalog.image_of(LORRY)})
                 self.assertEqual(self.catalog.to_look_at(LORRY), shown)
 
+    def test_a_block_put_back_without_a_note_stays_in_the_list(self):
+        nothing_said = {"status": "pending", "tags": [], "note": ""}
+        with mock.patch.dict(self.catalog.items[LORRY], changed_in_branch=False):
+            self.catalog.set_review(LORRY, {"status": "approved", "image": self.catalog.image_of(LORRY)})
+            self.catalog.record_decision(LORRY, nothing_said)
+            self.assertTrue(self.catalog.to_look_at(LORRY))
+            self.catalog.set_review(LORRY, None)
+            self.catalog.record_decision(LORRY, nothing_said)  # never reviewed: nothing to remember
+            self.assertFalse(self.catalog.to_look_at(LORRY))
+
     def test_only_the_changed_block_loses_its_approval(self):
         before = {block: self.catalog.image_of(LORRY.replace("spr3492", block)) for block in ("spr3492", "spr3508")}
         sheet = check_sprites.source_sheet(self.catalog.items[LORRY]["hd_png"])

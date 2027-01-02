@@ -456,6 +456,13 @@ class SpriteCatalog:
             write_json(self.reviews_path, reviews)
             self.reviews = reviews
 
+    def record_decision(self, uid: str, review: dict) -> None:
+        """Store what the reviewer chose. A block put back to review keeps its entry, or it would leave the list once committed."""
+        nothing_said = review["status"] == "pending" and not review["note"] and not review["tags"]
+        if nothing_said and uid not in self.reviews:
+            return
+        self.set_review(uid, {**review, "updated_at": datetime.now(timezone.utc).isoformat()})
+
     def _sheets_to_fingerprint(self, uid: str) -> List[str]:
         """Source sheets of a block: they do not change when only the build runs again."""
         item = self.items[uid]
@@ -1522,10 +1529,7 @@ def make_handler(catalog: SpriteCatalog, own_port: int = 8765):
                 if not 0 < length <= MAX_BODY_SIZE:
                     raise ValueError("Empty or too large request")
                 uid, review = checked_review(json.loads(self.rfile.read(length).decode("utf-8")), catalog)
-                if review["status"] == "pending" and not review["note"] and not review["tags"]:
-                    catalog.set_review(uid, None)
-                else:
-                    catalog.set_review(uid, {**review, "updated_at": datetime.now(timezone.utc).isoformat()})
+                catalog.record_decision(uid, review)
                 remember_for_exams(catalog, uid, review)
                 self._send_json({"ok": True, "review": catalog.review_of(uid)[0], "needs_rereview": catalog.review_of(uid)[1]})
             except Exception as exc:
