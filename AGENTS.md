@@ -95,6 +95,10 @@ For every `base_graphics`, `replace`, `replacenew`, or `spriteset` block using a
 // With 1CC/2CC, recolouring, or palette animation:
 #ez alternative_sprites(sprXXX, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/.../256/..._8bpp.png") { template_xxx(..., 4) }
 #32 #ez alternative_sprites(sprXXX, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/.../256/..._rm32bpp.png", "../graphics/.../256/..._8bpp.png") { template_xxx(..., 4) }
+
+// Icons where only the water moves: true colours, with a mask that holds the animated pixels alone (index 0 elsewhere).
+// The strongest channel of the masked pixels is their brightness in the game, 128 being neutral.
+#32 #ez alternative_sprites(sprXXX, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/..._bt32bpp.png", "../graphics/icons/4/..._palmask.png") { template_xxx(4) }
 ```
 
 ---

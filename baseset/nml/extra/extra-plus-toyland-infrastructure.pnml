@@ -7,3 +7,7 @@ replace spr2022_toyland(2022, "../graphics/terrain/64/toyland_towntiles_8bpp.png
 ////4310 cargo icon, replace tropical water with toyland cola
 replace spr4310_toyland(4310, "../graphics/icons/1/icons_cargo_8bpp.png") { template_sprite_matrix_nocrop(10, 10, 0, 0, 27, 0, 1) }
 alternative_sprites(spr4310_toyland, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/icons_cargo_8bpp.png") { template_sprite_matrix_nocrop(10, 10, 0, 0, 27, 0, 2) }
+#ez alternative_sprites(spr4310_toyland, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/icons_cargo_8bpp.png") { template_sprite_matrix_nocrop(10, 10, 0, 0, 27, 0, 4) }
+#32 #ez alternative_sprites(spr4310_toyland, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/icons/1/icons_cargo_bt32bpp.png") { template_sprite_matrix_nocrop(10, 10, 0, 0, 27, 0, 1) }
+#32 #ez alternative_sprites(spr4310_toyland, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "../graphics/icons/2/icons_cargo_bt32bpp.png") { template_sprite_matrix_nocrop(10, 10, 0, 0, 27, 0, 2) }
+#32 #ez alternative_sprites(spr4310_toyland, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/icons_cargo_bt32bpp.png") { template_sprite_matrix_nocrop(10, 10, 0, 0, 27, 0, 4) }

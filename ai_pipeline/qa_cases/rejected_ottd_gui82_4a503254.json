@@ -1,0 +1,19 @@
+{
+  "subject": "OTTD_GUI 82-83 road autoroad icon and cursor",
+  "category": "GUI - Icons & Elements",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-openttd-gui.pnml:ottd_gui82",
+  "image": "4a503254d73329ed",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        1
+      ],
+      "kinds": [],
+      "note": "Why the white line in the center"
+    }
+  ],
+  "sprites": 1
+}

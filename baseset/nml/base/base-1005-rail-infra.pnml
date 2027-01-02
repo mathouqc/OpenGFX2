@@ -101,6 +101,10 @@ template template_spr1251(z) {
 }
 base_graphics spr1251(1251, "../graphics/icons/1/icons_20px_8bpp.png") { template_spr1251(1) }
 alternative_sprites(spr1251, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/icons_20px_8bpp.png") { template_spr1251(2) }
+#ez alternative_sprites(spr1251, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/icons_20px_8bpp.png") { template_spr1251(4) }
+#32 #ez alternative_sprites(spr1251, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/icons/1/icons_20px_rm32bpp.png", "../graphics/icons/1/icons_20px_8bpp.png") { template_spr1251(1) }
+#32 #ez alternative_sprites(spr1251, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "../graphics/icons/2/icons_20px_rm32bpp.png", "../graphics/icons/2/icons_20px_8bpp.png") { template_spr1251(2) }
+#32 #ez alternative_sprites(spr1251, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/icons_20px_bt32bpp.png") { template_spr1251(4) }
 
 //1263-1274 rail gui cursors
 base_graphics spr1263(1263, "../graphics/cursors/1/pygen/default_8bpp.png") {
@@ -131,6 +135,10 @@ template template_spr1291(z) {
 }
 base_graphics spr1291(1291, "../graphics/icons/1/icons_20px_8bpp.png") { template_spr1291(1) }
 alternative_sprites(spr1291, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/icons_20px_8bpp.png") { template_spr1291(2) }
+#ez alternative_sprites(spr1291, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/icons_20px_8bpp.png") { template_spr1291(4) }
+#32 #ez alternative_sprites(spr1291, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/icons/1/icons_20px_rm32bpp.png", "../graphics/icons/1/icons_20px_8bpp.png") { template_spr1291(1) }
+#32 #ez alternative_sprites(spr1291, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "../graphics/icons/2/icons_20px_rm32bpp.png", "../graphics/icons/2/icons_20px_8bpp.png") { template_spr1291(2) }
+#32 #ez alternative_sprites(spr1291, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/icons_20px_bt32bpp.png") { template_spr1291(4) }
 //1292-1293 signal cursors
 base_graphics spr1292(1292, "../graphics/cursors/1/pygen/default_8bpp.png") {
     template_cursor_matrix(0, 5, 1) // signal 1/2
@@ -143,6 +151,10 @@ template template_spr1294(z) {
 }
 base_graphics spr1294(1294, "../graphics/icons/1/icons_20px_8bpp.png") { template_spr1294(1) }
 alternative_sprites(spr1294, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/icons_20px_8bpp.png") { template_spr1294(2) }
+#ez alternative_sprites(spr1294, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/icons_20px_8bpp.png") { template_spr1294(4) }
+#32 #ez alternative_sprites(spr1294, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/icons/1/icons_20px_rm32bpp.png", "../graphics/icons/1/icons_20px_8bpp.png") { template_spr1294(1) }
+#32 #ez alternative_sprites(spr1294, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "../graphics/icons/2/icons_20px_rm32bpp.png", "../graphics/icons/2/icons_20px_8bpp.png") { template_spr1294(2) }
+#32 #ez alternative_sprites(spr1294, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/icons_20px_bt32bpp.png") { template_spr1294(4) }
 //1296-1297 rail and road depot cursors
 base_graphics spr1296(1296, "../graphics/cursors/1/pygen/default_8bpp.png") {
     template_cursor_matrix(0, 8, 1) // rail
@@ -155,6 +167,10 @@ template template_spr1298(z) {
 }
 base_graphics spr1298(1298, "../graphics/icons/1/icons_20px_8bpp.png") { template_spr1298(1) }
 alternative_sprites(spr1298, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/icons_20px_8bpp.png") { template_spr1298(2) }
+#ez alternative_sprites(spr1298, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/icons_20px_8bpp.png") { template_spr1298(4) }
+#32 #ez alternative_sprites(spr1298, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/icons/1/icons_20px_rm32bpp.png", "../graphics/icons/1/icons_20px_8bpp.png") { template_spr1298(1) }
+#32 #ez alternative_sprites(spr1298, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "../graphics/icons/2/icons_20px_rm32bpp.png", "../graphics/icons/2/icons_20px_8bpp.png") { template_spr1298(2) }
+#32 #ez alternative_sprites(spr1298, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/icons_20px_bt32bpp.png") { template_spr1298(4) }
 //1300 rail station cursor
 base_graphics spr1300(1300, "../graphics/cursors/1/pygen/default_8bpp.png") {
     template_cursor_matrix(8, 8, 1) // rail

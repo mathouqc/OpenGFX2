@@ -1,0 +1,19 @@
+{
+  "subject": "town icon",
+  "category": "GUI - Icons & Elements",
+  "origin": "rejected by the user",
+  "block": "ogfx21_base:baseset/nml/base/base-4077-gui-toolbar-pointer.pnml:spr4077",
+  "image": "d0573a9fccb4bf8a",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        1
+      ],
+      "kinds": [],
+      "note": "Maybe the road should not have a black outline bottom left and right"
+    }
+  ],
+  "sprites": 1
+}

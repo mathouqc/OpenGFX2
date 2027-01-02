@@ -4,6 +4,10 @@ template template_spr555(z) {
 }
 base_graphics spr555( 555, "../graphics/icons/1/icons_20px_8bpp.png") { template_spr555(1) }
 alternative_sprites(spr555, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/icons_20px_8bpp.png") { template_spr555(2) }
+#ez alternative_sprites(spr555, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/icons_20px_8bpp.png") { template_spr555(4) }
+#32 #ez alternative_sprites(spr555, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/icons/1/icons_20px_rm32bpp.png", "../graphics/icons/1/icons_20px_8bpp.png") { template_spr555(1) }
+#32 #ez alternative_sprites(spr555, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "../graphics/icons/2/icons_20px_rm32bpp.png", "../graphics/icons/2/icons_20px_8bpp.png") { template_spr555(2) }
+#32 #ez alternative_sprites(spr555, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/icons_20px_bt32bpp.png") { template_spr555(4) }
 
 //556 build desert cursor
 base_graphics spr556( 556, "../graphics/cursors/1/pygen/default_8bpp.png") {

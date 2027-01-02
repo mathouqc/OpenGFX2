@@ -1,0 +1,19 @@
+{
+  "subject": "signal, depot and station gui elements",
+  "category": "GUI - Icons & Elements",
+  "origin": "rejected by the user",
+  "block": "ogfx21_base:baseset/nml/base/base-1005-rail-infra.pnml:spr1298",
+  "image": "103d01e39d175fd2",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        1
+      ],
+      "kinds": [],
+      "note": "Sprite 2 rails maybe should extend further"
+    }
+  ],
+  "sprites": 2
+}

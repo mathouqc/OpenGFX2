@@ -113,3 +113,7 @@ template template_spr2594(z) {
 }
 base_graphics spr2594(2594, "../graphics/icons/1/bridges_8bpp.png") { template_spr2594(1) }
 alternative_sprites(spr2594, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/bridges_8bpp.png") { template_spr2594(2) }
+#ez alternative_sprites(spr2594, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/bridges_8bpp.png") { template_spr2594(4) }
+#32 #ez alternative_sprites(spr2594, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/icons/1/bridges_bt32bpp.png") { template_spr2594(1) }
+#32 #ez alternative_sprites(spr2594, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "../graphics/icons/2/bridges_bt32bpp.png") { template_spr2594(2) }
+#32 #ez alternative_sprites(spr2594, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/bridges_bt32bpp.png") { template_spr2594(4) }

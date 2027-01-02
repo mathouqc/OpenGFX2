@@ -1,0 +1,19 @@
+{
+  "subject": "OTTD_GUI 69-70 maglev autorail icon and cursor",
+  "category": "GUI - Icons & Elements",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-openttd-gui.pnml:ottd_gui69",
+  "image": "2fa540c9337708ff",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        1
+      ],
+      "kinds": [],
+      "note": "Doesn't look good"
+    }
+  ],
+  "sprites": 1
+}

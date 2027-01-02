@@ -30,3 +30,7 @@ template template_spr4297(z) {
 }
 base_graphics spr4297( 4297, "../graphics/icons/1/icons_cargo_8bpp.png") { template_spr4297(1) }
 alternative_sprites(spr4297, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/icons_cargo_8bpp.png") { template_spr4297(2) }
+#ez alternative_sprites(spr4297, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/icons_cargo_8bpp.png") { template_spr4297(4) }
+#32 #ez alternative_sprites(spr4297, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/icons/1/icons_cargo_bt32bpp.png") { template_spr4297(1) }
+#32 #ez alternative_sprites(spr4297, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP, "../graphics/icons/2/icons_cargo_bt32bpp.png") { template_spr4297(2) }
+#32 #ez alternative_sprites(spr4297, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/icons/4/icons_cargo_bt32bpp.png") { template_spr4297(4) }

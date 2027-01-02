@@ -1,0 +1,19 @@
+{
+  "subject": "OTTD_GUI 88-89 canal icon and cursor",
+  "category": "GUI - Icons & Elements",
+  "origin": "rejected by the user",
+  "block": "ogfx2e_extra:baseset/nml/extra/extra-openttd-gui.pnml:ottd_gui88",
+  "image": "bce3114af81cccbe",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        1
+      ],
+      "kinds": [],
+      "note": "Missing animation"
+    }
+  ],
+  "sprites": 1
+}
