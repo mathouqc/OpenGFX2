@@ -1,0 +1,19 @@
+{
+  "subject": "house 4",
+  "category": "Towns & Houses",
+  "origin": "rejected by the user",
+  "block": "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4605",
+  "image": "92ff4ecdfe8a0d49",
+  "tags": [],
+  "date": "2027-01-01",
+  "defects": [
+    {
+      "views": [
+        3
+      ],
+      "kinds": [],
+      "note": "Il manque un beam sur le sprite 2"
+    }
+  ],
+  "sprites": 3
+}

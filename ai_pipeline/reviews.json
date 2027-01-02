@@ -4051,14 +4051,6 @@
     "image": "867595166e95718c",
     "updated_at": "2027-01-01T23:23:37.034608+00:00"
   },
-  "ogfx21_base:baseset/nml/base/base-2603-hq.pnml:spr2603": {
-    "status": "approved",
-    "tags": [],
-    "note": "",
-    "sprite_idx": 1,
-    "image": "40e0e299571afbed",
-    "updated_at": "2027-01-01T23:23:38.015766+00:00"
-  },
   "ogfx21_base:baseset/nml/base/base-2603-hq.pnml:spr2632": {
     "status": "approved",
     "tags": [],
@@ -4090,5 +4082,605 @@
     "sprite_idx": 1,
     "image": "2dbd6190cae13093",
     "updated_at": "2027-01-01T23:23:41.655117+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-1440-houses.pnml:spr1440": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "87267f40a5a7179f",
+    "updated_at": "2027-01-02T01:40:07.906896+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-1440-houses.pnml:spr1566": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "be62c4b8efe10ae3",
+    "updated_at": "2027-01-02T00:23:14.526974+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-1440-houses.pnml:spr1567": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "7f631bc8f3c64422",
+    "updated_at": "2027-01-02T00:23:15.706671+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-1440-houses.pnml:spr1568": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "4fb2ab7f3f26c8ee",
+    "updated_at": "2027-01-02T00:23:16.631539+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-1440-houses.pnml:spr1569": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "71e69846d99bd0eb",
+    "updated_at": "2027-01-02T00:23:17.678484+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4418": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "f65c32180eb5ee29",
+    "updated_at": "2027-01-02T00:23:18.680392+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4419": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "d33e762b6f1b3936",
+    "updated_at": "2027-01-02T00:23:19.454680+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4420": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "87724706447dbcf6",
+    "updated_at": "2027-01-02T00:23:20.354081+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4423": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "dc158871c8b50622",
+    "updated_at": "2027-01-02T00:23:21.580634+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4424": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "9642872c17d37de5",
+    "updated_at": "2027-01-02T00:23:22.288675+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4427": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "80db721a7872b9eb",
+    "updated_at": "2027-01-02T00:23:23.445149+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4428": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "5fb4795fb6b56808",
+    "updated_at": "2027-01-02T00:23:24.261212+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4429": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "14c294de54287d62",
+    "updated_at": "2027-01-02T00:23:24.890528+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4433": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "e91d4afce47652a5",
+    "updated_at": "2027-01-02T00:23:26.381309+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4434": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "c9888e34594a90a3",
+    "updated_at": "2027-01-02T00:23:27.070442+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4435": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "729788ef0407af2f",
+    "updated_at": "2027-01-02T00:23:27.701943+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4438": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "23bac7d27d4518f0",
+    "updated_at": "2027-01-02T00:23:28.259994+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4439": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "b93aa190a9b1d763",
+    "updated_at": "2027-01-02T00:23:28.846774+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4442": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "e960626703cb0872",
+    "updated_at": "2027-01-02T00:23:29.506483+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4443": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "98111f22f1a2e01d",
+    "updated_at": "2027-01-02T00:23:30.088470+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4446": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "7b67be0d8bca2419",
+    "updated_at": "2027-01-02T00:23:31.675031+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4448": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "b3fe93d2eee35a03",
+    "updated_at": "2027-01-02T00:23:35.450996+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4451": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "ff8b05443faa75dc",
+    "updated_at": "2027-01-02T00:23:36.347357+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4452": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "2911072c92033c26",
+    "updated_at": "2027-01-02T00:23:37.736524+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4453": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "bd7fff14ff9f5c9a",
+    "updated_at": "2027-01-02T00:23:38.804968+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4454": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "12380a0c1bdd7214",
+    "updated_at": "2027-01-02T00:23:39.599889+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4457": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "ad08e1a5c199c63f",
+    "updated_at": "2027-01-02T00:23:40.352199+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4458": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "eecc8169f2ae36db",
+    "updated_at": "2027-01-02T00:23:41.130015+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4459": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "d7260166da5d068d",
+    "updated_at": "2027-01-02T00:23:41.822024+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4462": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "63c4322ee7e450b0",
+    "updated_at": "2027-01-02T00:23:45.294152+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4463": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "0d53a4c9022d2d32",
+    "updated_at": "2027-01-02T00:23:45.985435+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4464": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "6979372e6b82a313",
+    "updated_at": "2027-01-02T00:23:46.875025+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4466": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "ad3e3510fd977473",
+    "updated_at": "2027-01-02T00:23:47.659238+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4467": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "f9855974093a8be2",
+    "updated_at": "2027-01-02T00:23:48.372041+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4470": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "2a62597b07002dd7",
+    "updated_at": "2027-01-02T00:23:49.092018+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4471": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "088e20086ea3aecb",
+    "updated_at": "2027-01-02T00:23:49.776974+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4477": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "8cdcfd3489bdaf46",
+    "updated_at": "2027-01-02T00:23:50.443050+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4480": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "21b24b4804a9d7f9",
+    "updated_at": "2027-01-02T00:23:51.045543+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4483": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "21b24b4804a9d7f9",
+    "updated_at": "2027-01-02T00:23:52.366882+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4484": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "f09bcdca6d0eb75e",
+    "updated_at": "2027-01-02T00:23:53.141851+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4485": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "604b77b17285fedd",
+    "updated_at": "2027-01-02T00:23:54.442445+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4487": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "3d9f939985ccaf43",
+    "updated_at": "2027-01-02T00:23:55.791126+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4569": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "84172a3400e6e904",
+    "updated_at": "2027-01-02T00:23:57.451155+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4570": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "ee5bee6eb662501d",
+    "updated_at": "2027-01-02T00:23:58.350274+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4571": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "b4ca818848d241e3",
+    "updated_at": "2027-01-02T00:23:59.245122+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4572": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "5eef46e9caaa3d08",
+    "updated_at": "2027-01-02T00:24:04.127248+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4573": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "d1301581e771e708",
+    "updated_at": "2027-01-02T00:24:04.810209+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4574": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "958b8d1bf85e8a33",
+    "updated_at": "2027-01-02T00:24:08.847756+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4575": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "97081e765387222f",
+    "updated_at": "2027-01-02T00:24:10.358820+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4576": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "9814b55e8bded625",
+    "updated_at": "2027-01-02T00:24:11.590778+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4577": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "0e47ab6b5d5aeeeb",
+    "updated_at": "2027-01-02T00:24:14.629416+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4579": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "68592530a9790f2a",
+    "updated_at": "2027-01-02T00:24:16.500860+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4580": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "c19f207cd17c582f",
+    "updated_at": "2027-01-02T00:24:17.302450+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4581": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "daa05be3ff68885a",
+    "updated_at": "2027-01-02T00:24:18.722635+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4582": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "63bab3c0577a0bb0",
+    "updated_at": "2027-01-02T00:24:20.290515+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4583": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "b3231bcdcf4410aa",
+    "updated_at": "2027-01-02T00:24:23.160319+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4585": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "1268b7d677203068",
+    "updated_at": "2027-01-02T00:24:24.926585+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4586": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "19cb9e437c30a152",
+    "updated_at": "2027-01-02T00:24:27.924366+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4597": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 3,
+    "image": "cb249f4fe80db938",
+    "updated_at": "2027-01-02T00:24:31.732701+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4604": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "769ff37db84bd608",
+    "updated_at": "2027-01-02T00:24:35.109190+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4614": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "72b0eb6839b380d6",
+    "updated_at": "2027-01-02T01:10:59.624867+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4620": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "92dc9cc57d21abc3",
+    "updated_at": "2027-01-02T01:11:16.242039+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4447": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "4066be1e6cfed352",
+    "updated_at": "2027-01-02T01:12:37.321309+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4430": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "bde5190335eb9aed",
+    "updated_at": "2027-01-02T01:18:51.758858+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4460": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "26343673b6d0c4ae",
+    "updated_at": "2027-01-02T01:19:07.667302+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4481": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "f98bdc9de0088d03",
+    "updated_at": "2027-01-02T01:19:15.475746+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4404-houses-town-snow.pnml:spr4578": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "6f0f75f7f3bf5cf4",
+    "updated_at": "2027-01-02T01:19:18.233070+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4601": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "5d627abdf3ef9025",
+    "updated_at": "2027-01-02T01:19:42.616296+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4608": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "405af5df37ff1c41",
+    "updated_at": "2027-01-02T01:20:24.939814+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4623": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 2,
+    "image": "f935248dd6bba979",
+    "updated_at": "2027-01-02T01:20:38.468490+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-2603-hq.pnml:spr2603": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 0,
+    "image": "b2e02c3c98321ed4",
+    "updated_at": "2027-01-02T01:40:32.115200+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4588": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 8,
+    "image": "91b81bbad4b679dc",
+    "updated_at": "2027-01-02T01:41:07.460000+00:00"
+  },
+  "ogfx21_base:baseset/nml/base/base-4588-houses-tropic.pnml:spr4605": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 1,
+    "image": "c9416fe0cfc24b47",
+    "updated_at": "2027-01-02T02:06:21.061062+00:00"
+  },
+  "ogfx2c_arctic:baseset/nml/arctic/arctic-0269-hq.pnml:spr269": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 14,
+    "image": "57cdd0fbd32814d6",
+    "updated_at": "2027-01-02T02:06:31.898012+00:00"
+  },
+  "ogfx2h_tropical:baseset/nml/tropical/tropical-0257-hq.pnml:spr257": {
+    "status": "approved",
+    "tags": [],
+    "note": "",
+    "sprite_idx": 14,
+    "image": "bfe62784cdf1d25f",
+    "updated_at": "2027-01-02T02:06:43.149937+00:00"
   }
 }

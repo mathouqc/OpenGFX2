@@ -1,0 +1,19 @@
+{
+  "subject": "headquarters",
+  "category": "Objects & Company HQ",
+  "origin": "rejected by the user",
+  "block": "ogfx2h_tropical:baseset/nml/tropical/tropical-0257-hq.pnml:spr257",
+  "image": "7647e047f353ec81",
+  "tags": [],
+  "date": "2027-01-01",
+  "defects": [
+    {
+      "views": [
+        14
+      ],
+      "kinds": [],
+      "note": "Peut-être une ligne de trop sur sprite 10 et 14"
+    }
+  ],
+  "sprites": 15
+}

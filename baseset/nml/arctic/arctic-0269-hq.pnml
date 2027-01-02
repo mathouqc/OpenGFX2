@@ -6,3 +6,5 @@ template template_spr269(z) {
 }
 base_graphics spr269(269, "../graphics/towns/arctic/64/pygen/hqs_combo_tiles_8bpp.png") { template_spr269(1) }
 #32 alternative_sprites(spr269, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/hqs_combo_tiles_rm32bpp.png", "../graphics/towns/arctic/64/pygen/hqs_combo_tiles_8bpp.png") { template_spr269(1) }
+#ez alternative_sprites(spr269, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/hqs_combo_tiles_8bpp.png") { template_spr269(4) }
+#32 #ez alternative_sprites(spr269, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/hqs_combo_tiles_rm32bpp.png", "../graphics/towns/arctic/256/pygen/hqs_combo_tiles_8bpp.png") { template_spr269(4) }

@@ -6,3 +6,5 @@ template template_spr257(z) {
 }
 base_graphics spr257(257, "../graphics/towns/tropical/64/pygen/hqs_combo_tiles_8bpp.png") { template_spr257(1) }
 #32 alternative_sprites(spr257, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/hqs_combo_tiles_rm32bpp.png", "../graphics/towns/tropical/64/pygen/hqs_combo_tiles_8bpp.png") { template_spr257(1) }
+#ez alternative_sprites(spr257, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/hqs_combo_tiles_8bpp.png") { template_spr257(4) }
+#32 #ez alternative_sprites(spr257, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/hqs_combo_tiles_rm32bpp.png", "../graphics/towns/tropical/256/pygen/hqs_combo_tiles_8bpp.png") { template_spr257(4) }

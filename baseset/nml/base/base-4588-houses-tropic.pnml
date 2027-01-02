@@ -1,92 +1,110 @@
 //tropic buildings
 //4588-4605 houses 1-3
 template template_spr4588(z) {
-	template_house_short(  0,96, 1)
-	template_house_short(  0,48, 1)
-	template_house_short(  0, 0, 1)
-	template_house_short( 65,96, 1)
-	template_house_short( 65,48, 1)
-	template_house_short( 65, 0, 1)
-	template_house_short(130,96, 1)
-	template_house_short(130,48, 1)
-	template_house_short(130, 0, 1)
+	template_house_short(  0,96, z)
+	template_house_short(  0,48, z)
+	template_house_short(  0, 0, z)
+	template_house_short( 65,96, z)
+	template_house_short( 65,48, z)
+	template_house_short( 65, 0, z)
+	template_house_short(130,96, z)
+	template_house_short(130,48, z)
+	template_house_short(130, 0, z)
 }
 base_graphics spr4588(4588, "../graphics/towns/tropical/64/pygen/houses_combo_8bpp.png") { template_spr4588(1) }
 #32 alternative_sprites(spr4588, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/houses_combo_bt32bpp.png") { template_spr4588(1) }
+#ez alternative_sprites(spr4588, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/houses_combo_8bpp.png") { template_spr4588(4) }
+#32 #ez alternative_sprites(spr4588, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/houses_combo_bt32bpp.png") { template_spr4588(4) }
 
 //4597-4600 favela/shanty houses
 template template_spr4597(z) {
-	template_house_short(  0, 0, 1)
-	template_house_short( 65, 0, 1)
-	template_house_short(130, 0, 1)
-	template_house_short(195, 0, 1)
+	template_house_short(  0, 0, z)
+	template_house_short( 65, 0, z)
+	template_house_short(130, 0, z)
+	template_house_short(195, 0, z)
 }
 base_graphics spr4597(4597, "../graphics/towns/tropical/64/pygen/shantyhouses_combo_8bpp.png") { template_spr4597(1) }
 #32 alternative_sprites(spr4597, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/shantyhouses_combo_bt32bpp.png") { template_spr4597(1) }
+#ez alternative_sprites(spr4597, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/shantyhouses_combo_8bpp.png") { template_spr4597(4) }
+#32 #ez alternative_sprites(spr4597, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/shantyhouses_combo_bt32bpp.png") { template_spr4597(4) }
 
 //4601-4603 flats 1
 template template_spr4601(z) {
-	template_house_1x1(  0,226, 1, 112)
-	template_house_1x1(  0,113, 1, 112)
-	template_house_1x1(  0,  0, 1, 112)
+	template_house_1x1(  0,226, z, 112)
+	template_house_1x1(  0,113, z, 112)
+	template_house_1x1(  0,  0, z, 112)
 }
 base_graphics spr4601(4601, "../graphics/towns/tropical/64/pygen/flats_combo_8bpp.png") { template_spr4601(1) }
 #32 alternative_sprites(spr4601, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/flats_combo_bt32bpp.png") { template_spr4601(1) }
+#ez alternative_sprites(spr4601, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/flats_combo_8bpp.png") { template_spr4601(4) }
+#32 #ez alternative_sprites(spr4601, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/flats_combo_bt32bpp.png") { template_spr4601(4) }
 
 //4604 tropic church
 base_graphics spr4604(4604, "../graphics/towns/tropical/64/pygen/churches_combo_8bpp.png") { template_house_1x1(  0, 0, 1, 64) }
 #32 alternative_sprites(spr4604, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/churches_combo_bt32bpp.png") { template_house_1x1(  0, 0, 1, 64) }
+#ez alternative_sprites(spr4604, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/churches_combo_8bpp.png") { template_house_1x1(  0, 0, 4, 64) }
+#32 #ez alternative_sprites(spr4604, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/churches_combo_bt32bpp.png") { template_house_1x1(  0, 0, 4, 64) }
 
 //4605-4607 house 4
 template template_spr4605(z) {
-	template_house_short(195,96, 1)
-	template_house_short(195,48, 1)
-	template_house_short(195, 0, 1)
+	template_house_short(195,96, z)
+	template_house_short(195,48, z)
+	template_house_short(195, 0, z)
 }
 base_graphics spr4605(4605, "../graphics/towns/tropical/64/pygen/houses_combo_8bpp.png") { template_spr4605(1) }
 #32 alternative_sprites(spr4605, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/houses_combo_bt32bpp.png") { template_spr4605(1) }
+#ez alternative_sprites(spr4605, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/houses_combo_8bpp.png") { template_spr4605(4) }
+#32 #ez alternative_sprites(spr4605, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/houses_combo_bt32bpp.png") { template_spr4605(4) }
 
 //4608-4613 flats 2,3
 template template_spr4608(z) {
-	template_house_1x1( 65,226, 1, 112)
-	template_house_1x1( 65,113, 1, 112)
-	template_house_1x1( 65,  0, 1, 112)
-	template_house_1x1(130,226, 1, 112)
-	template_house_1x1(130,113, 1, 112)
-	template_house_1x1(130,  0, 1, 112)
+	template_house_1x1( 65,226, z, 112)
+	template_house_1x1( 65,113, z, 112)
+	template_house_1x1( 65,  0, z, 112)
+	template_house_1x1(130,226, z, 112)
+	template_house_1x1(130,113, z, 112)
+	template_house_1x1(130,  0, z, 112)
 }
 base_graphics spr4608(4608, "../graphics/towns/tropical/64/pygen/flats_combo_8bpp.png") { template_spr4608(1) }
 #32 alternative_sprites(spr4608, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/flats_combo_rm32bpp.png", "../graphics/towns/tropical/64/pygen/flats_combo_8bpp.png") { template_spr4608(1) }
+#ez alternative_sprites(spr4608, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/flats_combo_8bpp.png") { template_spr4608(4) }
+#32 #ez alternative_sprites(spr4608, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/flats_combo_rm32bpp.png", "../graphics/towns/tropical/256/pygen/flats_combo_8bpp.png") { template_spr4608(4) }
 
 //4614-4619 1x2 office block
 template template_spr4614(z) {
-	template_house_1x1(  0,272, 1, 135)
-	template_house_1x1( 65,272, 1, 135)
-	template_house_1x1(  0,136, 1, 135)
-	template_house_1x1( 65,136, 1, 135)
-	template_house_1x1(  0,  0, 1, 135)
-	template_house_1x1( 65,  0, 1, 135)
+	template_house_1x1(  0,272, z, 135)
+	template_house_1x1( 65,272, z, 135)
+	template_house_1x1(  0,136, z, 135)
+	template_house_1x1( 65,136, z, 135)
+	template_house_1x1(  0,  0, z, 135)
+	template_house_1x1( 65,  0, z, 135)
 }
 base_graphics spr4614(4614, "../graphics/towns/tropical/64/pygen/1x2_tallofficeblock_combo_tiles_8bpp.png") { template_spr4614(1) }
 #32 alternative_sprites(spr4614, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/1x2_tallofficeblock_combo_tiles_rm32bpp.png", "../graphics/towns/tropical/64/pygen/1x2_tallofficeblock_combo_tiles_8bpp.png") { template_spr4614(1) }
+#ez alternative_sprites(spr4614, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/1x2_tallofficeblock_combo_tiles_8bpp.png") { template_spr4614(4) }
+#32 #ez alternative_sprites(spr4614, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/1x2_tallofficeblock_combo_tiles_rm32bpp.png", "../graphics/towns/tropical/256/pygen/1x2_tallofficeblock_combo_tiles_8bpp.png") { template_spr4614(4) }
 
 //4620-4622 flats 4
 template template_spr4620(z) {
-	template_house_1x1(195,226, 1, 112)
-	template_house_1x1(195,113, 1, 112)
-	template_house_1x1(195,  0, 1, 112)
+	template_house_1x1(195,226, z, 112)
+	template_house_1x1(195,113, z, 112)
+	template_house_1x1(195,  0, z, 112)
 }
 base_graphics spr4620(4620, "../graphics/towns/tropical/64/pygen/flats_combo_8bpp.png") { template_spr4620(1) }
 #32 alternative_sprites(spr4620, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/flats_combo_bt32bpp.png") { template_spr4620(1) }
+#ez alternative_sprites(spr4620, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/flats_combo_8bpp.png") { template_spr4620(4) }
+#32 #ez alternative_sprites(spr4620, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/flats_combo_bt32bpp.png") { template_spr4620(4) }
 
 //4623-4625 tall office block
 template template_spr4623(z) {
-	template_house_1x1(  0,248, 1, 123)
-	template_house_1x1(  0,124, 1, 123)
-	template_house_1x1(  0,  0, 1, 123)
+	template_house_1x1(  0,248, z, 123)
+	template_house_1x1(  0,124, z, 123)
+	template_house_1x1(  0,  0, z, 123)
 }
 base_graphics spr4623(4623, "../graphics/towns/tropical/64/pygen/tallofficeblock_combo_8bpp.png") { template_spr4623(1) }
 #32 alternative_sprites(spr4623, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/tropical/64/pygen/tallofficeblock_combo_bt32bpp.png", "../graphics/towns/tropical/64/pygen/tallofficeblock_combo_8bpp.png") { template_spr4623(1) }
+#ez alternative_sprites(spr4623, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/tropical/256/pygen/tallofficeblock_combo_8bpp.png") { template_spr4623(4) }
+#32 #ez alternative_sprites(spr4623, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/tropical/256/pygen/tallofficeblock_combo_bt32bpp.png") { template_spr4623(4) }
 
 //4626 city roadside tree
 base_graphics spr4626(4626, "../graphics/towns/streetfurniture/64/town_tree_8bpp.png") { template_tree_city(0, 0, 1) }
