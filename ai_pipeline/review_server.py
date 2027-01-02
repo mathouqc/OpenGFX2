@@ -416,6 +416,12 @@ def measure_colour_gap(old_rgb: np.ndarray, old_opaque: np.ndarray, new_rgb: np.
     return {"colour_gap": round(float(np.abs(difference).mean()), 1), "lightness_gap": round(float(difference.mean()), 1)}
 
 
+def _is_empty(cell: Image.Image) -> bool:
+    """Nothing but transparent pixels or the blue of the background."""
+    pixels = np.array(cell.convert("RGBA"))
+    return bool(((pixels[..., 3] == 0) | (pixels[..., :3] == (0, 0, 255)).all(-1)).all())
+
+
 def source_sheet(finished: str) -> str:
     """The sheet that a generated one is made from: .._rm32bpp.png -> .._32bpp.png."""
     return re.sub(r"_(rm32bpp|bt32bpp|8bpp)\.png$", "_32bpp.png", finished)
@@ -476,6 +482,14 @@ class SpriteCatalog:
 
     def image_of(self, uid: str) -> str:
         """Fingerprint of the 4x pixels of a block: it changes with them, but not with the other blocks of the sheet."""
+        return self._images_of(uid)[0]
+
+    def is_image_of(self, uid: str, image: str) -> bool:
+        """Whether a block still has the pixels of this fingerprint. A sheet may have got its first mask since, for other blocks."""
+        return image in self._images_of(uid)
+
+    def _images_of(self, uid: str) -> Tuple[str, str]:
+        """The fingerprint of a block, and the one it has when empty masks are left out."""
         sheets = self._sheets_to_fingerprint(uid)
         version = [(sheet, (ROOT / sheet).stat().st_mtime_ns if (ROOT / sheet).is_file() else 0) for sheet in sheets]
         boxes = self.items[uid]["boxes_4x"]
@@ -483,7 +497,7 @@ class SpriteCatalog:
         known = self.fingerprints.get(uid)
         if known and known[0] == version:
             return known[1]
-        digest = hashlib.sha1()
+        digest, without_empty_masks = hashlib.sha1(), hashlib.sha1()
         for sheet in sheets:
             picture = self._open_image_cached(sheet)
             if picture is None:
@@ -493,8 +507,11 @@ class SpriteCatalog:
                 if box.get("png") and re.sub(r"_[^_]*$", "", self._resolve_png(box["png"])) != stem:
                     continue
                 cell = picture.crop((box["x"], box["y"], box["x"] + box["w"], box["y"] + box["h"]))
-                digest.update(f"{cell.size}{cell.mode}".encode() + cell.tobytes())
-        self.fingerprints[uid] = (version, digest.hexdigest()[:16])
+                content = f"{cell.size}{cell.mode}".encode() + cell.tobytes()
+                digest.update(content)
+                if not (sheet.endswith("_palmask.png") and _is_empty(cell)):
+                    without_empty_masks.update(content)
+        self.fingerprints[uid] = (version, (digest.hexdigest()[:16], without_empty_masks.hexdigest()[:16]))
         return self.fingerprints[uid][1]
 
     def review_of(self, uid: str) -> Tuple[dict, bool]:
@@ -505,7 +522,7 @@ class SpriteCatalog:
         if status not in ("approved", "rejected"):
             return review, False
         if review.get("image"):
-            changed = review["image"] != self.image_of(uid)
+            changed = not self.is_image_of(uid, review["image"])
         else:  # reviews from before the fingerprints
             item = self.items[uid]
             changed = status == "rejected" and _files_newer_than(ROOT, [item["hd_png"], item["hd_mask_png"]], _parse_iso_ts(review.get("updated_at")))[0]
@@ -711,7 +728,8 @@ class SpriteCatalog:
                 if not boxes_1x or not boxes_4x:
                     continue
                 count = min(len(boxes_1x), len(boxes_4x))
-                mode = "rm32bpp" if blk["hd_mask_png"] else "bt32bpp"
+                # A mask on a _bt32bpp sheet only says which pixels the palette animates; the others keep their true colours.
+                mode = "rm32bpp" if blk["hd_mask_png"] and not blk["hd_png"].endswith("_bt32bpp.png") else "bt32bpp"
                 item = {
                     "uid": blk["uid"],
                     "grf": blk["grf"],
@@ -931,7 +949,11 @@ class SpriteCatalog:
             union = int(np.logical_or(orig_fg_4x, hd_fg).sum())
             diag["iou"] = round(inter / max(1, union), 3)
 
-            if diag["orig_has_anim"]:
+            if imm4 is not None:
+                overlay = np.array(safe_crop(imm4, b4), dtype=np.uint8)
+                diag["hd_has_anim"] = bool(set(np.unique(overlay).tolist()) & IDX_ANIM)
+                payload["hd_overlay_idx_b64"] = base64.b64encode(overlay.tobytes()).decode("ascii")
+            if diag["orig_has_anim"] and not diag["hd_has_anim"]:
                 diag["warnings"].append("1x uses animated DOS indices but 4x is wired as bt32bpp (no animation mask!)")
             if diag["orig_has_1cc"] and ("/vehicles/" in p1.lower() or "/stations/" in p1.lower()):
                 diag["warnings"].append("1x uses 1CC indices on a recolourable asset but 4x is wired as bt32bpp!")

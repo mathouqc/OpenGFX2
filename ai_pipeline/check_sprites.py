@@ -58,6 +58,7 @@ class Sprite:
         else:
             picture = np.array(Image.open(io.BytesIO(base64.b64decode(payload["hd_rgba_png_b64"]))))
             self.solid, self.colours = picture[:, :, 3] > 0, picture[:, :, :3].astype(float)
+        self.animated_overlay = "hd_overlay_idx_b64" in payload and payload["diagnostics"]["hd_has_anim"]
         self.old_solid = self.old != 0
 
     @staticmethod
@@ -147,7 +148,7 @@ def check_sprite(sprite: Sprite, category: str = "Vehicles") -> list:
         return found
     if sprite.indices is None:
         for name, wanted in (("company", FIRST_COLOUR), ("animated", ANIMATED)):
-            if sprite.share(sprite.old, sprite.old_solid, wanted) > 0.02:
+            if sprite.share(sprite.old, sprite.old_solid, wanted) > 0.02 and not (name == "animated" and sprite.animated_overlay):
                 found.append((name, "the 1x has such colours, the 4x has no mask"))
         return found
     difference = sprite.share(sprite.indices, sprite.solid, FIRST_COLOUR) - sprite.share(sprite.old, sprite.old_solid, FIRST_COLOUR)

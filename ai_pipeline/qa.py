@@ -105,7 +105,7 @@ def remember_review(catalog, uid: str, review: dict, folder: Path = CASES) -> No
             facts = {**json.loads(path.read_text(encoding="utf-8")), "counted": False, "withdrawn": review["status"]}
             write_facts(path, facts)
         return
-    if catalog.image_of(uid) != review["image"]:  # the files changed since: these are not the pixels that were rejected
+    if not catalog.is_image_of(uid, review["image"]):  # the files changed since: these are not the pixels that were rejected
         return
     chosen = review.get("sprite_idx")
     save_case(name, [Sprite(catalog, uid, number) for number in range(item["sprite_count"])], {

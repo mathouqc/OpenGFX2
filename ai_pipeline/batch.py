@@ -16,7 +16,7 @@ company colour. "blue_details": true does so for parts that are far from the com
 ([x, y, width, height] for a rectangle, where the part touches the paint). "green_rims": 3 takes
 leftovers of the green background off, up to 3 pixels from the edges. In `paint` only: "dark_windows": {} makes blue windows dark
 where the 1x has windows between white walls, and in the rectangles named like those of "keep_blue"; "gaps": {"4": [[[x, y], ...]]}
-makes polygons transparent.
+makes polygons transparent. "see_through": true makes glass half transparent where the 1x is a chequered mesh of holes, such as an empty tank.
 "load_of": "spr3164" says that a block is the loaded version of spr3164. Codex draws it from that one, and `ingest` keeps only the
 cargo of the drawing and puts it on the empty vehicle (see cargo.py). Whenever `ingest` or `paint` changes an empty vehicle, all its
 loaded versions are put together again. Look at the layer: "not_cargo": {"3": [[x, y, width, height]]} leaves out an edge of the
@@ -401,6 +401,26 @@ def open_gap(cell: np.ndarray, mask: np.ndarray, corners: list) -> None:
     cell[gap], mask[gap] = BLUE, 0
 
 
+def see_through_area(small_indices: np.ndarray) -> np.ndarray:
+    """4x area of the chequered holes of the 1x, which stand for glass: empty pixels with a solid one on at least three sides."""
+    solid = np.pad(small_indices != 0, 1)
+    sides = solid[:-2, 1:-1].astype(int) + solid[2:, 1:-1] + solid[1:-1, :-2] + solid[1:-1, 2:]
+    holes = ~solid[1:-1, 1:-1] & (sides >= 3)
+    area = np.kron(ndimage.binary_dilation(holes, ndimage.generate_binary_structure(2, 1)), np.ones((4, 4)))
+    return ndimage.gaussian_filter(area, 3) > 0.5  # without the stairs of the large pixels
+
+
+def open_mesh(cell: np.ndarray, mask: np.ndarray, area: np.ndarray) -> None:
+    """Make half of the grey glass transparent, as a chequered mesh. The outline, the rings and the shine, which differ from the glass around them, stay whole."""
+    colours = cell.astype(int)
+    brightness, solid = colours.max(2), (cell != BLUE).any(2)
+    around = ndimage.median_filter(brightness, 9)
+    glass = area & ndimage.binary_erosion(solid, np.ones((3, 3))) & (brightness - colours.min(2) < 24) & (abs(brightness - around) < 14)
+    rows, columns = np.indices(glass.shape)
+    holes = glass & ((columns // 2 + rows // 2) % 2 == 0)  # by two pixels: the game would fill a finer mesh when it shrinks the sprite
+    cell[holes], mask[holes] = BLUE, 0
+
+
 def without_green(cell: np.ndarray, mask: np.ndarray, distance: int) -> None:
     """Give greenish pixels, at most this far from the background, the tint and the company colour of the nearest clean ones; their brightness stays."""
     red, green, blue = (cell[..., channel].astype(int) for channel in range(3))
@@ -520,6 +540,8 @@ def ingest(batch: Batch, blocks: list) -> None:
                     sys.exit(f"{block}, view {number}: no blue at {place}")
             if batch.takes_company_colour(block):
                 keep_off_company_colour(sheet[area], mask[area])
+            if batch.blocks[block].get("see_through"):
+                open_mesh(sheet[area], mask[area], see_through_area(small_indices[top:top + height, left:left + width]))
     drawn_loads = [block for block in blocks if "load_of" in batch.blocks[block]]
     cut_loads(batch, drawn_loads, sheet, mask)
     put_loads_on(batch, [block for block in batch.blocks if block in drawn_loads or block in batch.loads_of(blocks)], sheet, mask)

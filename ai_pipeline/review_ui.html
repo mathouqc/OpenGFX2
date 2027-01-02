@@ -80,6 +80,7 @@
     #blockPanel.open { display: flex; }
     .block { min-height: 44px; }
     #stage { height: 44dvh; flex: none; }
+    #stage.overview { height: auto; min-height: 44dvh; } /* the page scrolls: a short window would cut the views */
     .tools .segmented { flex: 1 0 100%; }
     .tools .segmented button { flex: 1; padding: 0 6px; }
     .swatch { width: 28px; height: 28px; }
@@ -147,7 +148,7 @@
         <button data-mode="side" aria-pressed="true">Side by side</button>
         <button data-mode="curtain" aria-pressed="false">Curtain</button>
         <button data-mode="toggle" aria-pressed="false">Toggle</button>
-        <button data-mode="overview" aria-pressed="false" title="Every sprite of the block, then the other blocks of its sheet">All views</button>
+        <button data-mode="overview" aria-pressed="false" title="Every sprite of the block">All views</button>
       </div>
       <div id="grounds" class="swatches" role="group" aria-label="Background"></div>
     </div>
@@ -186,6 +187,7 @@
         </select>
       </label>
       <label class="check"><input id="animatePalette" type="checkbox" checked> Animate palette</label>
+      <label class="check" title="In All views: the other blocks of the same sheet, 4x only"><input id="neighbours" type="checkbox"> Show neighbours</label>
     </section>
     <section id="highlights">
       <h2>Highlight</h2>
@@ -310,7 +312,17 @@
     if (one.newIndices) return drawIndexed(canvas, one.hd_w, one.hd_h, one.newIndices, colours, one.brightness, one.alpha);
     canvas.width = one.hd_w;
     canvas.height = one.hd_h;
-    canvas.getContext("2d").drawImage(one.picture, 0, 0);
+    const context = canvas.getContext("2d");
+    context.drawImage(one.picture, 0, 0);
+    if (!one.overlay) return;
+    // As in the game: the palette gives the colour, the strongest channel of the picture the brightness (128 = unchanged)
+    const image = context.getImageData(0, 0, one.hd_w, one.hd_h);
+    one.overlay.forEach((index, pixel) => {
+      if (index === 0) return;
+      const place = pixel * 4, brightness = isHighlighted(index) ? 128 : Math.max(image.data[place], image.data[place + 1], image.data[place + 2]);
+      for (let channel = 0; channel < 3; channel++) image.data[place + channel] = colours[index][channel] * brightness / 128;
+    });
+    context.putImageData(image, 0, 0);
   }
 
   function draw(now = performance.now()) {
@@ -328,7 +340,8 @@
 
   let lastDrawing = 0;
   function animate(now) {
-    const animated = sprite && (sprite.diagnostics.orig_has_anim || sprite.diagnostics.hd_has_anim);
+    const shown = mode === "overview" ? overviewCanvases.map((entry) => entry.one) : [sprite];
+    const animated = shown.some((one) => one && (one.diagnostics.orig_has_anim || one.diagnostics.hd_has_anim));
     if (animated && now - lastDrawing > (mode === "overview" ? 250 : 60) && (byId("animatePalette").checked || highlighted.has("animated"))) {
       lastDrawing = now;
       draw(now);
@@ -347,12 +360,12 @@
     return Math.max(0.05, fittedScale);
   }
 
-  // Every view of the block, 1x above 4x, then its neighbours in the sheet: a wheel or a size that differs shows at once.
+  // Every view of the block, 1x above 4x, then on request its neighbours in the sheet: a wheel or a size that differs shows at once.
   async function buildOverview() {
     const block = blocks[position], own = ++overviewRequest, stage = byId("stage");
     overviewCanvases = [];
     if (!block) return;
-    const family = catalog.blocks.filter((other) => other !== block && other.hd_png === block.hd_png && other.sprite_count === block.sprite_count);
+    const family = !byId("neighbours").checked ? [] : catalog.blocks.filter((other) => other !== block && other.hd_png === block.hd_png && other.sprite_count === block.sprite_count);
     for (const shown of [block, ...family]) {
       const count = Math.min(shown.sprite_count, OVERVIEW_LIMIT);
       const views = make("div", { className: "views" });
@@ -519,6 +532,7 @@
   function goTo(index) {
     if (!blocks.length) return;
     position = (index + blocks.length) % blocks.length;
+    if (mode === "overview") byId("stage").scrollTop = document.scrollingElement.scrollTop = 0;
     showBlock();
   }
 
@@ -577,6 +591,7 @@
       data.brightness = decode(data.hd_rm_val_b64);
       data.alpha = decode(data.hd_rm_alpha_b64);
     } else {
+      if (data.hd_overlay_idx_b64) data.overlay = decode(data.hd_overlay_idx_b64);
       data.picture = new Image();
       data.picture.src = "data:image/png;base64," + data.hd_rgba_png_b64;
       await data.picture.decode();
@@ -734,6 +749,7 @@
     for (const id of ["scope", "category", "status"]) byId(id).onchange = () => applyFilters();
     byId("order").onchange = () => { applyFilters(); byId("blockList").scrollTop = 0; };
     byId("search").oninput = () => applyFilters(blocks[position] && blocks[position].uid);
+    byId("neighbours").onchange = () => { if (mode === "overview") buildStage(); };
     for (const id of ["secondColour", "structure", "animatePalette"]) byId(id).onchange = () => draw();
     byId("zoom").onchange = refit;
     byId("highlights").onchange = ({ target }) => { highlighted[target.checked ? "add" : "delete"](target.value); draw(); };
@@ -760,7 +776,13 @@
       applyFilters(blocks[position] && blocks[position].uid);
       loadMeasures();
     };
-    new ResizeObserver(refit).observe(byId("stage"));
+    let stageWidth = 0;
+    new ResizeObserver(() => {
+      const width = byId("stage").clientWidth;
+      if (mode === "overview" && width === stageWidth) return; // its height follows its content
+      stageWidth = width;
+      refit();
+    }).observe(byId("stage"));
     addEventListener("keydown", (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || byId("rejectDialog").open || event.target.matches("input, select, textarea") || !blocks.length) return;
       const actions = {

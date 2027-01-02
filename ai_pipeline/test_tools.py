@@ -3,6 +3,7 @@
 
     python -X utf8 ai_pipeline/test_tools.py      (after a build; writes only to a temporary folder)
 """
+import base64
 import copy
 import sys
 import tempfile
@@ -332,6 +333,30 @@ class CatalogTest(unittest.TestCase):
         with mock.patch.object(self.catalog, "_open_image_cached", repainted), mock.patch.dict(self.catalog.fingerprints, clear=True):
             self.assertNotEqual(self.catalog.image_of(LORRY), before["spr3492"])
             self.assertEqual(self.catalog.image_of(LORRY.replace("spr3492", "spr3508")), before["spr3508"])
+
+    def test_a_first_mask_matters_only_where_it_says_something(self):
+        sheet = check_sprites.source_sheet(self.catalog.items[LORRY]["hd_png"])
+        box = self.catalog.items[LORRY]["boxes_4x"][0]
+        real = self.catalog._open_image_cached
+        with mock.patch.object(self.catalog, "_sheets_to_fingerprint", lambda uid: [sheet]), mock.patch.dict(self.catalog.fingerprints, clear=True):
+            approved = self.catalog.image_of(LORRY)
+        for painted in (False, True):
+            mask = Image.new("RGB", real(sheet).size, (0, 0, 255))
+            if painted:
+                mask.putpixel((box["x"] + 9, box["y"] + 60), (32, 68, 112))
+            opened = lambda name: mask if name.endswith("_palmask.png") else real(name)
+            with mock.patch.object(self.catalog, "_open_image_cached", opened), mock.patch.dict(self.catalog.fingerprints, clear=True):
+                self.assertEqual(self.catalog.is_image_of(LORRY, approved), not painted)
+
+    def test_a_mask_over_true_colours_only_animates_its_pixels(self):
+        uid = next(name for name in self.catalog.items if name.endswith(":spr708"))
+        self.assertEqual(self.catalog.items[uid]["mode"], "bt32bpp")
+        payload = self.catalog.get_sprite_payload(uid, 0)
+        self.assertTrue(payload["diagnostics"]["hd_has_anim"])
+        overlay = np.frombuffer(base64.b64decode(payload["hd_overlay_idx_b64"]), np.uint8)
+        self.assertEqual(overlay.size, payload["hd_w"] * payload["hd_h"])
+        self.assertIn(0, overlay)
+        self.assertNotIn("animated", check_sprites.check_block(self.catalog, uid)[1])
 
 
 class QaTest(unittest.TestCase):
