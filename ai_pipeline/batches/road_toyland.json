@@ -1,0 +1,105 @@
+{
+  "source": "baseset/nml/toyland/toyland-0601-road-vehicles.pnml",
+  "sheet_1x": "graphics/vehicles/64/road_toyland",
+  "sheet_4x": "graphics/vehicles/256/road_toyland",
+  "grid": [
+    4,
+    2
+  ],
+  "prompt": "road_toyland.txt",
+  "style": "spr601",
+  "like": "Image 3 = the finished EMPTY version of this very vehicle. The vehicle (face, cab, chassis, deck, wheels, colours, size, position) must be identical to image 3 in every view; only the cargo is added.",
+  "defaults": {
+    "axles": "one front axle and one rear axle, TWO wheels visible in a side view, dark tyres with grey rims.",
+    "green_rule": "No green pixels anywhere inside the vehicle."
+  },
+  "blocks": {
+    "spr601": {
+      "subject": "Toy bus: one rounded bus body, entirely ROYAL BLUE (roof a little lighter, lower part a little darker), one row of six dark grey windows with thin light frames on each side. Plain blue rear. The front of the bus itself is the face, there is no separate cab.",
+      "style": "ai_pipeline/tmp/road_toyland/engines_style.png"
+    },
+    "spr681": {
+      "subject": "Toy mail van: blue cab, blue closed body with a smooth rounded LIGHT GREY roof. In the middle of each side an open doorway, black inside, with thin light grey door frames. Rear: blue with a dark grey door with a small window. Plain walls: no envelope, no emblem, no sign, no letters."
+    },
+    "spr609": {
+      "subject": "Toy sugar lorry: open-topped hopper with light grey metal rim and grey metal walls; on each long side exactly ONE royal blue panel, near the REAR wheels, as in image 1; the rest of the walls is grey. Grey rear. CARGO STATE: EMPTY, nothing inside or on it. The inside is a clean dark grey cavity."
+    },
+    "spr617": {
+      "subject": "Toy sugar lorry, same as image 3, CARGO STATE: LOADED with white sugar crystals filled up to the rim, white and very light NEUTRAL grey, never blue. The heap is LOW: as in image 1 it only rises a little above the rim, well below the cab roof, flat and even from front to rear.",
+      "load_of": "spr609",
+      "heap": true
+    },
+    "spr641": {
+      "subject": "Toy candyfloss lorry: open-topped ROYAL BLUE body with a light blue rim, vertical dark blue and light blue stripes on the sides, and below them one narrow horizontal band of small alternating pink and white squares, also across the rear. CARGO STATE: EMPTY, nothing inside or on it. The inside is a clean dark grey cavity."
+    },
+    "spr649": {
+      "subject": "Toy candyfloss lorry, same as image 3, CARGO STATE: LOADED with fluffy light pink and white candyfloss filled up to the rim. The heap is LOW: as in image 1 it only rises a little above the rim, well below the cab roof, flat and even from front to rear.",
+      "load_of": "spr641",
+      "heap": true
+    },
+    "spr657": {
+      "subject": "Toy toffee lorry: open-topped hopper with light silver-grey rim and upper walls, sloping in toward the bottom; below it a dark royal blue lower part and a narrow bright YELLOW stripe along the chassis. CARGO STATE: EMPTY, nothing inside or on it. The inside is a clean dark grey cavity."
+    },
+    "spr665": {
+      "subject": "Toy toffee lorry, same as image 3, CARGO STATE: LOADED with golden yellow-orange toffee cubes heaped up above the rim.",
+      "load_of": "spr657",
+      "heap": true
+    },
+    "spr745": {
+      "subject": "Toy bubble lorry made of TWO clearly separate parts. FRONT PART: the same closed, rounded royal blue cab as in image 2, as long as one quarter of the lorry, with its own rounded roof and its own flat blue back wall. REAR PART, behind the cab: an open flat bed with a salmon-brown wooden floor and low salmon-brown side boards, covered by a thin, slightly arched canopy in DARKER navy blue, held up by thin dark grey posts at the corners and along the sides. The sides and the rear under the canopy are open. The canopy is a separate flat roof sheet: it ends at the back wall of the cab with a visible step and a dark joint line, and is never merged with the cab into one shell. The cab is LIGHTER blue than the canopy in every view. View 1, from behind: the dark canopy, below it the open bed with its floor, and above the canopy the lighter rounded roof of the cab is visible at the top. Views 2 and 8, from behind: at the far end the complete lighter blue cab stands out from the canopy, with its side wall down to the front wheel, as in views 2 and 8 of image 2. CARGO STATE: EMPTY, nothing inside or on it.",
+      "blue_details": true,
+      "green_rule": "Between the posts, where one sees right through the vehicle, the flat green background shows as in image 1; no other green in the vehicle.",
+      "style": "ai_pipeline/tmp/road_toyland/raw/spr697.png",
+      "drawing": 3,
+      "green_rims": 3
+    },
+    "spr753": {
+      "subject": "Toy bubble lorry, same as image 3, CARGO STATE: LOADED with three large shiny soap bubbles standing in a row on the floor between the posts, under the canopy and behind the cab: transparent, with a bright sky-blue and white ring and a white highlight; through them one sees the salmon-brown boards. The cab, the canopy and the posts stay in front of them; no bubble in front of the cab or outside the lorry. In view 1 one bubble is visible from behind; in view 5 none.",
+      "load_of": "spr745",
+      "green_rule": "Between the posts, where one sees right through the vehicle, the flat green background shows as in image 1; no other green in the vehicle.",
+      "company": false,
+      "drawing": 1,
+      "green_rims": 3
+    },
+    "spr625": {
+      "subject": "Toy cola tank lorry: blue cab and a long horizontal GLASS tank with rounded ends, in a thin metal frame with light NEUTRAL grey rings; the lower half of the tank is light lavender-grey metal. CARGO STATE: EMPTY, nothing inside or on it. The glass is clear and the tank is empty: pale grey glass with white highlights, drawn OPAQUE. Under the tank a dark grey chassis with a thin royal blue beam. PROPORTIONS as in image 1: the tank is LOW and slender, clearly lower than the cab roof and narrower than the cab, its ends strongly rounded; the flat dark chassis is visible all around under it and sticks out behind the tank at the rear. No blue body around the tank.",
+      "blue_details": true
+    },
+    "spr633": {
+      "subject": "Toy cola tank lorry, same as image 3, CARGO STATE: LOADED: the glass tank is filled with dark red-brown cola up to three quarters, with a few small bubbles and white highlights on the glass.",
+      "load_of": "spr625"
+    },
+    "spr689": {
+      "subject": "Toy sweets van: blue cab, closed box body with a plain flat LIGHT GREY roof; royal blue walls made of framed panels with dark openings, the middle panel of each side has an X-shaped cross brace. Blue rear with three vertical boards."
+    },
+    "spr673": {
+      "subject": "Toy van for toys: blue cab, closed box body; walls with vertical royal blue and dark blue ribs; flat LIGHT GREY roof with one ROYAL BLUE stripe along the middle from front to rear. Plain blue rear."
+    },
+    "spr697": {
+      "subject": "Toy battery lorry: blue cab and a flat low deck with a low side board along each long side; no walls, no roof. Plain blue back wall of the cab with two small grey stripes. The deck is flat raspberry red, the side boards are neutral grey, raspberry red edge. CARGO STATE: EMPTY, nothing inside or on it."
+    },
+    "spr705": {
+      "subject": "Toy battery lorry, same as image 3, CARGO STATE: LOADED with TWO giant batteries standing upright one behind the other on the deck: round cylinders, the lower half dark grey, the upper half shiny golden yellow, with a small metal cap on top. No text. The batteries are SHORT and thick, as in image 1: their tops are only slightly higher than the cab roof, each about as wide as the deck.",
+      "load_of": "spr697"
+    },
+    "spr713": {
+      "subject": "Toy fizzy drinks lorry: blue cab and a flat low deck with a low side board along each long side; no walls, no roof. Plain blue back wall of the cab with two small grey stripes. The deck is royal blue, the side boards are orange-brown wood. CARGO STATE: EMPTY, nothing inside or on it."
+    },
+    "spr721": {
+      "subject": "Toy fizzy drinks lorry, same as image 3, CARGO STATE: LOADED with TWO giant drink cans standing upright one behind the other on the deck: bright red with a diagonal silver-white band, silver top with a small black opening. No text.",
+      "load_of": "spr713"
+    },
+    "spr729": {
+      "subject": "Toy plastics lorry: blue cab and a flat low deck with a low side board along each long side; no walls, no roof. Plain blue back wall of the cab with two small grey stripes. The deck is dark OLIVE green (about #3C6E10, a dark moss tone, clearly different from the background), the side boards are dark teal. CARGO STATE: EMPTY, nothing inside or on it.",
+      "blue_details": true,
+      "green_rule": "The only green in the vehicle is the dark olive deck.",
+      "green": true
+    },
+    "spr737": {
+      "subject": "Toy plastics lorry, same as image 3, CARGO STATE: LOADED with TWO big smooth shiny beige-brown balls one behind the other on the deck, as wide as the deck.",
+      "load_of": "spr729",
+      "green_rule": "The only green in the vehicle is the dark olive deck.",
+      "green": true
+    }
+  }
+}

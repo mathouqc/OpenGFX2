@@ -1,0 +1,19 @@
+{
+  "subject": "bubble truck unloaded — road vehicles (only generation)",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2t_toyland:baseset/nml/toyland/toyland-0601-road-vehicles.pnml:spr745",
+  "image": "9373bf59b3cd8712",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        2
+      ],
+      "kinds": [],
+      "note": "Missing the front on some sprite"
+    }
+  ],
+  "sprites": 8
+}

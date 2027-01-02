@@ -1,0 +1,29 @@
+Create ONE new image: a sprite sheet with 4 views of a single toy train wagon, for the open source game OpenGFX2. Use your built-in image generation tool, then save the PNG at the exact path given at the end.
+
+INPUT IMAGES
+Image 1 = pose guide: a 4 column x 1 row grid with a very low resolution picture of the wagon in each cell. Copy its layout, direction, proportions, size and position in every cell exactly. Do not copy its coarse pixels.
+Image 2 = style reference: another finished wagon of the same family. Match its rendering, finish, lighting, wheels and level of detail, not its body.
+{like}
+
+SUBJECT
+{subject}
+
+VIEWS (the same wagon in all 4, left to right)
+1. Seen along the track from above, near end at the bottom.
+2. Diagonal: near end at the LOWER LEFT, far end at the UPPER RIGHT; the long side facing right is visible and sunlit.
+3. Pure side view.
+4. Diagonal: far end at the UPPER LEFT, near end at the LOWER RIGHT; the long side facing left is visible and in shade.
+Never swap or mirror views 2 and 4.
+
+Mandatory:
+- Perfectly flat pure #00FF00 background; pure white grid dividers exactly where the guide has them.
+- NO green pixels or green tint inside the vehicle, except real see-through openings named below. Crisp silhouette, no drop shadow, ground, track, text or logo.
+- No black ink outline: edges are the natural shaded colour of the surface.
+- Sunlight from the upper right: right-facing surfaces and tops brighter, left-facing surfaces darker.
+- Royal blue parts are recolourable company paint: colours from dark (10,35,110) through (40,90,170) to light (75,150,215); never cyan, teal or purple.
+- Glass and metal are NEUTRAL grey, without any blue tint.
+- Small dark charcoal bogies with small grey wheels at both ends, as in the guide.
+- Every view shows the same wagon with the same details and colours.
+
+OUTPUT: save the PNG as {output}
+Do not modify, create or delete any other file. Do not run git.

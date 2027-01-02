@@ -1,0 +1,19 @@
+{
+  "subject": "batteries (full) — rail, monorail and maglev wagons",
+  "category": "Vehicles - Rail",
+  "origin": "rejected by the user",
+  "block": "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr821",
+  "image": "da486fa691057564",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        3
+      ],
+      "kinds": [],
+      "note": "Make batteries a bit smaller"
+    }
+  ],
+  "sprites": 4
+}

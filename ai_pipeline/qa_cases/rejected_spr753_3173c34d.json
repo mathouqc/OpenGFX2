@@ -1,0 +1,19 @@
+{
+  "subject": "bubble truck loaded — road vehicles (only generation)",
+  "category": "Vehicles - Road",
+  "origin": "rejected by the user",
+  "block": "ogfx2t_toyland:baseset/nml/toyland/toyland-0601-road-vehicles.pnml:spr753",
+  "image": "3173c34d14017830",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        4
+      ],
+      "kinds": [],
+      "note": "1, 2, 8 front fix really looks bad, maybe regenerate"
+    }
+  ],
+  "sprites": 8
+}

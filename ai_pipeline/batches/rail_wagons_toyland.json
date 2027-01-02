@@ -1,0 +1,93 @@
+{
+  "source": "baseset/nml/toyland/toyland-0761-rail-vehicles.pnml",
+  "sheet_1x": "graphics/vehicles/64/rail_wagons_toyland",
+  "sheet_4x": "graphics/vehicles/256/rail_wagons_toyland",
+  "grid": [
+    4,
+    1
+  ],
+  "prompt": "rail_wagons_toyland.txt",
+  "style": "spr785",
+  "like": "Image 3 = the finished EMPTY version of this very wagon. The wagon must be identical to image 3 in every view; only the cargo is added.",
+  "blocks": {
+    "spr761": {
+      "subject": "Toyland toy train wagon: passenger coach, royal blue sides with a row of grey windows, rounded light grey roof, dark end doors with a small window."
+    },
+    "spr765": {
+      "subject": "Toyland toy train wagon: mail van, royal blue sides with a black open doorway in the middle and one small window, rounded light grey roof, dark end doors."
+    },
+    "spr769": {
+      "subject": "Toyland toy train wagon: sugar wagon, open hopper with light grey rim and grey walls, exactly two royal blue panels on each long side. CARGO STATE: EMPTY, nothing inside or on it."
+    },
+    "spr773": {
+      "subject": "Toyland toy train wagon: the same sugar wagon, LOADED with white sugar crystals up to the rim.",
+      "load_of": "spr769",
+      "heap": true
+    },
+    "spr777": {
+      "subject": "Toyland toy train wagon: candyfloss wagon, open, royal blue with light blue ribs and a band of small pink and white squares. CARGO STATE: EMPTY, nothing inside or on it."
+    },
+    "spr781": {
+      "subject": "Toyland toy train wagon: the same candyfloss wagon, LOADED with light pink and white candyfloss.",
+      "load_of": "spr777",
+      "heap": true
+    },
+    "spr785": {
+      "subject": "Toyland toy train wagon: toffee wagon, open, silver-grey walls with one royal blue band and a yellow stripe along the chassis. CARGO STATE: EMPTY, nothing inside or on it."
+    },
+    "spr789": {
+      "subject": "Toyland toy train wagon: the same toffee wagon, LOADED with golden toffee cubes.",
+      "load_of": "spr785",
+      "heap": true
+    },
+    "spr793": {
+      "subject": "Toyland toy train wagon: bubble wagon, royal blue rounded roof on dark posts over a salmon-brown floor, open sides where the background shows. CARGO STATE: EMPTY, nothing inside or on it."
+    },
+    "spr797": {
+      "subject": "Toyland toy train wagon: the same bubble wagon, LOADED with three large transparent soap bubbles with sky-blue rings.",
+      "load_of": "spr793",
+      "company": false
+    },
+    "spr801": {
+      "subject": "Toyland toy train wagon: cola tank wagon, pale grey glass tank in grey rings, smooth on top, royal blue beam below it. CARGO STATE: EMPTY, nothing inside or on it.",
+      "blue_details": true,
+      "see_through": true
+    },
+    "spr805": {
+      "subject": "Toyland toy train wagon: the same cola tank wagon, LOADED: dark red-brown cola up to three quarters.",
+      "load_of": "spr801"
+    },
+    "spr809": {
+      "subject": "Toyland toy train wagon: sweets wagon, closed, vertical royal blue and dark blue ribs, light grey roof with one royal blue stripe along the middle."
+    },
+    "spr813": {
+      "subject": "Toyland toy train wagon: wagon for toys, closed, royal blue framed panels with dark openings, an X brace in the middle, plain light grey roof."
+    },
+    "spr817": {
+      "subject": "Toyland toy train wagon: low flat wagon without walls or roof, a flat deck with one low side board along each long side; raspberry red deck, grey side boards. CARGO STATE: EMPTY, nothing inside or on it."
+    },
+    "spr821": {
+      "subject": "Toyland toy train wagon: the same battery wagon, LOADED with three upright batteries standing in a row on the deck, clearly apart from each other, dark grey below, golden above, a small silver cap. They are SMALL and short: exactly as tall and as wide as in image 1, one battery is only a little taller than wide, and in the side view its top stands no higher above the deck than twice the height of the wagon floor and wheels.",
+      "load_of": "spr817",
+      "drawing": 2
+    },
+    "spr825": {
+      "subject": "Toyland toy train wagon: low flat wagon without walls or roof, a flat deck with one low side board along each long side; royal blue deck, orange-brown wooden side boards. CARGO STATE: EMPTY, nothing inside or on it."
+    },
+    "spr829": {
+      "subject": "Toyland toy train wagon: the same fizzy drinks wagon, LOADED with three red drink cans with a silver band and a silver lid, standing upright in a row on the deck, clearly apart from each other. The cans are SHORT: exactly as tall and as wide as in image 1, one can is only a little taller than wide, not slim.",
+      "load_of": "spr825",
+      "drawing": 3
+    },
+    "spr833": {
+      "subject": "Toyland toy train wagon: low flat wagon without walls or roof, a flat deck with one low side board along each long side; dark olive green deck, dark teal side boards. CARGO STATE: EMPTY, nothing inside or on it.",
+      "blue_details": true,
+      "green": true
+    },
+    "spr837": {
+      "subject": "Toyland toy train wagon: the same plastics wagon, LOADED with three big smooth beige-brown balls.",
+      "load_of": "spr833",
+      "green": true
+    }
+  }
+}

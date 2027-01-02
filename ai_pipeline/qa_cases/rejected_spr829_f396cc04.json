@@ -1,0 +1,19 @@
+{
+  "subject": "fizzy drinks\t(full) — rail, monorail and maglev wagons",
+  "category": "Vehicles - Rail",
+  "origin": "rejected by the user",
+  "block": "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr829",
+  "image": "f396cc04cae04071",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        2
+      ],
+      "kinds": [],
+      "note": "Make cans a bit shorter"
+    }
+  ],
+  "sprites": 4
+}

@@ -1,0 +1,31 @@
+Create ONE new image: a turnaround sprite sheet of a single toy road vehicle with a face, for the open source game OpenGFX2. Use your built-in image generation tool, then save the PNG at the exact path given at the end.
+
+INPUT IMAGES
+Image 1 = pose guide: a 4 column x 2 row grid with a very low resolution picture of the lorry in each cell. Copy its layout, cell order, facing direction, proportions, size and position of the lorry in every cell exactly. Do not copy its coarse pixels.
+Image 2 = style reference: a finished vehicle of the same toy world. Copy its rendering style, level of detail, glossy toy finish and the way its face is drawn (big round white eyes with black pupils, round red nose). The shape and colours of the vehicle come from image 1 and the subject.
+{like}
+
+SUBJECT
+{subject}
+
+THE CAB IS A FACE
+Rounded royal blue cab. Its front is a friendly face: two big round white eyes with black pupils, a round bright RED NOSE that sticks out in front, a dark bumper below it like a mouth. The nose is as big as in image 1. The face shows only in views 3, 4, 5, 6 and 7 (in side views: one eye and the nose sticking out in profile). Views 1, 2 and 8 show the back: no face, no nose.
+
+VIEWS (the same vehicle in all 8, left to right, top to bottom)
+Row 1: (1) driving straight away from the viewer: narrow, REAR at the bottom, front at the top. (2) driving to the UPPER RIGHT: front at the upper right, rear face visible at the lower left. (3) exact side profile, face at the RIGHT end. (4) driving to the LOWER RIGHT: face visible at the lower right.
+Row 2: (5) driving straight toward the viewer: narrow, FACE at the bottom, roof or cargo area above it. (6) driving to the LOWER LEFT: face visible at the lower left. (7) exact side profile, face at the LEFT end. (8) driving to the UPPER LEFT: front at the upper left, rear face visible at the lower right.
+Diagonal views use the 2:1 dimetric game projection of the guide.
+
+RULES
+- 1774x887 landscape image, 8 equal cells, plain white dividers about 8 px wide between cells (one horizontal, three vertical), exactly where image 1 has them.
+- Background of every cell: perfectly flat pure green #00FF00. No shadow, no ground, no glow, no text.
+- {green_rule} Windows, grilles and gaps under the chassis are opaque dark grey.
+- Company paint is saturated royal blue (about #2A5BB8) only where stated. Glass is neutral dark grey, never blue. Everything else must not be blue, unless the subject says so.
+- View 5 must be exactly left/right symmetric: both eyes, nose, bumper.
+- View 1 rear end must also be symmetric.
+- REAR LIGHTS (views 1, 2, 8): two small bright red lamps, each inside a thin dark grey frame, so that they stay readable when the blue paint is recoloured red.
+- Same number of axles, wheel size and wheel rims in every view: {axles}
+- Crisp clean miniature / scale-model look, self-coloured shaded edges, light from the upper right. No black ink outline, no painterly blur, no photographic noise.
+
+OUTPUT: save the PNG as {output}
+Do not modify, create or delete any other file. Do not run git.

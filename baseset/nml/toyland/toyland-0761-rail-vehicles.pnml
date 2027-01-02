@@ -1,24 +1,64 @@
 //761-840 rail, monorail and maglev wagons
 base_graphics spr761(761, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 0, 1) } // pax (empty + full)
+#ez alternative_sprites(spr761, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 0, 4) }
+#32 #ez alternative_sprites(spr761, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 0, 4) }
 base_graphics spr765(765, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 1, 1) } // mail (empty + full)
+#ez alternative_sprites(spr765, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 1, 4) }
+#32 #ez alternative_sprites(spr765, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 1, 4) }
 base_graphics spr769(769, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 2, 1) } // sugar (empty)
+#ez alternative_sprites(spr769, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 2, 4) }
+#32 #ez alternative_sprites(spr769, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 2, 4) }
 base_graphics spr773(773, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 2, 1) } // sugar (full)
+#ez alternative_sprites(spr773, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 2, 4) }
+#32 #ez alternative_sprites(spr773, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 2, 4) }
 base_graphics spr777(777, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 3, 1) } // cotton candy	(empty)
+#ez alternative_sprites(spr777, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 3, 4) }
+#32 #ez alternative_sprites(spr777, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 3, 4) }
 base_graphics spr781(781, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 3, 1) } // cotton candy	(full)
+#ez alternative_sprites(spr781, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 3, 4) }
+#32 #ez alternative_sprites(spr781, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 3, 4) }
 base_graphics spr785(785, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 4, 1) } // toffee (empty)
+#ez alternative_sprites(spr785, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 4, 4) }
+#32 #ez alternative_sprites(spr785, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 4, 4) }
 base_graphics spr789(789, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 4, 1) } // toffee (full)
+#ez alternative_sprites(spr789, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 4, 4) }
+#32 #ez alternative_sprites(spr789, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 4, 4) }
 base_graphics spr793(793, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 5, 1) } // bubbles (empty)
+#ez alternative_sprites(spr793, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 5, 4) }
+#32 #ez alternative_sprites(spr793, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 5, 4) }
 base_graphics spr797(797, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 5, 1) } // bubbles (full)
+#ez alternative_sprites(spr797, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 5, 4) }
+#32 #ez alternative_sprites(spr797, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 5, 4) }
 base_graphics spr801(801, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 6, 1) } // cola 	(empty)
+#ez alternative_sprites(spr801, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 6, 4) }
+#32 #ez alternative_sprites(spr801, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 6, 4) }
 base_graphics spr805(805, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 6, 1) } // cola 	(full)
+#ez alternative_sprites(spr805, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 6, 4) }
+#32 #ez alternative_sprites(spr805, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 6, 4) }
 base_graphics spr809(809, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 7, 1) } // sweets (empty + full)
+#ez alternative_sprites(spr809, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 7, 4) }
+#32 #ez alternative_sprites(spr809, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 7, 4) }
 base_graphics spr813(813, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 8, 1) } // toys 	(empty + full)
+#ez alternative_sprites(spr813, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 8, 4) }
+#32 #ez alternative_sprites(spr813, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 8, 4) }
 base_graphics spr817(817, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 9, 1) } // batteries (empty)
+#ez alternative_sprites(spr817, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 9, 4) }
+#32 #ez alternative_sprites(spr817, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 9, 4) }
 base_graphics spr821(821, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 9, 1) } // batteries (full)
+#ez alternative_sprites(spr821, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 9, 4) }
+#32 #ez alternative_sprites(spr821, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 9, 4) }
 base_graphics spr825(825, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 10, 1) } // fizzy drinks	(empty)
+#ez alternative_sprites(spr825, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 10, 4) }
+#32 #ez alternative_sprites(spr825, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 10, 4) }
 base_graphics spr829(829, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 10, 1) } // fizzy drinks	(full)
+#ez alternative_sprites(spr829, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 10, 4) }
+#32 #ez alternative_sprites(spr829, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 10, 4) }
 base_graphics spr833(833, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 11, 1) } // plastic (empty)
+#ez alternative_sprites(spr833, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 11, 4) }
+#32 #ez alternative_sprites(spr833, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(0, 11, 4) }
 base_graphics spr837(837, "../graphics/vehicles/64/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 11, 1) } // plastic (full)
+#ez alternative_sprites(spr837, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 11, 4) }
+#32 #ez alternative_sprites(spr837, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/vehicles/256/rail_wagons_toyland_rm32bpp.png", "../graphics/vehicles/256/rail_wagons_toyland_8bpp.png") { template_vehicle_rail_4view(1, 11, 4) }
 
 //841-884 rail, monorail and maglev engines
 base_graphics spr841(841, "../graphics/vehicles/64/rail_engines_toyland_8bpp.png") { template_vehicle_rail_8view(0, 1, 1) } // Ploddyphut Cho cho

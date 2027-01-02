@@ -1,0 +1,19 @@
+{
+  "subject": "cola \t(empty) — rail, monorail and maglev wagons",
+  "category": "Vehicles - Rail",
+  "origin": "rejected by the user",
+  "block": "ogfx2t_toyland:baseset/nml/toyland/toyland-0761-rail-vehicles.pnml:spr801",
+  "image": "2cb35db1abc6f4ed",
+  "tags": [],
+  "date": "2027-01-02",
+  "defects": [
+    {
+      "views": [
+        1
+      ],
+      "kinds": [],
+      "note": "Transparent"
+    }
+  ],
+  "sprites": 4
+}
