@@ -223,9 +223,49 @@ if scale <= max_scale:
     }
     for name, mask in mask_list.items():
         mask_tiles(os.path.join(current_path, "pygen", name), os.path.join(current_path, mask), scale)
+### scale 4
+scale = 4
+if scale <= max_scale:
+    current_path = os.path.join(base_path, "towns", "tropical", str(scale * 64))
+    #### manual copy
+    copy_if_changed(os.path.join(base_path, "towns", "temperate", str(scale * 64), "pygen", "hqs_32bpp.png"), os.path.join(current_path, "pygen"))
+    copy_if_changed(os.path.join(base_path, "towns", "temperate", str(scale * 64), "pygen", "hqs_palmask.png"), os.path.join(current_path, "pygen"))
+    #### flatten
+    flatten_list = ["churches", "houses", "flats", "1x2_tallofficeblock", "shantyhouses", "tallofficeblock", "hqs"]
+    for name in flatten_list:
+        buildings_base_flatten(os.path.join(current_path, name), scale)
+    #### tile mask
+    mask_list = {
+        "1x2_tallofficeblock_combo": "1x2_tallofficeblock_tilemask.png",
+        "hqs_combo": os.path.join(base_path, "towns", "temperate", str(scale * 64), "hqs_tilemask.png")
+    }
+    for name, mask in mask_list.items():
+        mask_tiles(os.path.join(current_path, "pygen", name), os.path.join(current_path, mask), scale)
 ## arctic
 ### scale 1
 scale = 1
+if scale <= max_scale:
+    current_path = os.path.join(base_path, "towns", "arctic", str(scale * 64))
+    #### manual copy
+    copy_if_changed(os.path.join(base_path, "towns", "temperate", str(scale * 64), "pygen", "hqs_32bpp.png"), os.path.join(current_path, "pygen"))
+    copy_if_changed(os.path.join(base_path, "towns", "temperate", str(scale * 64), "pygen", "hqs_palmask.png"), os.path.join(current_path, "pygen"))
+    #### flatten
+    flatten_list = ["shopsandoffices", "tallofficeblock", "church", "2x1_hotel", "2x1_hotel_snow", "hqs"]
+    for name in flatten_list:
+        buildings_base_flatten(os.path.join(current_path, name), scale)
+    #### tile mask
+    mask_list = {
+        "1x2_tallofficeblock": "1x2_tallofficeblock_tilemask.png",
+        "1x2_tallofficeblock_snow": "1x2_tallofficeblock_tilemask.png",
+        "1x2_tallofficeblock_base": "1x2_tallofficeblock_tilemask.png",
+        "2x1_hotel_combo": "2x1_hotel_tilemask.png",
+        "2x1_hotel_snow_combo": "2x1_hotel_tilemask.png",
+        "hqs_combo": os.path.join(base_path, "towns", "temperate", str(scale * 64), "hqs_tilemask.png")
+    }
+    for name, mask in mask_list.items():
+        mask_tiles(os.path.join(current_path, "pygen", name), os.path.join(current_path, mask), scale)
+### scale 4
+scale = 4
 if scale <= max_scale:
     current_path = os.path.join(base_path, "towns", "arctic", str(scale * 64))
     #### manual copy
